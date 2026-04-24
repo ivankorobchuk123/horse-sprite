@@ -31,7 +31,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. `src/` follows the feature-based layout (`features/{horses,program,race,results}` plus shared `components/`, `composables/`, `store/`, `types/`) and a global SCSS tokens file is imported by at least one component style
   4. A shared types module exports `Horse`, `Round`, `Program`, `RaceResult`, `RunnerPosition` and `tsc --noEmit` passes under strict TS settings
   5. The Vuex 4 store is installed with four empty namespaced modules (`horses`, `program`, `race`, `results`), each exposing typed state, and no component can (or does) mutate state outside actions
-**Plans**: TBD
+**Plans**: 4 plans
+- [ ] 01-01-PLAN.md — Wave 0: Scaffold Vue 3 + Vite + TS + pnpm project with ESLint flat config, Prettier, vite/vitest/tsconfig wiring; FOUND-01, FOUND-02
+- [ ] 01-02-PLAN.md — Wave 1: Feature folder tree, shared domain types, SCSS tokens, and root Vuex store with typed placeholders; FOUND-03, FOUND-04, FOUND-05, STATE-01
+- [ ] 01-03-PLAN.md — Wave 2: Four feature-owned namespaced modules (horses, program, race, results) with typed state and composable stubs; STATE-02
+- [ ] 01-04-PLAN.md — Wave 3: App.vue scoped-SCSS smoke, store.spec.ts wiring test, and STATE-03 structural guard script; STATE-02, STATE-03
 
 ### Phase 2: Horse Roster & App Shell
 **Goal**: Give the reviewer something to look at the moment the app loads — the finished desktop layout with 20 uniquely-coloured horses visible in the left-hand list — so every later phase drops into a home that already looks right.
@@ -97,7 +101,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Store Architecture | 0/TBD | Not started | - |
+| 1. Foundation & Store Architecture | 0/4 | Not started | - |
 | 2. Horse Roster & App Shell | 0/TBD | Not started | - |
 | 3. Program Generation & Panel | 0/TBD | Not started | - |
 | 4. Race Engine & Track | 0/TBD | Not started | - |

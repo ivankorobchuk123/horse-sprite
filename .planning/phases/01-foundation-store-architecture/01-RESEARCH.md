@@ -841,27 +841,31 @@ Keep it small. Prettier 3 defaults are sensible; these four match the 2026 Vue c
 
 **Assumptions A1-A5 are LOW risk** — all have cheap fallbacks. A6 is the only one where I should flag to the planner that a quick read of the PDF could settle it.
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **Should we lint `.vue` files separately from `.ts`?**
    - What we know: `@vue/eslint-config-typescript` handles both transparently via `vue-eslint-parser` wrapping the TS parser.
    - What's unclear: Whether `pnpm lint` should glob explicitly (`eslint "src/**/*.{ts,vue}"`) or rely on the flat config's `files` patterns.
    - Recommendation: Rely on flat config's `files: ['**/*.{ts,mts,tsx,vue}']`. Keep the `pnpm lint` script as `eslint . --fix` (no glob). Let ESLint figure it out — that's the flat config design.
+   - **RESOLVED:** Lint `.vue` AND `.ts`/`.tsx` together via a single `eslint .` command, relying on the flat config's `files` patterns. No separate `.vue` / `.ts` scripts. This is simpler, faster, and matches create-vue defaults.
 
 2. **Do we need `@types/node` at all if using Vite 8's node polyfills?**
    - What we know: `vite.config.ts` imports from `'node:url'` and `'node:path'`.
    - What's unclear: Whether `tsconfig.node.json` extending `@tsconfig/node22` is sufficient without a separate `@types/node` install.
    - Recommendation: Install `@types/node@^22.0.0` as a devDep — it's what create-vue does, and its presence in `tsconfig.node.json`'s `types: ["node"]` makes `fileURLToPath` type-safe. Cheap insurance.
+   - **RESOLVED:** Install `@types/node` as a dev dependency. `vite.config.ts` uses `path.resolve`, `fileURLToPath`, and `process.env`; `vitest.config.ts` does too. Not optional in practice.
 
 3. **Where does `App.vue` live — at `src/App.vue` or `src/features/shell/App.vue`?**
    - What we know: Feature-based layout favours features; `App.vue` is the root shell.
    - What's unclear: Whether to treat the top-level shell as a "feature" (app-shell) or as root-level glue.
    - Recommendation: Keep `App.vue` at `src/App.vue`. It's the root composition of features, not a feature itself. Phase 2 builds a proper shell (three-column grid) which may become `src/components/AppShell.vue`.
+   - **RESOLVED:** `src/App.vue` — root shell. Feature-based layout is for domain code; the app shell is not a domain feature.
 
 4. **Does the reviewer know / care about Vite 8 vs 7?**
    - What we know: Vite 8.0.10 is ~24 hours old.
    - What's unclear: Whether "brand new major" is a risk signal.
    - Recommendation: **Use Vite 7.3.1 (the `previous` dist-tag) to be safe.** Phase 1 planner should make the call — Vite 8 is the latest but 7.3.x has months of production soak. Downgrade cost is one line in `package.json`.
+   - **RESOLVED:** Use `vite@^7.3.1` — the soaked production-stable line. Vite 8 is one day old and the marginal gain doesn't justify the risk on a submission. Hardwired everywhere.
 
 ## Environment Availability
 

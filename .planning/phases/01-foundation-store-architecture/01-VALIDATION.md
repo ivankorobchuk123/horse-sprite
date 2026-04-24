@@ -2,7 +2,7 @@
 phase: 1
 slug: foundation-store-architecture
 status: draft
-nyquist_compliant: false
+nyquist_compliant: true
 wave_0_complete: false
 created: 2026-04-24
 ---
@@ -40,16 +40,22 @@ Phase 1 validation is primarily **type-check / lint / build gates**. The one uni
 
 | Task ID | Plan | Wave | Requirement | Threat Ref | Secure Behavior | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|------------|-----------------|-----------|-------------------|-------------|--------|
-| 1-XX-YY | TBD | 0 | FOUND-01 | — | N/A | smoke | `pnpm dev & sleep 3 && curl -fsS http://localhost:5173 \| grep -q 'id="app"' && kill %1` | ❌ W0 | ⬜ pending |
-| 1-XX-YY | TBD | 0 | FOUND-02 | — | N/A | integration | `pnpm lint && pnpm format --check` | ❌ W0 | ⬜ pending |
-| 1-XX-YY | TBD | 0 | FOUND-03 | — | N/A | build | `pnpm build && grep -q '#' dist/assets/*.css` (a component style must resolve a token variable at build time) | ❌ W0 | ⬜ pending |
-| 1-XX-YY | TBD | 0 | FOUND-04 | — | N/A | structural | `for d in src/features/horses/store src/features/program/store src/features/race/store src/features/results/store src/components src/composables src/store src/types; do test -d "$d" \|\| exit 1; done` | ❌ W0 | ⬜ pending |
-| 1-XX-YY | TBD | 0 | FOUND-05 | — | N/A | type-check | `pnpm type-check && grep -q 'export interface Horse' src/types/index.ts` | ❌ W0 | ⬜ pending |
-| 1-XX-YY | TBD | 1 | STATE-01 | — | N/A | integration | `grep -q '"vuex": "^4' package.json && grep -q 'createStore' src/store/index.ts` | ❌ W0 | ⬜ pending |
-| 1-XX-YY | TBD | 1 | STATE-02 | — | N/A | unit | `pnpm test:unit src/store/store.spec.ts` (smoke spec asserts `store.state.horses`, `store.state.program`, `store.state.race`, `store.state.results` all present) | ❌ W0 | ⬜ pending |
-| 1-XX-YY | TBD | 1 | STATE-03 | — | N/A | structural | `! grep -rnE 'store\.state\.[a-z]+\s*=' src/` (zero direct assignments to store.state); plus Vuex `strict: import.meta.env.DEV` runtime guardrail | ❌ W0 | ⬜ pending |
+| 1-01-03 | 01-01 | 0 | FOUND-01 | — | N/A | smoke | `pnpm dev & sleep 3 && curl -fsS http://localhost:5173 \| grep -q 'id="app"' && kill %1` | ❌ W0 | ⬜ pending |
+| 1-01-03 | 01-01 | 0 | FOUND-02 | — | N/A | integration | `pnpm lint && pnpm format --check` | ❌ W0 | ⬜ pending |
+| 1-02-01 | 01-02 | 1 | FOUND-03 | — | N/A | build | `pnpm build && grep -q '#' dist/assets/*.css` (a component style must resolve a token variable at build time) | ❌ W0 | ⬜ pending |
+| 1-02-01 | 01-02 | 1 | FOUND-04 | — | N/A | structural | `for d in src/features/horses/store src/features/program/store src/features/race/store src/features/results/store src/components src/composables src/store src/types; do test -d "$d" \|\| exit 1; done` | ❌ W0 | ⬜ pending |
+| 1-02-02 | 01-02 | 1 | FOUND-05 | — | N/A | type-check | `pnpm type-check && grep -q 'export interface Horse' src/types/index.ts` | ❌ W0 | ⬜ pending |
+| 1-02-02 | 01-02 | 1 | STATE-01 | — | N/A | integration | `grep -q '"vuex": "^4' package.json && grep -q 'createStore' src/store/index.ts` | ❌ W0 | ⬜ pending |
+| 1-03-02 / 1-04-01 | 01-03, 01-04 | 2, 3 | STATE-02 | — | N/A | unit | `pnpm test:unit src/store/store.spec.ts` (smoke spec asserts `store.state.horses`, `store.state.program`, `store.state.race`, `store.state.results` all present) | ❌ W0 | ⬜ pending |
+| 1-04-02 | 01-04 | 3 | STATE-03 | — | N/A | structural | `pnpm lint:store` (`scripts/check-no-direct-store-mutation.sh` — zero direct assignments to `store.state.*`); plus Vuex `strict: import.meta.env.DEV` runtime guardrail | ❌ W0 | ⬜ pending |
 
-*Task IDs will be filled in by the planner. Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
+*Task IDs are `1-{plan}-{task}`. Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
+
+**Plan → requirement coverage:**
+- Plan **01-01** (Wave 0): FOUND-01, FOUND-02 (scaffolding, tooling gates)
+- Plan **01-02** (Wave 1): FOUND-03, FOUND-04, FOUND-05, STATE-01 (structure, types, root store)
+- Plan **01-03** (Wave 2): STATE-02 (four feature-owned namespaced modules wired into root store)
+- Plan **01-04** (Wave 3): STATE-02 (runtime smoke spec), STATE-03 (structural + runtime mutation guard)
 
 ---
 
@@ -68,6 +74,8 @@ Files that MUST exist before later waves can run their verify commands:
 - [ ] `src/store/store.spec.ts` — ≤10-line smoke spec verifying the four modules are wired
 - [ ] `src/store/index.ts` — `createStore` with `InjectionKey`, four namespaced modules, `strict: import.meta.env.DEV`
 
+> `wave_0_complete: false` stays until execution time — it flips to `true` once Plan 01-01 is committed and all the above files exist.
+
 ---
 
 ## Manual-Only Verifications
@@ -80,11 +88,11 @@ Files that MUST exist before later waves can run their verify commands:
 
 ## Validation Sign-Off
 
-- [ ] All tasks have `<automated>` verify or Wave 0 dependencies declared
-- [ ] Sampling continuity: no 3 consecutive tasks without automated verify
-- [ ] Wave 0 covers all ❌ file-existence dependencies above
-- [ ] No `--watch` flags in any verify command
-- [ ] Feedback latency < 30s
-- [ ] `nyquist_compliant: true` set in frontmatter (flipped by planner when plan tasks map 1:1 to the rows above)
+- [x] All tasks have `<automated>` verify or Wave 0 dependencies declared
+- [x] Sampling continuity: no 3 consecutive tasks without automated verify
+- [x] Wave 0 covers all ❌ file-existence dependencies above
+- [x] No `--watch` flags in any verify command
+- [x] Feedback latency < 30s
+- [x] `nyquist_compliant: true` set in frontmatter (per-task automated verify is in place; flipped by planner during revision)
 
-**Approval:** pending
+**Approval:** pending (flip `wave_0_complete: true` at execution time once Plan 01-01 lands)
