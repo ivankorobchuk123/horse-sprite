@@ -1,0 +1,151 @@
+# Requirements: Horse Racing Game
+
+**Defined:** 2026-04-24
+**Core Value:** A reviewer can click Generate Program → Start, watch six animated races run sequentially with horses visibly moving and overtaking on a 10-lane track, and see Program and Results panels populate round-by-round — all backed by a clearly-structured Vuex store and component tree that reads like production code.
+
+## v1 Requirements
+
+Requirements for initial release. Each maps to roadmap phases.
+
+### Project Foundation
+
+- [ ] **FOUND-01**: Project scaffolded with Vue 3 + Vite + TypeScript and pnpm, runs with `pnpm dev` out of the box
+- [ ] **FOUND-02**: ESLint (Vue + TypeScript rules) and Prettier configured with `pnpm lint` and `pnpm format` scripts
+- [ ] **FOUND-03**: SCSS support enabled with a global tokens file (colors, spacing, typography) imported into component styles
+- [ ] **FOUND-04**: Directory structure is feature-based (e.g. `src/features/{horses,program,race,results}`) with shared `components/`, `composables/`, `store/`, `types/` folders
+- [ ] **FOUND-05**: Strict TypeScript configuration (no implicit any, strict null checks) with shared domain types (`Horse`, `Round`, `Program`, `RaceResult`, `RunnerPosition`)
+
+### Horse Roster
+
+- [ ] **HORSE-01**: On app load, exactly 20 horses are generated, each with a stable id, a human-readable name, a unique color (no two horses share a color), and a condition score between 1 and 100
+- [ ] **HORSE-02**: The left-hand Horse List table displays all 20 horses with columns for Name, Condition, and Color (as a swatch)
+- [ ] **HORSE-03**: The Horse List is scrollable when horses overflow the available height and keeps its header row pinned
+
+### Program Generation
+
+- [ ] **PROG-01**: Clicking "Generate Program" creates a schedule of exactly 6 rounds with fixed distances 1200m → 1400m → 1600m → 1800m → 2000m → 2200m in that order
+- [ ] **PROG-02**: Each round selects 10 distinct horses at random from the pool of 20 (no duplicates within a round; composition differs across rounds)
+- [ ] **PROG-03**: The Program panel displays each round as a labelled table ("1st Lap — 1200m", "2nd Lap — 1400m", …) showing Position (lane/start-number) and horse Name for the 10 selected runners
+- [ ] **PROG-04**: Generating a new Program while races are idle resets any prior Program and clears the Results panel; Generate is disabled while a race is in progress
+
+### Race Execution
+
+- [ ] **RACE-01**: Clicking "Start" begins the first round of the Program; subsequent rounds start automatically, one after the other, until the sixth round finishes
+- [ ] **RACE-02**: The same button toggles between labels/actions based on state — "Start" when idle with a Program ready, "Pause" while a round is running, "Resume" while paused — disabled when no Program exists
+- [ ] **RACE-03**: Pressing Pause freezes all horse animations mid-round within one animation frame; pressing Resume continues without horses snapping position
+- [ ] **RACE-04**: Each round renders a 10-lane track with lane numbers on the left and a FINISH line on the right; the active round's distance label appears at the bottom of the track (e.g. "1st Lap 1200m")
+- [ ] **RACE-05**: Horses are drawn in their assigned lane and move from the start line toward FINISH over the course of the round
+- [ ] **RACE-06**: Horse speed is a weighted random of condition score (higher condition → higher mean speed) plus per-frame noise, so overtakes can occur and outcomes are not deterministic
+- [ ] **RACE-07**: Animation uses `requestAnimationFrame` with delta-time based movement so speed is framerate-independent; Pause fully cancels the loop and Resume restarts it
+- [ ] **RACE-08**: When all 10 horses of a round cross FINISH, the round is marked complete, the final order is captured, and the next round begins (or the series ends after round 6)
+
+### Results
+
+- [ ] **RES-01**: The Results panel appends one table per completed round with the same "Nth Lap — Xm" header format, showing Position (1–10) and horse Name in finishing order
+- [ ] **RES-02**: Results render sequentially — round N's table only appears after round N finishes; the panel scrolls when results overflow
+
+### State Management
+
+- [ ] **STATE-01**: All game state (horses, program, current round index, runner positions, results, race status) lives in a Vuex 4 store
+- [ ] **STATE-02**: The store is split into namespaced modules by feature (`horses`, `program`, `race`, `results`), each with typed state, getters, mutations, and actions
+- [ ] **STATE-03**: Components never mutate state directly — only dispatch actions; no cross-module state reads without going through getters
+- [ ] **STATE-04**: Race status is a finite-state enum (`idle` | `ready` | `running` | `paused` | `finished`) with explicit transitions in the race module
+
+### UI Layout
+
+- [ ] **UI-01**: Top bar contains the app title on the left and two buttons on the right — "Generate Program" and the Start/Pause/Resume toggle — in a sticky header
+- [ ] **UI-02**: Main layout is a three-column grid: Horse List (left), Race Track (centre, flexible), Program + Results stacked (right)
+- [ ] **UI-03**: Visual direction is modern-minimal — neutral surface colours, one accent colour for CTAs, clear typography, and horse-colour swatches as the only heavily-coloured UI elements
+- [ ] **UI-04**: Layout works on desktop widths ≥1280px without horizontal scroll; narrower widths remain usable but are not explicitly optimised
+
+### Testing
+
+- [ ] **TEST-01**: Unit tests (Vitest) cover every store module — mutations, getters, and actions — including state transitions and edge cases (pause while idle, generate while running, etc.)
+- [ ] **TEST-02**: Unit tests cover the race simulation module (horse speed function, tick advancement, finish detection) with deterministic seeded randomness
+- [ ] **TEST-03**: Unit tests cover the program generator (20 horses in, 6 rounds out, each round has 10 unique horses, distances match spec)
+- [ ] **TEST-04**: At least one E2E test (Playwright) covers the happy path: app loads → Generate Program → Start → all 6 rounds complete → Results shows 6 tables
+- [ ] **TEST-05**: At least one E2E test covers Pause/Resume mid-round and verifies horses do not snap position on resume
+- [ ] **TEST-06**: CI-ready scripts in package.json: `pnpm test:unit`, `pnpm test:e2e`
+
+## v2 Requirements
+
+Deferred to future release. Tracked but not in current roadmap.
+
+### Enhancements
+
+- **V2-01**: Deterministic seeding to replay a specific program
+- **V2-02**: Adjustable number of horses (1–20) at runtime, as the brief allows "1 to 20 horses"
+- **V2-03**: Per-round speed/distance summary stats in the Results panel (avg speed, winner margin)
+- **V2-04**: Mobile/tablet-optimised responsive layout
+- **V2-05**: Sound effects and simple commentary for atmosphere
+- **V2-06**: Dark-mode toggle
+
+## Out of Scope
+
+Explicitly excluded. Documented to prevent scope creep.
+
+| Feature | Reason |
+|---------|--------|
+| Backend / persistence | Front-end case study; all state in-memory, regenerated on reload |
+| Authentication / user accounts | Not in brief; distracts from what the reviewer is grading |
+| Betting / odds / wagers | Not in brief; changes the product character |
+| Multi-user / real-time sync | Single local browser session only |
+| Pinia | Brief explicitly requires Vuex |
+| Vue 2 / Options API | Vue 3 + `<script setup>` + Composition API only |
+| GSAP / anime.js / other animation libs | requestAnimationFrame is sufficient; extra dep signals over-engineering |
+| Internationalisation | English-only UI |
+| Deterministic replay mode | Deferred to v2 |
+| Sound effects / commentary | Deferred to v2 |
+| Mobile-first responsive | Desktop-first per reference mockup; defer mobile polish to v2 |
+
+## Traceability
+
+Which phases cover which requirements. Updated during roadmap creation.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| FOUND-01 | Phase [N] | Pending |
+| FOUND-02 | Phase [N] | Pending |
+| FOUND-03 | Phase [N] | Pending |
+| FOUND-04 | Phase [N] | Pending |
+| FOUND-05 | Phase [N] | Pending |
+| HORSE-01 | Phase [N] | Pending |
+| HORSE-02 | Phase [N] | Pending |
+| HORSE-03 | Phase [N] | Pending |
+| PROG-01 | Phase [N] | Pending |
+| PROG-02 | Phase [N] | Pending |
+| PROG-03 | Phase [N] | Pending |
+| PROG-04 | Phase [N] | Pending |
+| RACE-01 | Phase [N] | Pending |
+| RACE-02 | Phase [N] | Pending |
+| RACE-03 | Phase [N] | Pending |
+| RACE-04 | Phase [N] | Pending |
+| RACE-05 | Phase [N] | Pending |
+| RACE-06 | Phase [N] | Pending |
+| RACE-07 | Phase [N] | Pending |
+| RACE-08 | Phase [N] | Pending |
+| RES-01 | Phase [N] | Pending |
+| RES-02 | Phase [N] | Pending |
+| STATE-01 | Phase [N] | Pending |
+| STATE-02 | Phase [N] | Pending |
+| STATE-03 | Phase [N] | Pending |
+| STATE-04 | Phase [N] | Pending |
+| UI-01 | Phase [N] | Pending |
+| UI-02 | Phase [N] | Pending |
+| UI-03 | Phase [N] | Pending |
+| UI-04 | Phase [N] | Pending |
+| TEST-01 | Phase [N] | Pending |
+| TEST-02 | Phase [N] | Pending |
+| TEST-03 | Phase [N] | Pending |
+| TEST-04 | Phase [N] | Pending |
+| TEST-05 | Phase [N] | Pending |
+| TEST-06 | Phase [N] | Pending |
+
+**Coverage:**
+- v1 requirements: 36 total
+- Mapped to phases: 0 (filled by roadmapper)
+- Unmapped: 36 ⚠️ (will be resolved in roadmap phase)
+
+---
+*Requirements defined: 2026-04-24*
+*Last updated: 2026-04-24 after initial definition*
