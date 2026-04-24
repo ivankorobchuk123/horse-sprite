@@ -13,9 +13,12 @@ Requirements for initial release. Each maps to roadmap phases.
 **: Project scaffolded with Vue 3 + Vite + TypeScript and pnpm, runs with `pnpm dev` out of the box
 - [x] **FOUND-02
 **: ESLint (Vue + TypeScript rules) and Prettier configured with `pnpm lint` and `pnpm format` scripts
-- [ ] **FOUND-03**: SCSS support enabled with a global tokens file (colors, spacing, typography) imported into component styles
-- [ ] **FOUND-04**: Directory structure is feature-based (e.g. `src/features/{horses,program,race,results}`) with shared `components/`, `composables/`, `store/`, `types/` folders
-- [ ] **FOUND-05**: Strict TypeScript configuration (no implicit any, strict null checks) with shared domain types (`Horse`, `Round`, `Program`, `RaceResult`, `RunnerPosition`)
+- [x] **FOUND-03
+**: SCSS support enabled with a global tokens file (colors, spacing, typography) imported into component styles
+- [x] **FOUND-04
+**: Directory structure is feature-based (e.g. `src/features/{horses,program,race,results}`) with shared `components/`, `composables/`, `store/`, `types/` folders
+- [x] **FOUND-05
+**: Strict TypeScript configuration (no implicit any, strict null checks) with shared domain types (`Horse`, `Round`, `Program`, `RaceResult`, `RunnerPosition`)
 
 ### Horse Roster
 
@@ -48,7 +51,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### State Management
 
-- [ ] **STATE-01**: All game state (horses, program, current round index, runner positions, results, race status) lives in a Vuex 4 store
+- [x] **STATE-01
+**: All game state (horses, program, current round index, runner positions, results, race status) lives in a Vuex 4 store
 - [ ] **STATE-02**: The store is split into namespaced modules by feature (`horses`, `program`, `race`, `results`), each with typed state, getters, mutations, and actions
 - [ ] **STATE-03**: Components never mutate state directly — only dispatch actions; no cross-module state reads without going through getters
 - [ ] **STATE-04**: Race status is a finite-state enum (`idle` | `ready` | `running` | `paused` | `finished`) with explicit transitions in the race module
@@ -108,9 +112,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 |-------------|-------|--------|
 | FOUND-01 | Phase 1 | Complete (plan 01-01) |
 | FOUND-02 | Phase 1 | Complete (plan 01-01) |
-| FOUND-03 | Phase 1 | Pending |
-| FOUND-04 | Phase 1 | Pending |
-| FOUND-05 | Phase 1 | Pending |
+| FOUND-03 | Phase 1 | Complete (plan 01-02) |
+| FOUND-04 | Phase 1 | Complete (plan 01-02) |
+| FOUND-05 | Phase 1 | Complete (plan 01-02) |
 | HORSE-01 | Phase 2 | Pending |
 | HORSE-02 | Phase 2 | Pending |
 | HORSE-03 | Phase 2 | Pending |
@@ -128,7 +132,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | RACE-08 | Phase 4 | Pending |
 | RES-01 | Phase 5 | Pending |
 | RES-02 | Phase 5 | Pending |
-| STATE-01 | Phase 1 | Pending |
+| STATE-01 | Phase 1 | Complete (plan 01-02) |
 | STATE-02 | Phase 1 | Pending |
 | STATE-03 | Phase 1 | Pending |
 | STATE-04 | Phase 4 | Pending |

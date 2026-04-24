@@ -101,7 +101,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Store Architecture | 1/4 | In progress | - |
+| 1. Foundation & Store Architecture | 2/4 | In progress | - |
 | 2. Horse Roster & App Shell | 0/TBD | Not started | - |
 | 3. Program Generation & Panel | 0/TBD | Not started | - |
 | 4. Race Engine & Track | 0/TBD | Not started | - |
