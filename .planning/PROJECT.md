@@ -14,7 +14,9 @@ A reviewer can click **Generate Program → Start**, watch six animated races ru
 
 <!-- Shipped and confirmed valuable. -->
 
-(None yet — ship to validate)
+- ✓ Vuex 4 store wired with four namespaced modules (`horses`, `program`, `race`, `results`), strict-mode guard, and a typed `useStore()` composable — Phase 1
+- ✓ Feature-based component structure (`src/features/*`) + shared `components/`, `composables/`, `store/`, `types/` dirs in place — Phase 1
+- ✓ Strict-TS scaffold with ESLint flat config, Prettier, SCSS tokens, and a structural "no direct store mutation" guard passing on every build — Phase 1
 
 ### Active
 
@@ -26,10 +28,8 @@ A reviewer can click **Generate Program → Start**, watch six animated races ru
 - [ ] Horse movement animated with requestAnimationFrame on a lane-based track; speed derives from condition score + random noise (weighted random, not deterministic)
 - [ ] Program panel shows the scheduled field for each round (position on grid, horse name)
 - [ ] Results panel updates after each round finishes with final finishing order
-- [ ] Vuex 4 store manages all game state (horses, schedule, current round, results, race status)
-- [ ] Component-based structure organised for a large-scale codebase (feature folders, typed props/emits, composables for race simulation)
 - [ ] Modern minimal visual design (not a 1:1 copy of the reference mockup, but same information architecture)
-- [ ] Unit tests (Vitest) for store modules and race simulation logic
+- [ ] Unit tests (Vitest) for race simulation and store logic
 - [ ] E2E tests (Playwright) covering the Generate → Start → Complete happy path
 
 ### Out of Scope
@@ -97,4 +97,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-24 after initialization*
+*Last updated: 2026-04-24 after Phase 1 (Foundation & Store Architecture)*
