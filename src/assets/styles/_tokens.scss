@@ -3,12 +3,12 @@
 // Expanded in Phase 2 when the real UI lands.
 
 // Colors
-$color-bg:        #f7f8fa;
-$color-surface:   #ffffff;
-$color-text:      #1a1d23;
-$color-text-dim:  #5e6472;
-$color-accent:    #0f766e;   // one accent for CTAs (per UI-03)
-$color-border:    #e4e7ec;
+$color-bg: #f7f8fa;
+$color-surface: #ffffff;
+$color-text: #1a1d23;
+$color-text-dim: #5e6472;
+$color-accent: #0f766e; // one accent for CTAs (per UI-03)
+$color-border: #e4e7ec;
 
 // Spacing (4px base)
 $space-1: 4px;
@@ -19,7 +19,12 @@ $space-6: 24px;
 $space-8: 32px;
 
 // Typography
-$font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$font-sans:
+  system-ui,
+  -apple-system,
+  'Segoe UI',
+  Roboto,
+  sans-serif;
 $font-size-sm: 13px;
 $font-size-md: 14px;
 $font-size-lg: 16px;

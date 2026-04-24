@@ -10,6 +10,7 @@
     "build-only": "vite build",
     "type-check": "vue-tsc --build",
     "lint": "eslint . --fix",
+    "lint:store": "bash scripts/check-no-direct-store-mutation.sh",
     "format": "prettier --write src/",
     "test:unit": "vitest run --passWithNoTests",
     "test:unit:watch": "vitest",
