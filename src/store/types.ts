@@ -1,24 +1,11 @@
 // src/store/types.ts
-// NOTE: the four module state interfaces are inline PLACEHOLDERS.
-// Plan 03 replaces them with real imports from `@/features/*/store/types`.
-// This keeps plan 02 green without depending on files plan 03 creates.
+// Root state composes the four feature module states.
+// Each State interface is owned by its feature folder.
 
-// --- BEGIN PLACEHOLDER (plan 03 will delete this block) ---
-export interface HorsesState {
-  list: ReadonlyArray<unknown>
-}
-export interface ProgramState {
-  rounds: ReadonlyArray<unknown>
-}
-export interface RaceState {
-  status: import('@/types').RaceStatus
-  currentRoundIndex: number
-  positions: ReadonlyArray<unknown>
-}
-export interface ResultsState {
-  finished: ReadonlyArray<unknown>
-}
-// --- END PLACEHOLDER ---
+import type { HorsesState } from '@/features/horses/store/types'
+import type { ProgramState } from '@/features/program/store/types'
+import type { RaceState } from '@/features/race/store/types'
+import type { ResultsState } from '@/features/results/store/types'
 
 export interface RootState {
   horses: HorsesState

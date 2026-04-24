@@ -1,56 +1,15 @@
 // src/store/index.ts
-// Phase 1 wiring. The four module bodies are INLINE PLACEHOLDERS;
-// plan 03 replaces them with real `import { horses } from '@/features/horses/store'` etc.
+// Root Vuex 4 store. Namespaced modules live under @/features/*/store.
 
 import type { InjectionKey } from 'vue'
-import type { Module } from 'vuex'
 import { createStore, Store, useStore as baseUseStore } from 'vuex'
 
-import type {
-  RootState,
-  HorsesState,
-  ProgramState,
-  RaceState,
-  ResultsState,
-} from './types'
+import type { RootState } from './types'
 
-// --- BEGIN PLACEHOLDER MODULES (plan 03 replaces these with feature imports) ---
-const horses: Module<HorsesState, RootState> = {
-  namespaced: true,
-  state: (): HorsesState => ({ list: [] }),
-  getters: {},
-  mutations: {},
-  actions: {},
-}
-
-const program: Module<ProgramState, RootState> = {
-  namespaced: true,
-  state: (): ProgramState => ({ rounds: [] }),
-  getters: {},
-  mutations: {},
-  actions: {},
-}
-
-const race: Module<RaceState, RootState> = {
-  namespaced: true,
-  state: (): RaceState => ({
-    status: 'idle',
-    currentRoundIndex: -1,
-    positions: [],
-  }),
-  getters: {},
-  mutations: {},
-  actions: {},
-}
-
-const results: Module<ResultsState, RootState> = {
-  namespaced: true,
-  state: (): ResultsState => ({ finished: [] }),
-  getters: {},
-  mutations: {},
-  actions: {},
-}
-// --- END PLACEHOLDER MODULES ---
+import { horses } from '@/features/horses/store'
+import { program } from '@/features/program/store'
+import { race } from '@/features/race/store'
+import { results } from '@/features/results/store'
 
 export const key: InjectionKey<Store<RootState>> = Symbol('store')
 
