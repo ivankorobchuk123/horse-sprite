@@ -55,7 +55,8 @@ Requirements for initial release. Each maps to roadmap phases.
 **: All game state (horses, program, current round index, runner positions, results, race status) lives in a Vuex 4 store
 - [x] **STATE-02
 **: The store is split into namespaced modules by feature (`horses`, `program`, `race`, `results`), each with typed state, getters, mutations, and actions
-- [ ] **STATE-03**: Components never mutate state directly — only dispatch actions; no cross-module state reads without going through getters
+- [x] **STATE-03
+**: Components never mutate state directly — only dispatch actions; no cross-module state reads without going through getters
 - [ ] **STATE-04**: Race status is a finite-state enum (`idle` | `ready` | `running` | `paused` | `finished`) with explicit transitions in the race module
 
 ### UI Layout
