@@ -104,48 +104,56 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FOUND-01 | Phase [N] | Pending |
-| FOUND-02 | Phase [N] | Pending |
-| FOUND-03 | Phase [N] | Pending |
-| FOUND-04 | Phase [N] | Pending |
-| FOUND-05 | Phase [N] | Pending |
-| HORSE-01 | Phase [N] | Pending |
-| HORSE-02 | Phase [N] | Pending |
-| HORSE-03 | Phase [N] | Pending |
-| PROG-01 | Phase [N] | Pending |
-| PROG-02 | Phase [N] | Pending |
-| PROG-03 | Phase [N] | Pending |
-| PROG-04 | Phase [N] | Pending |
-| RACE-01 | Phase [N] | Pending |
-| RACE-02 | Phase [N] | Pending |
-| RACE-03 | Phase [N] | Pending |
-| RACE-04 | Phase [N] | Pending |
-| RACE-05 | Phase [N] | Pending |
-| RACE-06 | Phase [N] | Pending |
-| RACE-07 | Phase [N] | Pending |
-| RACE-08 | Phase [N] | Pending |
-| RES-01 | Phase [N] | Pending |
-| RES-02 | Phase [N] | Pending |
-| STATE-01 | Phase [N] | Pending |
-| STATE-02 | Phase [N] | Pending |
-| STATE-03 | Phase [N] | Pending |
-| STATE-04 | Phase [N] | Pending |
-| UI-01 | Phase [N] | Pending |
-| UI-02 | Phase [N] | Pending |
-| UI-03 | Phase [N] | Pending |
-| UI-04 | Phase [N] | Pending |
-| TEST-01 | Phase [N] | Pending |
-| TEST-02 | Phase [N] | Pending |
-| TEST-03 | Phase [N] | Pending |
-| TEST-04 | Phase [N] | Pending |
-| TEST-05 | Phase [N] | Pending |
-| TEST-06 | Phase [N] | Pending |
+| FOUND-01 | Phase 1 | Pending |
+| FOUND-02 | Phase 1 | Pending |
+| FOUND-03 | Phase 1 | Pending |
+| FOUND-04 | Phase 1 | Pending |
+| FOUND-05 | Phase 1 | Pending |
+| HORSE-01 | Phase 2 | Pending |
+| HORSE-02 | Phase 2 | Pending |
+| HORSE-03 | Phase 2 | Pending |
+| PROG-01 | Phase 3 | Pending |
+| PROG-02 | Phase 3 | Pending |
+| PROG-03 | Phase 3 | Pending |
+| PROG-04 | Phase 3 | Pending |
+| RACE-01 | Phase 4 | Pending |
+| RACE-02 | Phase 4 | Pending |
+| RACE-03 | Phase 4 | Pending |
+| RACE-04 | Phase 4 | Pending |
+| RACE-05 | Phase 4 | Pending |
+| RACE-06 | Phase 4 | Pending |
+| RACE-07 | Phase 4 | Pending |
+| RACE-08 | Phase 4 | Pending |
+| RES-01 | Phase 5 | Pending |
+| RES-02 | Phase 5 | Pending |
+| STATE-01 | Phase 1 | Pending |
+| STATE-02 | Phase 1 | Pending |
+| STATE-03 | Phase 1 | Pending |
+| STATE-04 | Phase 4 | Pending |
+| UI-01 | Phase 2 | Pending |
+| UI-02 | Phase 2 | Pending |
+| UI-03 | Phase 2 | Pending |
+| UI-04 | Phase 2 | Pending |
+| TEST-01 | Phase 5 | Pending |
+| TEST-02 | Phase 4 | Pending |
+| TEST-03 | Phase 3 | Pending |
+| TEST-04 | Phase 6 | Pending |
+| TEST-05 | Phase 6 | Pending |
+| TEST-06 | Phase 6 | Pending |
 
 **Coverage:**
 - v1 requirements: 36 total
-- Mapped to phases: 0 (filled by roadmapper)
-- Unmapped: 36 ⚠️ (will be resolved in roadmap phase)
+- Mapped to phases: 36
+- Unmapped: 0
+
+**Per-phase totals:**
+- Phase 1 (Foundation & Store Architecture): 8 requirements
+- Phase 2 (Horse Roster & App Shell): 7 requirements
+- Phase 3 (Program Generation & Panel): 5 requirements
+- Phase 4 (Race Engine & Track): 10 requirements
+- Phase 5 (Results Panel & Store Test Coverage): 3 requirements
+- Phase 6 (E2E Validation & CI Scripts): 3 requirements
 
 ---
 *Requirements defined: 2026-04-24*
-*Last updated: 2026-04-24 after initial definition*
+*Last updated: 2026-04-24 after roadmap creation (traceability mapped)*
