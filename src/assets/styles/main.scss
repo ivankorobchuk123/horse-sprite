@@ -1,0 +1,22 @@
+// src/assets/styles/main.scss
+// Global baseline. Tokens are auto-injected via vite.config.ts additionalData.
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: $font-sans;
+  font-size: $font-size-md;
+  color: $color-text;
+  background: $color-bg;
+}
+
+#app {
+  min-height: 100vh;
+}
