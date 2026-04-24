@@ -33,8 +33,8 @@ Decimal phases appear between their surrounding integers in numeric order.
   5. The Vuex 4 store is installed with four empty namespaced modules (`horses`, `program`, `race`, `results`), each exposing typed state, and no component can (or does) mutate state outside actions
 **Plans**: 4 plans
 - [x] 01-01-PLAN.md — Wave 0: Scaffold Vue 3 + Vite + TS + pnpm project with ESLint flat config, Prettier, vite/vitest/tsconfig wiring; FOUND-01, FOUND-02
-- [ ] 01-02-PLAN.md — Wave 1: Feature folder tree, shared domain types, SCSS tokens, and root Vuex store with typed placeholders; FOUND-03, FOUND-04, FOUND-05, STATE-01
-- [ ] 01-03-PLAN.md — Wave 2: Four feature-owned namespaced modules (horses, program, race, results) with typed state and composable stubs; STATE-02
+- [x] 01-02-PLAN.md — Wave 1: Feature folder tree, shared domain types, SCSS tokens, and root Vuex store with typed placeholders; FOUND-03, FOUND-04, FOUND-05, STATE-01
+- [x] 01-03-PLAN.md — Wave 2: Four feature-owned namespaced modules (horses, program, race, results) with typed state and composable stubs; STATE-02
 - [ ] 01-04-PLAN.md — Wave 3: App.vue scoped-SCSS smoke, store.spec.ts wiring test, and STATE-03 structural guard script; STATE-02, STATE-03
 
 ### Phase 2: Horse Roster & App Shell
