@@ -12,7 +12,7 @@ From an empty directory to a reviewer-ready Vue 3 submission: first lay down a s
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation & Store Architecture** - Vue 3 + Vite + TS + Vuex scaffolding with strict typing, feature folders, and the four namespaced store modules wired as empty-but-typed skeletons
+- [x] **Phase 1: Foundation & Store Architecture** - Vue 3 + Vite + TS + Vuex scaffolding with strict typing, feature folders, and the four namespaced store modules wired as empty-but-typed skeletons (completed 2026-04-24)
 - [ ] **Phase 2: Horse Roster & App Shell** - 20 uniquely-coloured horses rendered in the left-hand list, inside the three-column desktop layout with sticky top bar
 - [ ] **Phase 3: Program Generation & Panel** - "Generate Program" produces a 6-round schedule (1200m→2200m, 10 unique horses per round) and the right-hand Program panel populates
 - [ ] **Phase 4: Race Engine & Track** - requestAnimationFrame race loop with weighted-random speed, Start/Pause/Resume state machine, and a 10-lane animated track that runs all six rounds sequentially
@@ -35,7 +35,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] 01-01-PLAN.md — Wave 0: Scaffold Vue 3 + Vite + TS + pnpm project with ESLint flat config, Prettier, vite/vitest/tsconfig wiring; FOUND-01, FOUND-02
 - [x] 01-02-PLAN.md — Wave 1: Feature folder tree, shared domain types, SCSS tokens, and root Vuex store with typed placeholders; FOUND-03, FOUND-04, FOUND-05, STATE-01
 - [x] 01-03-PLAN.md — Wave 2: Four feature-owned namespaced modules (horses, program, race, results) with typed state and composable stubs; STATE-02
-- [ ] 01-04-PLAN.md — Wave 3: App.vue scoped-SCSS smoke, store.spec.ts wiring test, and STATE-03 structural guard script; STATE-02, STATE-03
+- [x] 01-04-PLAN.md — Wave 3: App.vue scoped-SCSS smoke, store.spec.ts wiring test, and STATE-03 structural guard script; STATE-02, STATE-03
 
 ### Phase 2: Horse Roster & App Shell
 **Goal**: Give the reviewer something to look at the moment the app loads — the finished desktop layout with 20 uniquely-coloured horses visible in the left-hand list — so every later phase drops into a home that already looks right.
@@ -101,7 +101,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Store Architecture | 2/4 | In progress | - |
+| 1. Foundation & Store Architecture | 4/4 | Complete    | 2026-04-24 |
 | 2. Horse Roster & App Shell | 0/TBD | Not started | - |
 | 3. Program Generation & Panel | 0/TBD | Not started | - |
 | 4. Race Engine & Track | 0/TBD | Not started | - |

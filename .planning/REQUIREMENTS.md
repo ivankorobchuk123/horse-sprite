@@ -136,7 +136,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | RES-02 | Phase 5 | Pending |
 | STATE-01 | Phase 1 | Complete (plan 01-02) |
 | STATE-02 | Phase 1 | Complete (plan 01-03) |
-| STATE-03 | Phase 1 | Pending |
+| STATE-03 | Phase 1 | Complete |
 | STATE-04 | Phase 4 | Pending |
 | UI-01 | Phase 2 | Pending |
 | UI-02 | Phase 2 | Pending |
