@@ -9,8 +9,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Project Foundation
 
-- [ ] **FOUND-01**: Project scaffolded with Vue 3 + Vite + TypeScript and pnpm, runs with `pnpm dev` out of the box
-- [ ] **FOUND-02**: ESLint (Vue + TypeScript rules) and Prettier configured with `pnpm lint` and `pnpm format` scripts
+- [x] **FOUND-01
+**: Project scaffolded with Vue 3 + Vite + TypeScript and pnpm, runs with `pnpm dev` out of the box
+- [x] **FOUND-02
+**: ESLint (Vue + TypeScript rules) and Prettier configured with `pnpm lint` and `pnpm format` scripts
 - [ ] **FOUND-03**: SCSS support enabled with a global tokens file (colors, spacing, typography) imported into component styles
 - [ ] **FOUND-04**: Directory structure is feature-based (e.g. `src/features/{horses,program,race,results}`) with shared `components/`, `composables/`, `store/`, `types/` folders
 - [ ] **FOUND-05**: Strict TypeScript configuration (no implicit any, strict null checks) with shared domain types (`Horse`, `Round`, `Program`, `RaceResult`, `RunnerPosition`)
@@ -104,8 +106,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FOUND-01 | Phase 1 | Pending |
-| FOUND-02 | Phase 1 | Pending |
+| FOUND-01 | Phase 1 | Complete (plan 01-01) |
+| FOUND-02 | Phase 1 | Complete (plan 01-01) |
 | FOUND-03 | Phase 1 | Pending |
 | FOUND-04 | Phase 1 | Pending |
 | FOUND-05 | Phase 1 | Pending |
