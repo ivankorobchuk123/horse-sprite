@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Plan 02-02 complete; ready for plan 02-03 (HorseList components + horse store seeding under src/features/horses/)
-last_updated: "2026-04-26T19:31:35.149Z"
+stopped_at: Plan 02-03 complete; ready for plan 02-04 (App.vue three-column shell rewrite + main.ts horses/seed dispatch)
+last_updated: "2026-04-26T19:41:45.130Z"
 last_activity: 2026-04-26
 progress:
   total_phases: 6
   completed_phases: 1
   total_plans: 8
-  completed_plans: 6
-  percent: 75
+  completed_plans: 7
+  percent: 88
 ---
 
 # Project State
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-04-24)
 ## Current Position
 
 Phase: 2 — EXECUTING
-Plan: 3 of 4
+Plan: 4 of 4
 Status: Ready to execute
 Last activity: 2026-04-26
 
-Progress: [████████░░] 75%
+Progress: [█████████░] 88%
 
 ## Performance Metrics
 
@@ -60,6 +60,7 @@ Progress: [████████░░] 75%
 | Phase 01-foundation-store-architecture P04 | 3min | 2 tasks tasks | 6 files files |
 | Phase 02-horse-roster-app-shell P01 | 3min | 2 tasks | 5 files |
 | Phase 02-horse-roster-app-shell P02 | 4min | 2 tasks tasks | 5 files files |
+| Phase 02-horse-roster-app-shell PP03 | 4min | 2 tasks tasks | 6 files files |
 
 ## Accumulated Context
 
@@ -91,6 +92,9 @@ Recent decisions affecting current work:
 - Plan 02-01: $font-size-{sm,md,lg} values shifted from 13/14/16 to 14/16/20 per UI-SPEC §Typography. main.scss body bumps 14->16 (intentional, modern-minimal density); App.vue uses $font-size-lg at new 20px which is on the path to be replaced when plan 02-04 rewrites App.vue as the three-column shell.
 - Plan 02-02: Reworded anti-pattern reminder comment in AppButton.vue from 'no !important (#2), no outline:none (#4)' to 'no specificity overrides (#2), no focus-removal without replacement (#4)' — the literal forbidden tokens in the plan-prescribed comment would have caused the plan's own acceptance-criteria greps (grep -n '!important', grep -nE 'outline:\\s*none') to flag the documentation comment as a violation. Rule 3 (blocking). Pure comment change; no CSS rule or token consumption modified.
 - Plan 02-02: Followed plan 02-01's TDD-for-SFC-contract convention — each tdd=true task ships as one atomic feat commit (component + spec) preceded by a confirmed RED file-existence check (no commit of failing state). Plan's <verify> blocks gate on type-check + lint + build + grep contracts (not pnpm test:unit), so spec assertions belong in the GREEN commit alongside the implementation.
+- Plan 02-03: Used scoped awk grep variant for the UseHorses property-count acceptance criterion (returns 3 from interface block) over the plan's literal broad grep (returns 6 = interface 3 + return-object 3) — pre-flagged in plan-known-quirks; both forms confirm the asserted truth that UseHorses exposes exactly three properties (list/count/seed). Pure tooling fix, no code change.
+- Plan 02-03: Did not author a new spec file in this plan despite both tasks being tdd=true. The plan's <files> list does not enumerate any *.spec.ts and the plan body explicitly defers store-action coverage to Phase 5 TEST-01. RED state confirmed out-of-band via test -f / grep returning placeholders; GREEN ships the implementation atomically. Vitest count therefore remains at 19 tests across 4 files (no regression, no growth). Matches plan 02-01/02-02 SFC-contract TDD convention.
+- Plan 02-03: Did not dispatch horses/seed from main.ts or App.vue in this plan — strictly per the plan's <objective> note. Plan 02-04 owns the app-shell rewrite and will wire the one-shot seed call before app.mount('#app'). This plan ships the action and composable surface; rendering remains invisible until 02-04.
 
 ### Pending Todos
 
@@ -110,8 +114,8 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-04-26T19:31:35.146Z
-Stopped at: Plan 02-02 complete; ready for plan 02-03 (HorseList components + horse store seeding under src/features/horses/)
+Last session: 2026-04-26T19:41:45.128Z
+Stopped at: Plan 02-03 complete; ready for plan 02-04 (App.vue three-column shell rewrite + main.ts horses/seed dispatch)
 Resume file: None
 
 **Planned Phase:** 2 (Horse Roster & App Shell) — 4 plans — 2026-04-24T14:55:47.851Z

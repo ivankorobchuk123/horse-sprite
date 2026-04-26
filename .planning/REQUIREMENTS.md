@@ -22,9 +22,12 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Horse Roster
 
-- [ ] **HORSE-01**: On app load, exactly 20 horses are generated, each with a stable id, a human-readable name, a unique color (no two horses share a color), and a condition score between 1 and 100
-- [ ] **HORSE-02**: The left-hand Horse List table displays all 20 horses with columns for Name, Condition, and Color (as a swatch)
-- [ ] **HORSE-03**: The Horse List is scrollable when horses overflow the available height and keeps its header row pinned
+- [x] **HORSE-01
+**: On app load, exactly 20 horses are generated, each with a stable id, a human-readable name, a unique color (no two horses share a color), and a condition score between 1 and 100
+- [x] **HORSE-02
+**: The left-hand Horse List table displays all 20 horses with columns for Name, Condition, and Color (as a swatch)
+- [x] **HORSE-03
+**: The Horse List is scrollable when horses overflow the available height and keeps its header row pinned
 
 ### Program Generation
 
