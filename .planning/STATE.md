@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Plan 02-01 complete; ready for plan 02-02 (App Shell + grid + AppHeader + AppButton + placeholder regions)
-last_updated: "2026-04-26T19:21:00.180Z"
-last_activity: 2026-04-26 — Plan 02-01 complete (tokens expanded, horse palette + names landed)
+stopped_at: Plan 02-02 complete; ready for plan 02-03 (HorseList components + horse store seeding under src/features/horses/)
+last_updated: "2026-04-26T19:31:35.149Z"
+last_activity: 2026-04-26
 progress:
   total_phases: 6
   completed_phases: 1
   total_plans: 8
-  completed_plans: 5
-  percent: 63
+  completed_plans: 6
+  percent: 75
 ---
 
 # Project State
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-04-24)
 ## Current Position
 
 Phase: 2 — EXECUTING
-Plan: 2 of 4
-Status: Plan 02-01 complete; ready for plan 02-02 (App Shell + grid + AppHeader + AppButton + placeholder regions)
-Last activity: 2026-04-26 — Plan 02-01 complete (tokens expanded, horse palette + names landed)
+Plan: 3 of 4
+Status: Ready to execute
+Last activity: 2026-04-26
 
-Progress: [██████░░░░] 63%
+Progress: [████████░░] 75%
 
 ## Performance Metrics
 
@@ -59,6 +59,7 @@ Progress: [██████░░░░] 63%
 | Phase 01-foundation-store-architecture P03 | 2min | 2 tasks | 14 files |
 | Phase 01-foundation-store-architecture P04 | 3min | 2 tasks tasks | 6 files files |
 | Phase 02-horse-roster-app-shell P01 | 3min | 2 tasks | 5 files |
+| Phase 02-horse-roster-app-shell P02 | 4min | 2 tasks tasks | 5 files files |
 
 ## Accumulated Context
 
@@ -88,6 +89,8 @@ Recent decisions affecting current work:
 - Plan 02-01: Replaced acceptance-criteria diff (head -20 against whole _tokens.scss) with awk-scoped variant — first 20 hex in _tokens.scss include 15 surface/state colours before $horse-palette starts, so the original guard always exits 1 even when SCSS/TS lockstep is perfect. Scoped diff exits 0; lockstep verified byte-for-byte.
 - Plan 02-01: Authored 3-file Task 2 as a single atomic commit (not split RED/GREEN). The plan's Task 2 has tdd=true but its action prescribes all 3 files together with one verify gate (pnpm test:unit); confirmed RED state separately (spec failed before .ts files existed) without committing the failing state — single commit captures the working contract, matching plan 01-04 spec convention.
 - Plan 02-01: $font-size-{sm,md,lg} values shifted from 13/14/16 to 14/16/20 per UI-SPEC §Typography. main.scss body bumps 14->16 (intentional, modern-minimal density); App.vue uses $font-size-lg at new 20px which is on the path to be replaced when plan 02-04 rewrites App.vue as the three-column shell.
+- Plan 02-02: Reworded anti-pattern reminder comment in AppButton.vue from 'no !important (#2), no outline:none (#4)' to 'no specificity overrides (#2), no focus-removal without replacement (#4)' — the literal forbidden tokens in the plan-prescribed comment would have caused the plan's own acceptance-criteria greps (grep -n '!important', grep -nE 'outline:\\s*none') to flag the documentation comment as a violation. Rule 3 (blocking). Pure comment change; no CSS rule or token consumption modified.
+- Plan 02-02: Followed plan 02-01's TDD-for-SFC-contract convention — each tdd=true task ships as one atomic feat commit (component + spec) preceded by a confirmed RED file-existence check (no commit of failing state). Plan's <verify> blocks gate on type-check + lint + build + grep contracts (not pnpm test:unit), so spec assertions belong in the GREEN commit alongside the implementation.
 
 ### Pending Todos
 
@@ -107,8 +110,8 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-04-26T19:21:00.177Z
-Stopped at: Plan 02-01 complete; ready for plan 02-02 (App Shell + grid + AppHeader + AppButton + placeholder regions)
+Last session: 2026-04-26T19:31:35.146Z
+Stopped at: Plan 02-02 complete; ready for plan 02-03 (HorseList components + horse store seeding under src/features/horses/)
 Resume file: None
 
 **Planned Phase:** 2 (Horse Roster & App Shell) — 4 plans — 2026-04-24T14:55:47.851Z
