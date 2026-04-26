@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: ready_to_plan
-stopped_at: Phase 1 complete (plan 01-04 done; all FOUND-* + STATE-* gates green)
-last_updated: "2026-04-24T11:05:30.740Z"
-last_activity: 2026-04-24
+status: executing
+stopped_at: Plan 02-01 complete; ready for plan 02-02 (App Shell + grid + AppHeader + AppButton + placeholder regions)
+last_updated: "2026-04-26T19:21:00.180Z"
+last_activity: 2026-04-26 — Plan 02-01 complete (tokens expanded, horse palette + names landed)
 progress:
   total_phases: 6
-  completed_phases: 2
-  total_plans: 4
-  completed_plans: 4
-  percent: 33
+  completed_phases: 1
+  total_plans: 8
+  completed_plans: 5
+  percent: 63
 ---
 
 # Project State
@@ -21,22 +21,22 @@ progress:
 See: .planning/PROJECT.md (updated 2026-04-24)
 
 **Core value:** Reviewer clicks Generate Program → Start, watches six animated races run sequentially with overtakes on a 10-lane track, Program and Results panels populate round-by-round — all backed by a clearly-structured Vuex store and component tree that reads like production code.
-**Current focus:** Phase 1 — Foundation & Store Architecture
+**Current focus:** Phase 2 — Horse Roster & App Shell
 
 ## Current Position
 
-Phase: 2 of 6 (horse roster & app shell)
-Plan: Not started
-Status: Ready to plan
-Last activity: 2026-04-24
+Phase: 2 — EXECUTING
+Plan: 2 of 4
+Status: Plan 02-01 complete; ready for plan 02-02 (App Shell + grid + AppHeader + AppButton + placeholder regions)
+Last activity: 2026-04-26 — Plan 02-01 complete (tokens expanded, horse palette + names landed)
 
-Progress: [██████████] 100%
+Progress: [██████░░░░] 63%
 
 ## Performance Metrics
 
 **Velocity:**
 
-- Total plans completed: 4
+- Total plans completed: 5
 - Average duration: —
 - Total execution time: 0 hours
 
@@ -46,6 +46,7 @@ Progress: [██████████] 100%
 |-------|-------|-------|----------|
 | — | — | — | — |
 | 1 | 4 | - | - |
+| 2 | 1 | - | - |
 
 **Recent Trend:**
 
@@ -57,6 +58,7 @@ Progress: [██████████] 100%
 | Phase 01-foundation-store-architecture P02 | 3min | 2 tasks tasks | 8 files files |
 | Phase 01-foundation-store-architecture P03 | 2min | 2 tasks | 14 files |
 | Phase 01-foundation-store-architecture P04 | 3min | 2 tasks tasks | 6 files files |
+| Phase 02-horse-roster-app-shell P01 | 3min | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -83,6 +85,9 @@ Recent decisions affecting current work:
 - Plan 01-04: Used two-step grep (match '=' then filter out ==/===/=>) for STATE-03 guard instead of grep -P — macOS BSD grep lacks Perl lookahead; two-step form portable on both BSD and GNU grep.
 - Plan 01-04: Soft-warn (non-failing) in lint:store when a .vue imports { store } directly — codifies 'components use useStore()/composables' convention without punishing future edge cases.
 - Plan 01-04: Auto-fixed pre-existing prettier issue in src/assets/styles/_tokens.scss (Rule 3 blocking) surfaced by the final Phase 1 gate; no token values changed, only whitespace.
+- Plan 02-01: Replaced acceptance-criteria diff (head -20 against whole _tokens.scss) with awk-scoped variant — first 20 hex in _tokens.scss include 15 surface/state colours before $horse-palette starts, so the original guard always exits 1 even when SCSS/TS lockstep is perfect. Scoped diff exits 0; lockstep verified byte-for-byte.
+- Plan 02-01: Authored 3-file Task 2 as a single atomic commit (not split RED/GREEN). The plan's Task 2 has tdd=true but its action prescribes all 3 files together with one verify gate (pnpm test:unit); confirmed RED state separately (spec failed before .ts files existed) without committing the failing state — single commit captures the working contract, matching plan 01-04 spec convention.
+- Plan 02-01: $font-size-{sm,md,lg} values shifted from 13/14/16 to 14/16/20 per UI-SPEC §Typography. main.scss body bumps 14->16 (intentional, modern-minimal density); App.vue uses $font-size-lg at new 20px which is on the path to be replaced when plan 02-04 rewrites App.vue as the three-column shell.
 
 ### Pending Todos
 
@@ -102,8 +107,8 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-04-24T11:05:30.737Z
-Stopped at: Phase 1 complete (plan 01-04 done; all FOUND-* + STATE-* gates green)
+Last session: 2026-04-26T19:21:00.177Z
+Stopped at: Plan 02-01 complete; ready for plan 02-02 (App Shell + grid + AppHeader + AppButton + placeholder regions)
 Resume file: None
 
-**Planned Phase:** 1 (Foundation & Store Architecture) — 4 plans — 2026-04-24T10:05:40.684Z
+**Planned Phase:** 2 (Horse Roster & App Shell) — 4 plans — 2026-04-24T14:55:47.851Z

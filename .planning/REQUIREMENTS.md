@@ -63,8 +63,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [ ] **UI-01**: Top bar contains the app title on the left and two buttons on the right — "Generate Program" and the Start/Pause/Resume toggle — in a sticky header
 - [ ] **UI-02**: Main layout is a three-column grid: Horse List (left), Race Track (centre, flexible), Program + Results stacked (right)
-- [ ] **UI-03**: Visual direction is modern-minimal — neutral surface colours, one accent colour for CTAs, clear typography, and horse-colour swatches as the only heavily-coloured UI elements
-- [ ] **UI-04**: Layout works on desktop widths ≥1280px without horizontal scroll; narrower widths remain usable but are not explicitly optimised
+- [x] **UI-03
+**: Visual direction is modern-minimal — neutral surface colours, one accent colour for CTAs, clear typography, and horse-colour swatches as the only heavily-coloured UI elements
+- [x] **UI-04
+**: Layout works on desktop widths ≥1280px without horizontal scroll; narrower widths remain usable but are not explicitly optimised
 
 ### Testing
 
@@ -140,8 +142,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | STATE-04 | Phase 4 | Pending |
 | UI-01 | Phase 2 | Pending |
 | UI-02 | Phase 2 | Pending |
-| UI-03 | Phase 2 | Pending |
-| UI-04 | Phase 2 | Pending |
+| UI-03 | Phase 2 | Complete (plan 02-01) |
+| UI-04 | Phase 2 | Complete (plan 02-01) |
 | TEST-01 | Phase 5 | Pending |
 | TEST-02 | Phase 4 | Pending |
 | TEST-03 | Phase 3 | Pending |

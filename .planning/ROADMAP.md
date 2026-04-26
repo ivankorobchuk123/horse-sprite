@@ -47,7 +47,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. The Horse List scrolls vertically when content overflows and keeps its header row pinned
   4. Visual direction reads as modern-minimal — neutral surfaces, one accent colour for CTAs, horse swatches as the only heavy-colour UI elements — and nothing horizontally scrolls at ≥1280px viewport
 **Plans**: 4 plans
-- [ ] 02-01-PLAN.md — Wave 1: Expand _tokens.scss with full Phase 2 design-token surface; HORSE_COLORS + HORSE_NAMES TS constants with Vitest palette guard; UI-03, UI-04
+- [x] 02-01-PLAN.md — Wave 1: Expand _tokens.scss with full Phase 2 design-token surface; HORSE_COLORS + HORSE_NAMES TS constants with Vitest palette guard; UI-03, UI-04
 - [ ] 02-02-PLAN.md — Wave 2: Shared AppButton + AppHeader (sticky top bar with title + two inert primary CTAs); UI-01
 - [ ] 02-03-PLAN.md — Wave 2: Horses store seeding (setList + seed action) + HorseSwatch + HorseListRow + HorseList components; HORSE-01, HORSE-02, HORSE-03
 - [ ] 02-04-PLAN.md — Wave 3: TrackPlaceholder + SidePanelsPlaceholder + AppLayout three-column grid; rewrite App.vue; dispatch horses/seed in main.ts; human-verify checkpoint; UI-02, UI-04
@@ -63,7 +63,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Re-generating while idle resets the prior Program and clears any Results; the Generate button is disabled while a race is running
   4. Vitest covers the program generator — 20 horses in → 6 rounds out, distances match the fixed sequence, no duplicates within a round
 **Plans**: 4 plans
-- [ ] 02-01-PLAN.md — Wave 1: Expand _tokens.scss with full Phase 2 design-token surface; HORSE_COLORS + HORSE_NAMES TS constants with Vitest palette guard; UI-03, UI-04
+- [x] 02-01-PLAN.md — Wave 1: Expand _tokens.scss with full Phase 2 design-token surface; HORSE_COLORS + HORSE_NAMES TS constants with Vitest palette guard; UI-03, UI-04
 - [ ] 02-02-PLAN.md — Wave 2: Shared AppButton + AppHeader (sticky top bar with title + two inert primary CTAs); UI-01
 - [ ] 02-03-PLAN.md — Wave 2: Horses store seeding (setList + seed action) + HorseSwatch + HorseListRow + HorseList components; HORSE-01, HORSE-02, HORSE-03
 - [ ] 02-04-PLAN.md — Wave 3: TrackPlaceholder + SidePanelsPlaceholder + AppLayout three-column grid; rewrite App.vue; dispatch horses/seed in main.ts; human-verify checkpoint; UI-02, UI-04
@@ -80,7 +80,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. The active round renders a 10-lane track with lane numbers on the left, a FINISH line on the right, and a distance label (e.g. "1st Lap 1200m"); horses move lane-bound from start to finish with weighted-random speeds that produce visible overtakes
   5. Vitest covers the race simulation — speed function, tick advancement, finish detection — using seeded randomness for determinism in tests
 **Plans**: 4 plans
-- [ ] 02-01-PLAN.md — Wave 1: Expand _tokens.scss with full Phase 2 design-token surface; HORSE_COLORS + HORSE_NAMES TS constants with Vitest palette guard; UI-03, UI-04
+- [x] 02-01-PLAN.md — Wave 1: Expand _tokens.scss with full Phase 2 design-token surface; HORSE_COLORS + HORSE_NAMES TS constants with Vitest palette guard; UI-03, UI-04
 - [ ] 02-02-PLAN.md — Wave 2: Shared AppButton + AppHeader (sticky top bar with title + two inert primary CTAs); UI-01
 - [ ] 02-03-PLAN.md — Wave 2: Horses store seeding (setList + seed action) + HorseSwatch + HorseListRow + HorseList components; HORSE-01, HORSE-02, HORSE-03
 - [ ] 02-04-PLAN.md — Wave 3: TrackPlaceholder + SidePanelsPlaceholder + AppLayout three-column grid; rewrite App.vue; dispatch horses/seed in main.ts; human-verify checkpoint; UI-02, UI-04
@@ -95,7 +95,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. Results tables render strictly in the order rounds finish — round N's table only appears after round N finishes — and the panel scrolls when content overflows
   3. Every Vuex module (`horses`, `program`, `race`, `results`) has Vitest coverage over mutations, getters, and actions, including edge cases (pause while idle, generate while running, transitions between all FSM states)
 **Plans**: 4 plans
-- [ ] 02-01-PLAN.md — Wave 1: Expand _tokens.scss with full Phase 2 design-token surface; HORSE_COLORS + HORSE_NAMES TS constants with Vitest palette guard; UI-03, UI-04
+- [x] 02-01-PLAN.md — Wave 1: Expand _tokens.scss with full Phase 2 design-token surface; HORSE_COLORS + HORSE_NAMES TS constants with Vitest palette guard; UI-03, UI-04
 - [ ] 02-02-PLAN.md — Wave 2: Shared AppButton + AppHeader (sticky top bar with title + two inert primary CTAs); UI-01
 - [ ] 02-03-PLAN.md — Wave 2: Horses store seeding (setList + seed action) + HorseSwatch + HorseListRow + HorseList components; HORSE-01, HORSE-02, HORSE-03
 - [ ] 02-04-PLAN.md — Wave 3: TrackPlaceholder + SidePanelsPlaceholder + AppLayout three-column grid; rewrite App.vue; dispatch horses/seed in main.ts; human-verify checkpoint; UI-02, UI-04
@@ -118,7 +118,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Store Architecture | 4/4 | Complete    | 2026-04-24 |
-| 2. Horse Roster & App Shell | 0/TBD | Not started | - |
+| 2. Horse Roster & App Shell | 1/4 | In progress | - |
 | 3. Program Generation & Panel | 0/TBD | Not started | - |
 | 4. Race Engine & Track | 0/TBD | Not started | - |
 | 5. Results Panel & Store Test Coverage | 0/TBD | Not started | - |
