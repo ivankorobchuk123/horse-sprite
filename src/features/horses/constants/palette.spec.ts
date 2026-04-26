@@ -1,0 +1,36 @@
+import { describe, it, expect } from 'vitest'
+import { HORSE_COLORS } from '@/features/horses/constants/palette'
+import { HORSE_NAMES } from '@/features/horses/constants/names'
+
+describe('horse palette contract', () => {
+  it('exposes exactly 20 colours', () => {
+    expect(HORSE_COLORS.length).toBe(20)
+  })
+
+  it('every colour is a lowercase 6-digit hex string', () => {
+    const hex = /^#[0-9a-f]{6}$/
+    for (const c of HORSE_COLORS) expect(c).toMatch(hex)
+  })
+
+  it('every colour is unique', () => {
+    expect(new Set(HORSE_COLORS).size).toBe(HORSE_COLORS.length)
+  })
+})
+
+describe('horse names contract', () => {
+  it('exposes exactly 20 names', () => {
+    expect(HORSE_NAMES.length).toBe(20)
+  })
+
+  it('every name is a non-empty trimmed string', () => {
+    for (const n of HORSE_NAMES) {
+      expect(typeof n).toBe('string')
+      expect(n.length).toBeGreaterThan(0)
+      expect(n.trim()).toBe(n)
+    }
+  })
+
+  it('every name is unique', () => {
+    expect(new Set(HORSE_NAMES).size).toBe(HORSE_NAMES.length)
+  })
+})
