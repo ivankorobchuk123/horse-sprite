@@ -35,7 +35,7 @@ Requirements for initial release. Each maps to roadmap phases.
 **: Clicking "Generate Program" creates a schedule of exactly 6 rounds with fixed distances 1200m → 1400m → 1600m → 1800m → 2000m → 2200m in that order
 - [x] **PROG-02
 **: Each round selects 10 distinct horses at random from the pool of 20 (no duplicates within a round; composition differs across rounds)
-- [ ] **PROG-03**: The Program panel displays each round as a labelled table ("1st Lap — 1200m", "2nd Lap — 1400m", …) showing Position (lane/start-number) and horse Name for the 10 selected runners
+- [x] **PROG-03**: The Program panel displays each round as a labelled table ("1st Lap — 1200m", "2nd Lap — 1400m", …) showing Position (lane/start-number) and horse Name for the 10 selected runners
 - [x] **PROG-04
 **: Generating a new Program while races are idle resets any prior Program and clears the Results panel; Generate is disabled while a race is in progress
 
