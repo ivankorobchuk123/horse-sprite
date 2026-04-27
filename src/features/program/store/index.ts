@@ -39,6 +39,11 @@ export const program: Module<ProgramState, RootState> = {
      * program begins. Phase 5 populates the results module; this dispatch
      * is a no-op until then but locks the contract now.
      *
+     * Phase 4 STATE-04 chain: ALSO dispatches `race/markReady` so the race
+     * FSM transitions idle→ready (or finished→ready on re-entry). The
+     * race/setStatus mutation guard silently no-ops if the race is currently
+     * running/paused — UI prevents that path via generateDisabled (Plan 04-04).
+     *
      * Throws when state.horses.list contains fewer than 10 horses (the pure
      * generator's invariant). In normal operation main.ts seeds 20 on boot,
      * so this throw is a defensive guard, not an expected control-flow path.
@@ -47,6 +52,9 @@ export const program: Module<ProgramState, RootState> = {
       const program: Program = generateProgram(rootState.horses.list)
       commit('setRounds', program)
       dispatch('results/clear', null, { root: true })
+      // Phase 4 STATE-04: wake the race FSM. Transitions idle→ready or finished→ready.
+      // No-op via race/setStatus guard if race is currently running/paused.
+      dispatch('race/markReady', null, { root: true })
     },
     /** Manual reset — dispatched by useProgram().clear(). Wipes the program back to []. */
     clear({ commit }): void {
