@@ -93,7 +93,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. Results tables render strictly in the order rounds finish — round N's table only appears after round N finishes — and the panel scrolls when content overflows
   3. Every Vuex module (`horses`, `program`, `race`, `results`) has Vitest coverage over mutations, getters, and actions, including edge cases (pause while idle, generate while running, transitions between all FSM states)
 **Plans**: 3 plans
-- [ ] 05-01-PLAN.md — Wave 1: Replace results/append no-op stub with real action + appendResult mutation; ship index.spec.ts; extend useResults composable to list/count/hasResults; RES-01 (store half), TEST-01 (results module)
+- [x] 05-01-PLAN.md — Wave 1: Replace results/append no-op stub with real action + appendResult mutation; ship index.spec.ts; extend useResults composable to list/count/hasResults; RES-01 (store half), TEST-01 (results module)
 - [ ] 05-02-PLAN.md — Wave 2: ResultsPanel + ResultsRoundTable SFCs mirroring Program counterparts; mount in SidePanelsPlaceholder bottom half; human-verify checkpoint; RES-01 (UI half), RES-02
 - [ ] 05-03-PLAN.md — Wave 3: Add horses/store/index.spec.ts to close TEST-01 (every Vuex module has dedicated coverage of mutations, getters, actions); TEST-01
 **UI hint**: yes

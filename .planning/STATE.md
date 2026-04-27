@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: ready_to_plan
-stopped_at: Completed 04-03-PLAN.md
-last_updated: "2026-04-27T18:27:14.754Z"
+status: executing
+stopped_at: Completed 05-01-PLAN.md
+last_updated: "2026-04-27T21:30:35.814Z"
 last_activity: 2026-04-27
 progress:
   total_phases: 6
   completed_phases: 4
-  total_plans: 15
-  completed_plans: 14
-  percent: 67
+  total_plans: 18
+  completed_plans: 16
+  percent: 89
 ---
 
 # Project State
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-04-24)
 ## Current Position
 
 Phase: 5
-Plan: Not started
-Status: Ready to plan
+Plan: 2 / 3
+Status: In progress
 Last activity: 2026-04-27
 
-Progress: [█████████░] 93%
+Progress: [█████████░] 89%
 
 ## Performance Metrics
 
@@ -68,6 +68,7 @@ Progress: [█████████░] 93%
 | Phase 04-race-engine-track P01 | 10min | 2 tasks tasks | 5 files files |
 | Phase 04-race-engine-track P02 | 3min | 2 tasks tasks | 2 files files |
 | Phase 04-race-engine-track PP03 | 6min | 3 tasks tasks | 8 files files |
+| Phase 05-results-panel-store-test-coverage P01 | 5min | 2 tasks tasks | 3 files files |
 
 ## Accumulated Context
 
@@ -120,6 +121,10 @@ Recent decisions affecting current work:
 - Plan 04-03: race tokens land in _tokens.scss in this plan (not 04-04) so component SCSS compiles standalone — append-only and idempotent across plans
 - Plan 04-03: useRaceEngine has no dedicated unit spec — pure logic covered by 04-02 engine.spec.ts; RACE-03 pause-without-snap covered by 04-04 visual checkpoint + Phase 6 E2E
 - Plan 04-03: finishing order via firstCrossTimestamp Map populated in per-frame loop — Phase 5 Results panel consumes via race/finishRound payload
+- Plan 05-01: Idempotency on roundIndex = REPLACE (not throw, not silent-duplicate) — safest for re-entrant FSM
+- Plan 05-01: Defensive Object.freeze at action boundary even though upstream race module also freezes — TS readonly is structural, runtime freeze is the actual mitigation for T-05-01/T-05-02
+- Plan 05-01: useResults exposes ZERO write dispatchers — results are append-only / FSM-driven; UI never has reason to call append/clear. Renamed finished→list for naming parity with useProgram.rounds / useHorses.list (zero existing consumers).
+- Plan 05-01: Kept locked Phase 1 RaceResult { roundIndex, order } shape — orchestrator-prompt mismatch (mentioned distance/finishingOrder fields) resolved per plan <interfaces> guidance; ResultsPanel computes distance via program.rounds[roundIndex].distance at render time.
 
 ### Pending Todos
 
@@ -139,8 +144,8 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-04-27T18:27:14.751Z
-Stopped at: Completed 04-03-PLAN.md
+Last session: 2026-04-27T21:30:35.811Z
+Stopped at: Completed 05-01-PLAN.md
 Resume file: None
 
-**Planned Phase:** 4 (Race Engine & Track) — 4 plans — 2026-04-27T15:33:55.129Z
+**Planned Phase:** 5 (Results Panel & Store Test Coverage) — 3 plans — 2026-04-27T21:17:05.574Z

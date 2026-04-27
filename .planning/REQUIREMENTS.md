@@ -57,7 +57,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Results
 
-- [ ] **RES-01**: The Results panel appends one table per completed round with the same "Nth Lap — Xm" header format, showing Position (1–10) and horse Name in finishing order
+- [x] **RES-01
+**: The Results panel appends one table per completed round with the same "Nth Lap — Xm" header format, showing Position (1–10) and horse Name in finishing order
 - [ ] **RES-02**: Results render sequentially — round N's table only appears after round N finishes; the panel scrolls when results overflow
 
 ### State Management
@@ -83,7 +84,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Testing
 
-- [ ] **TEST-01**: Unit tests (Vitest) cover every store module — mutations, getters, and actions — including state transitions and edge cases (pause while idle, generate while running, etc.)
+- [x] **TEST-01
+**: Unit tests (Vitest) cover every store module — mutations, getters, and actions — including state transitions and edge cases (pause while idle, generate while running, etc.)
 - [x] **TEST-02
 **: Unit tests cover the race simulation module (horse speed function, tick advancement, finish detection) with deterministic seeded randomness
 - [x] **TEST-03
@@ -149,7 +151,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | RACE-06 | Phase 4 | Complete |
 | RACE-07 | Phase 4 | Complete |
 | RACE-08 | Phase 4 | Complete |
-| RES-01 | Phase 5 | Pending |
+| RES-01 | Phase 5 | Partial — store half complete (plan 05-01: real append + idempotency + composable surface); UI half deferred to plan 05-02 (ResultsPanel SFC) |
 | RES-02 | Phase 5 | Pending |
 | STATE-01 | Phase 1 | Complete (plan 01-02) |
 | STATE-02 | Phase 1 | Complete (plan 01-03) |
@@ -159,7 +161,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | UI-02 | Phase 2 | Complete |
 | UI-03 | Phase 2 | Complete (plan 02-01) |
 | UI-04 | Phase 2 | Complete (plan 02-01) |
-| TEST-01 | Phase 5 | Pending |
+| TEST-01 | Phase 5 | Partial — program/race/results modules covered (plans 03-01, 04-01, 05-01); horses module spec deferred to plan 05-03 |
 | TEST-02 | Phase 4 | Complete |
 | TEST-03 | Phase 3 | Complete (plan 03-01) |
 | TEST-04 | Phase 6 | Pending |
