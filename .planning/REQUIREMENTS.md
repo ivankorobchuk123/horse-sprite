@@ -59,7 +59,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **RES-01
 **: The Results panel appends one table per completed round with the same "Nth Lap — Xm" header format, showing Position (1–10) and horse Name in finishing order
-- [ ] **RES-02**: Results render sequentially — round N's table only appears after round N finishes; the panel scrolls when results overflow
+- [x] **RES-02**: Results render sequentially — round N's table only appears after round N finishes; the panel scrolls when results overflow
 
 ### State Management
 
