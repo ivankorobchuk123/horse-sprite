@@ -18,7 +18,7 @@
 // uni-directional (user click → engine → store dispatch + render loop) and
 // the engine's internal FSM guards absorb double-clicks.
 
-import { computed, useTemplateRef } from 'vue'
+import { computed, ref } from 'vue'
 import type { Ref } from 'vue'
 import AppHeader from '@/components/AppHeader.vue'
 import AppLayout from '@/components/AppLayout.vue'
@@ -37,6 +37,14 @@ interface AppLayoutApi {
 
 const { generate } = useProgram()
 const { status: raceStatus } = useRace()
+
+// Function-style template ref bypasses Vue 3.5's `useTemplateRef('layoutRef')`
+// + `ref="layoutRef"` quirk that landed the ref on instance.refs but left the
+// returned Ref undefined. This pattern is also stable on older Vue 3 minors.
+const appLayoutApi = ref<AppLayoutApi | null>(null)
+function bindAppLayout(el: unknown): void {
+  appLayoutApi.value = (el as AppLayoutApi | null) ?? null
+}
 
 // UI-SPEC §Race FSM Display Contract — verbatim computeds.
 const raceLabel = computed<'Start' | 'Pause' | 'Resume'>(() => {
@@ -59,12 +67,16 @@ const generateDisabled = computed<boolean>(
   () => raceStatus.value === 'running' || raceStatus.value === 'paused',
 )
 
-// Capture the AppLayout exposed API so we can reach RaceTrack's start/pause/resume
-// without coupling App.vue to the AppLayout grid internals.
-const layoutRef = useTemplateRef<AppLayoutApi>('layoutRef')
-
 function onToggleRace(): void {
-  const track = layoutRef.value?.trackRef.value
+  const layout = appLayoutApi.value
+  // The exposed `trackRef` is a Ref<RaceTrackApi | null>; the parent's template-ref
+  // proxy auto-unwraps refs in Vue 3, so `.trackRef` here yields the unwrapped API
+  // when one was wired, or undefined when AppLayout's child <RaceTrack> is unmounted.
+  const trackField = layout?.trackRef as unknown
+  const track =
+    trackField && typeof (trackField as RaceTrackApi).start === 'function'
+      ? (trackField as RaceTrackApi)
+      : ((trackField as { value?: RaceTrackApi | null } | undefined)?.value ?? null)
   if (!track) return
   switch (raceStatus.value) {
     case 'ready':
@@ -90,7 +102,7 @@ function onToggleRace(): void {
       @generate="generate"
       @toggle-race="onToggleRace"
     />
-    <AppLayout ref="layoutRef" />
+    <AppLayout :ref="bindAppLayout" />
   </div>
 </template>
 
