@@ -1,18 +1,15 @@
 <script setup lang="ts">
 // src/components/SidePanelsPlaceholder.vue
-// Phase 2 placeholder for the right column. Top half becomes <ProgramPanel>
-// in Phase 3; bottom half becomes <ResultsPanel> in Phase 5.
+// Right-column container. Phase 3 plan 03 swaps the top half from a dashed
+// placeholder to <ProgramPanel>. The bottom half remains a Results dashed
+// placeholder until Phase 5 ships <ResultsPanel>.
+
+import ProgramPanel from '@/features/program/components/ProgramPanel.vue'
 </script>
 
 <template>
   <div class="side-panels-placeholder">
-    <section
-      class="side-panels-placeholder__panel"
-      role="region"
-      aria-label="Program panel placeholder"
-    >
-      <span class="side-panels-placeholder__label">Program</span>
-    </section>
+    <ProgramPanel />
     <section
       class="side-panels-placeholder__panel"
       role="region"
