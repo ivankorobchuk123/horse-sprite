@@ -1,5 +1,8 @@
 // src/features/results/store/index.ts
-// Namespaced Vuex module for finished-round results. Phase 1 skeleton — Phase 5 populates bodies.
+// Namespaced Vuex module for finished-round results. Phase 5 owns full
+// population (append + capture action + getters). Phase 3 adds only the
+// `clear` mutation + `clear` action that program/generate calls when
+// regenerating (PROG-04 regen-clears-Results half).
 
 import type { Module } from 'vuex'
 import type { RootState } from '@/store/types'
@@ -16,10 +19,17 @@ export const results: Module<ResultsState, RootState> = {
     // all: (state) => state.finished                                                                   // Phase 5
   },
   mutations: {
+    /** Wipe all captured results. Called when a fresh program is generated (PROG-04). */
+    clear(state) {
+      state.finished = []
+    },
     // append(state, result: RaceResult) { state.finished = [...state.finished, result] }               // Phase 5
-    // clear(state) { state.finished = [] }                                                             // Phase 5
   },
   actions: {
+    /** Manual reset hook used by program/generate via root dispatch. Phase 5 keeps this. */
+    clear({ commit }): void {
+      commit('clear')
+    },
     // capture({ commit }, payload: { roundIndex: number; order: ReadonlyArray<string> }) { ... }      // Phase 5
   },
 }
