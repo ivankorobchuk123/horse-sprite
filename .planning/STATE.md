@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: completed
-stopped_at: Plan 04-01 complete; ready for plan 04-02 (engine composable + rAF loop)
-last_updated: "2026-04-27T18:09:54.822Z"
+stopped_at: Plan 04-02 complete; ready for plan 04-03 (useRaceEngine composable + rAF loop)
+last_updated: "2026-04-27T18:15:57.520Z"
 last_activity: 2026-04-27
 progress:
   total_phases: 6
   completed_phases: 3
   total_plans: 15
-  completed_plans: 12
-  percent: 80
+  completed_plans: 13
+  percent: 87
 ---
 
 # Project State
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-04-24)
 ## Current Position
 
 Phase: 4
-Plan: 02
-Status: Plan 04-01 complete; ready for plan 04-02 (engine composable + rAF loop)
+Plan: 03
+Status: Plan 04-02 complete; ready for plan 04-03 (useRaceEngine composable + rAF loop)
 Last activity: 2026-04-27
 
-Progress: [████████░░] 80%
+Progress: [█████████░] 87%
 
 ## Performance Metrics
 
@@ -65,6 +65,7 @@ Progress: [████████░░] 80%
 | Phase 03-program-generation-panel P01 | 2min | 2 tasks tasks | 2 files files |
 | Phase 03-program-generation-panel P02 | 4min | 2 tasks tasks | 4 files files |
 | Phase 04-race-engine-track P01 | 10min | 2 tasks tasks | 5 files files |
+| Phase 04-race-engine-track P02 | 3min | 2 tasks tasks | 2 files files |
 
 ## Accumulated Context
 
@@ -111,6 +112,9 @@ Recent decisions affecting current work:
 - Plan 04-01: added results/append as no-op stub action in this plan (Phase 5 owns the real implementation) — same precedent as Plan 03-02 added results/clear ahead of Phase 5. Locks payload shape { roundIndex, order } so Plan 04-03's engine composable can dispatch with a stable contract.
 - Plan 04-01: spec helper driveTo() dispatches race/markReady directly rather than relying on program/generate to wake the FSM. Task 1's spec tests the race module in isolation; the program → race coupling gets its own dedicated assertion in the program spec (Task 2). Keeps FSM matrix tests independent of program-module wiring choices.
 - Plan 04-01: setStatus mutation has TWO early-return guards (self-loop AND illegal-transition) instead of one combined check. Self-loops are idiomatically distinct from invalid transitions; splitting them makes the guard read like the spec.
+- Plan 04-02: Strict TDD ordering — committed test-first (RED) then feat (GREEN) despite plan body listing Task 1 as engine and Task 2 as spec. Plan's Task 2 action block explicitly anticipates this strict-TDD alternative; chose it to satisfy executor TDD gate enforcement (test→feat sequence in git log) for type:tdd plans.
+- Plan 04-02: Promoted mulberry32 from spec-local (Plan 03-01) to production export from src/features/race/lib/engine.ts. Plan 04-03 useRaceEngine accepts optional rng injection point and Phase 6 E2E needs same PRNG for pause/resume position assertions. Phase 3 spec keeps its local copy — refactoring an already-shipped spec for ~10 LOC of saving is cross-feature coupling not worth it; flagged as candidate for future shared-lib cleanup pass.
+- Plan 04-02: Used toBeCloseTo(value, 6) instead of .toBe(value) for floating-point speed assertions — IEEE-754 multiplication of 60 * 0.505 * 1 is not bit-exact equal to 30.3 (evaluates to 30.300000000000004). 6-digit precision tolerates platform FP variance while still catching contract drift; matches the plan body's approximate-equality language.
 
 ### Pending Todos
 
@@ -130,8 +134,8 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-04-27T18:09:31.842Z
-Stopped at: Plan 04-01 complete; ready for plan 04-02 (engine composable + rAF loop)
+Last session: 2026-04-27T18:15:41.625Z
+Stopped at: Plan 04-02 complete; ready for plan 04-03 (useRaceEngine composable + rAF loop)
 Resume file: None
 
 **Planned Phase:** 4 (Race Engine & Track) — 4 plans — 2026-04-27T15:33:55.129Z

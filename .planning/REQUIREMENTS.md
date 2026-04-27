@@ -46,8 +46,10 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **RACE-03**: Pressing Pause freezes all horse animations mid-round within one animation frame; pressing Resume continues without horses snapping position
 - [ ] **RACE-04**: Each round renders a 10-lane track with lane numbers on the left and a FINISH line on the right; the active round's distance label appears at the bottom of the track (e.g. "1st Lap 1200m")
 - [ ] **RACE-05**: Horses are drawn in their assigned lane and move from the start line toward FINISH over the course of the round
-- [ ] **RACE-06**: Horse speed is a weighted random of condition score (higher condition → higher mean speed) plus per-frame noise, so overtakes can occur and outcomes are not deterministic
-- [ ] **RACE-07**: Animation uses `requestAnimationFrame` with delta-time based movement so speed is framerate-independent; Pause fully cancels the loop and Resume restarts it
+- [x] **RACE-06
+**: Horse speed is a weighted random of condition score (higher condition → higher mean speed) plus per-frame noise, so overtakes can occur and outcomes are not deterministic
+- [x] **RACE-07
+**: Animation uses `requestAnimationFrame` with delta-time based movement so speed is framerate-independent; Pause fully cancels the loop and Resume restarts it
 - [x] **RACE-08
 **: When all 10 horses of a round cross FINISH, the round is marked complete, the final order is captured, and the next round begins (or the series ends after round 6)
 
@@ -80,7 +82,8 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Testing
 
 - [ ] **TEST-01**: Unit tests (Vitest) cover every store module — mutations, getters, and actions — including state transitions and edge cases (pause while idle, generate while running, etc.)
-- [ ] **TEST-02**: Unit tests cover the race simulation module (horse speed function, tick advancement, finish detection) with deterministic seeded randomness
+- [x] **TEST-02
+**: Unit tests cover the race simulation module (horse speed function, tick advancement, finish detection) with deterministic seeded randomness
 - [x] **TEST-03
 **: Unit tests cover the program generator (20 horses in, 6 rounds out, each round has 10 unique horses, distances match spec)
 - [ ] **TEST-04**: At least one E2E test (Playwright) covers the happy path: app loads → Generate Program → Start → all 6 rounds complete → Results shows 6 tables
