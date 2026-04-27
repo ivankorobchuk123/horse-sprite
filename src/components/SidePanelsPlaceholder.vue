@@ -1,22 +1,20 @@
 <script setup lang="ts">
 // src/components/SidePanelsPlaceholder.vue
-// Right-column container. Phase 3 plan 03 swaps the top half from a dashed
-// placeholder to <ProgramPanel>. The bottom half remains a Results dashed
-// placeholder until Phase 5 ships <ResultsPanel>.
+// Right-column container. Phase 3 plan 03 swapped the top half from a
+// dashed placeholder to <ProgramPanel>. Phase 5 plan 02 (this plan) swaps
+// the bottom half from a dashed Results placeholder to <ResultsPanel>.
+// Component name retained (not renamed to "SidePanels") to avoid touching
+// App.vue/AppLayout.vue imports — this is purely a final-state stable
+// container; renaming is deferred to a future cleanup pass.
 
 import ProgramPanel from '@/features/program/components/ProgramPanel.vue'
+import ResultsPanel from '@/features/results/components/ResultsPanel.vue'
 </script>
 
 <template>
   <div class="side-panels-placeholder">
     <ProgramPanel />
-    <section
-      class="side-panels-placeholder__panel"
-      role="region"
-      aria-label="Results panel placeholder"
-    >
-      <span class="side-panels-placeholder__label">Results</span>
-    </section>
+    <ResultsPanel />
   </div>
 </template>
 
@@ -31,20 +29,5 @@ import ProgramPanel from '@/features/program/components/ProgramPanel.vue'
   max-height: calc(100vh - #{$header-height} - 2 * #{$space-4});
   min-height: 320px;
   min-block-size: 0; // grid-rows must collapse for overflow:auto children to scroll
-
-  &__panel {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: $color-surface;
-    border: 1px dashed $color-border;
-    border-radius: $radius-md;
-    color: $color-text-dim;
-  }
-
-  &__label {
-    font-size: $font-size-md;
-    font-weight: $font-weight-regular;
-  }
 }
 </style>
