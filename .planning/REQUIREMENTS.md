@@ -152,7 +152,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | RACE-07 | Phase 4 | Complete |
 | RACE-08 | Phase 4 | Complete |
 | RES-01 | Phase 5 | Partial — store half complete (plan 05-01: real append + idempotency + composable surface); UI half deferred to plan 05-02 (ResultsPanel SFC) |
-| RES-02 | Phase 5 | Pending |
+| RES-02 | Phase 5 | Complete |
 | STATE-01 | Phase 1 | Complete (plan 01-02) |
 | STATE-02 | Phase 1 | Complete (plan 01-03) |
 | STATE-03 | Phase 1 | Complete |

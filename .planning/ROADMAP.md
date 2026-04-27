@@ -16,7 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 2: Horse Roster & App Shell** - 20 uniquely-coloured horses rendered in the left-hand list, inside the three-column desktop layout with sticky top bar (completed 2026-04-27)
 - [x] **Phase 3: Program Generation & Panel** - "Generate Program" produces a 6-round schedule (1200m→2200m, 10 unique horses per round) and the right-hand Program panel populates (completed 2026-04-27)
 - [x] **Phase 4: Race Engine & Track** - requestAnimationFrame race loop with weighted-random speed, Start/Pause/Resume state machine, and a 10-lane animated track that runs all six rounds sequentially (completed 2026-04-27)
-- [ ] **Phase 5: Results Panel & Store Test Coverage** - Results panel appends one table per completed round, and every store module has full Vitest coverage
+- [x] **Phase 5: Results Panel & Store Test Coverage** - Results panel appends one table per completed round, and every store module has full Vitest coverage (completed 2026-04-27)
 - [ ] **Phase 6: E2E Validation & CI Scripts** - Playwright happy-path and pause/resume tests, with `pnpm test:unit` and `pnpm test:e2e` scripts in place
 
 ## Phase Details
@@ -94,7 +94,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Every Vuex module (`horses`, `program`, `race`, `results`) has Vitest coverage over mutations, getters, and actions, including edge cases (pause while idle, generate while running, transitions between all FSM states)
 **Plans**: 3 plans
 - [x] 05-01-PLAN.md — Wave 1: Replace results/append no-op stub with real action + appendResult mutation; ship index.spec.ts; extend useResults composable to list/count/hasResults; RES-01 (store half), TEST-01 (results module)
-- [ ] 05-02-PLAN.md — Wave 2: ResultsPanel + ResultsRoundTable SFCs mirroring Program counterparts; mount in SidePanelsPlaceholder bottom half; human-verify checkpoint; RES-01 (UI half), RES-02
+- [x] 05-02-PLAN.md — Wave 2: ResultsPanel + ResultsRoundTable SFCs mirroring Program counterparts; mount in SidePanelsPlaceholder bottom half; human-verify checkpoint; RES-01 (UI half), RES-02
 - [x] 05-03-PLAN.md — Wave 3: Add horses/store/index.spec.ts to close TEST-01 (every Vuex module has dedicated coverage of mutations, getters, actions); TEST-01
 **UI hint**: yes
 
