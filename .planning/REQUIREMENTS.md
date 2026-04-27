@@ -66,7 +66,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **UI-01
 **: Top bar contains the app title on the left and two buttons on the right — "Generate Program" and the Start/Pause/Resume toggle — in a sticky header
-- [ ] **UI-02**: Main layout is a three-column grid: Horse List (left), Race Track (centre, flexible), Program + Results stacked (right)
+- [x] **UI-02**: Main layout is a three-column grid: Horse List (left), Race Track (centre, flexible), Program + Results stacked (right)
 - [x] **UI-03
 **: Visual direction is modern-minimal — neutral surface colours, one accent colour for CTAs, clear typography, and horse-colour swatches as the only heavily-coloured UI elements
 - [x] **UI-04

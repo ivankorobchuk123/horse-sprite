@@ -44,3 +44,8 @@ playwright-report/
 # GSD planning PDF (case-study brief, not project code)
 Insider - Vue.js Test task .pdf
 
+
+# Playwright artifacts (visual smoke checks)
+.playwright-mcp/
+phase*-*.png
+phase*-*.jpg
