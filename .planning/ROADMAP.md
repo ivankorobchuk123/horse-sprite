@@ -95,7 +95,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 3 plans
 - [x] 05-01-PLAN.md — Wave 1: Replace results/append no-op stub with real action + appendResult mutation; ship index.spec.ts; extend useResults composable to list/count/hasResults; RES-01 (store half), TEST-01 (results module)
 - [ ] 05-02-PLAN.md — Wave 2: ResultsPanel + ResultsRoundTable SFCs mirroring Program counterparts; mount in SidePanelsPlaceholder bottom half; human-verify checkpoint; RES-01 (UI half), RES-02
-- [ ] 05-03-PLAN.md — Wave 3: Add horses/store/index.spec.ts to close TEST-01 (every Vuex module has dedicated coverage of mutations, getters, actions); TEST-01
+- [x] 05-03-PLAN.md — Wave 3: Add horses/store/index.spec.ts to close TEST-01 (every Vuex module has dedicated coverage of mutations, getters, actions); TEST-01
 **UI hint**: yes
 
 ### Phase 6: E2E Validation & CI Scripts
@@ -118,7 +118,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 2. Horse Roster & App Shell | 4/4 | Complete    | 2026-04-27 |
 | 3. Program Generation & Panel | 3/3 | Complete    | 2026-04-27 |
 | 4. Race Engine & Track | 4/4 | Complete    | 2026-04-27 |
-| 5. Results Panel & Store Test Coverage | 0/3 | Not started | - |
+| 5. Results Panel & Store Test Coverage | 3/3 | Complete    | 2026-04-27 |
 | 6. E2E Validation & CI Scripts | 0/TBD | Not started | - |
 
 ---

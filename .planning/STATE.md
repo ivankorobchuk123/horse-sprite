@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 05-01-PLAN.md
-last_updated: "2026-04-27T21:30:35.814Z"
+stopped_at: Completed 05-03-PLAN.md
+last_updated: "2026-04-27T22:00:00.000Z"
 last_activity: 2026-04-27
 progress:
   total_phases: 6
-  completed_phases: 4
+  completed_phases: 5
   total_plans: 18
-  completed_plans: 16
-  percent: 89
+  completed_plans: 17
+  percent: 94
 ---
 
 # Project State
@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-04-24)
 
 ## Current Position
 
-Phase: 5
-Plan: 2 / 3
-Status: In progress
+Phase: 6
+Plan: 1 / TBD
+Status: Ready to plan
 Last activity: 2026-04-27
 
-Progress: [█████████░] 89%
+Progress: [█████████▌] 94%
 
 ## Performance Metrics
 
@@ -69,6 +69,8 @@ Progress: [█████████░] 89%
 | Phase 04-race-engine-track P02 | 3min | 2 tasks tasks | 2 files files |
 | Phase 04-race-engine-track PP03 | 6min | 3 tasks tasks | 8 files files |
 | Phase 05-results-panel-store-test-coverage P01 | 5min | 2 tasks tasks | 3 files files |
+| Phase 05-results-panel-store-test-coverage P02 | ~10min | 2 tasks | 3 files |
+| Phase 05-results-panel-store-test-coverage P03 | ~2min | 1 task | 1 file |
 
 ## Accumulated Context
 
@@ -125,6 +127,9 @@ Recent decisions affecting current work:
 - Plan 05-01: Defensive Object.freeze at action boundary even though upstream race module also freezes — TS readonly is structural, runtime freeze is the actual mitigation for T-05-01/T-05-02
 - Plan 05-01: useResults exposes ZERO write dispatchers — results are append-only / FSM-driven; UI never has reason to call append/clear. Renamed finished→list for naming parity with useProgram.rounds / useHorses.list (zero existing consumers).
 - Plan 05-01: Kept locked Phase 1 RaceResult { roundIndex, order } shape — orchestrator-prompt mismatch (mentioned distance/finishingOrder fields) resolved per plan <interfaces> guidance; ResultsPanel computes distance via program.rounds[roundIndex].distance at render time.
+- Plan 05-03: shipped tdd-flagged plan as a single atomic test() commit (no RED→GREEN cycle) because horses module SUT already shipped in Plan 02-03 — same precedent as Plan 02-03 itself which deferred horses-store spec to TEST-01 / Plan 05-03. Vitest count grew 119→133 (+14 tests in 1 new file).
+- Plan 05-03: kept four-module freshStore() helper (not horses-only minimal store) — module-isolation test (Test 14) requires program/race/results modules to verify cross-module non-bleed; cost trivial (worker boot dominates), parity with sibling specs improves reviewer experience.
+- Plan 05-03: prettier auto-fixed two array-literal line wraps post-Write (Rule 3 blocking) — pure formatting, zero test logic changed; folded into the single atomic test(05-03) commit.
 
 ### Pending Todos
 
@@ -144,8 +149,8 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-04-27T21:30:35.811Z
-Stopped at: Completed 05-01-PLAN.md
+Last session: 2026-04-27T22:00:00.000Z
+Stopped at: Completed 05-03-PLAN.md (Phase 5 complete — TEST-01 closed; all 4 Vuex modules have dedicated specs)
 Resume file: None
 
-**Planned Phase:** 5 (Results Panel & Store Test Coverage) — 3 plans — 2026-04-27T21:17:05.574Z
+**Planned Phase:** 6 (E2E Validation & CI Scripts) — TBD plans — next

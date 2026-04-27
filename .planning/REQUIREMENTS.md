@@ -161,7 +161,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | UI-02 | Phase 2 | Complete |
 | UI-03 | Phase 2 | Complete (plan 02-01) |
 | UI-04 | Phase 2 | Complete (plan 02-01) |
-| TEST-01 | Phase 5 | Partial — program/race/results modules covered (plans 03-01, 04-01, 05-01); horses module spec deferred to plan 05-03 |
+| TEST-01 | Phase 5 | Complete (plan 05-03 closes gap — all 4 modules covered) |
 | TEST-02 | Phase 4 | Complete |
 | TEST-03 | Phase 3 | Complete (plan 03-01) |
 | TEST-04 | Phase 6 | Pending |
