@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: planning
-stopped_at: Plan 03-01 complete; ready for plan 03-02 (Vuex program/generate action wiring + program/clear results integration)
-last_updated: "2026-04-27T11:32:29.814Z"
+status: executing
+stopped_at: Plan 03-02 complete; ready for plan 03-03 (ProgramPanel UI mount + AppHeader Generate button wiring)
+last_updated: "2026-04-27T11:41:21.916Z"
 last_activity: 2026-04-27
 progress:
   total_phases: 6
   completed_phases: 2
   total_plans: 11
-  completed_plans: 9
-  percent: 82
+  completed_plans: 10
+  percent: 91
 ---
 
 # Project State
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-04-24)
 ## Current Position
 
 Phase: 3
-Plan: 1 of 3 complete; ready for plan 03-02
-Status: In progress
+Plan: 2 of 3 complete; ready for plan 03-03
+Status: Ready to execute
 Last activity: 2026-04-27
 
-Progress: [████████░░] 82%
+Progress: [█████████░] 91%
 
 ## Performance Metrics
 
@@ -62,6 +62,7 @@ Progress: [████████░░] 82%
 | Phase 02-horse-roster-app-shell P02 | 4min | 2 tasks tasks | 5 files files |
 | Phase 02-horse-roster-app-shell PP03 | 4min | 2 tasks tasks | 6 files files |
 | Phase 03-program-generation-panel P01 | 2min | 2 tasks tasks | 2 files files |
+| Phase 03-program-generation-panel P02 | 4min | 2 tasks tasks | 4 files files |
 
 ## Accumulated Context
 
@@ -100,6 +101,10 @@ Recent decisions affecting current work:
 - Plan 03-01: Independent Fisher–Yates per round (not one global shuffle re-sliced) — directly satisfies PROG-02 'composition varies across rounds' at the algorithm level rather than via a heuristic
 - Plan 03-01: Triple Object.freeze (runners array, Round object, Program array) — Plan 02 will commit result directly into Vuex state; frozen-by-construction prevents accidental in-place mutations downstream and makes strict-mode store guard a no-op on this path
 - Plan 03-01: ROUND_DISTANCES typed as readonly [1200,1400,1600,1800,2000,2200] tuple via 'as const' — lets .map((distance, index) => ...) narrow distance to Round.distance literal-union with no cast
+- Plan 03-02: Added results/clear (mutation + action) in this plan despite results module being Phase 5's — program/generate's root dispatch needs the target to exist for PROG-04 regen-clears-Results to lock at the contract level. 4 lines now beats a no-op fallback or comment-and-defer.
+- Plan 03-02: Used sync expect(() => store.dispatch(...)).toThrow(...) instead of plan's await...rejects.toThrow(...) for the <10-horses test — Vuex 4.1 wrappedActionHandler (cjs.js:324) calls action handlers synchronously and only Promise-wraps the return value; sync throws escape dispatch() before any Promise forms. Pure assertion-shape fix, production behavior unchanged.
+- Plan 03-02: Generate action stays synchronous — generateProgram is pure CPU and dispatch('results/clear', ...) resolves sync. async would only insert a useless microtask delay before the commit lands.
+- Plan 03-02: freshStore() rebuilds the store per beforeEach — Vuex 4 has no replaceState shortcut for module-state-factories; createStore-per-test is the canonical Vuex 4 unit pattern and matches what main.ts does in production.
 
 ### Pending Todos
 
@@ -119,8 +124,8 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-04-27T11:32:29.811Z
-Stopped at: Plan 03-01 complete; ready for plan 03-02 (Vuex program/generate action wiring + program/clear results integration)
+Last session: 2026-04-27T11:41:21.913Z
+Stopped at: Plan 03-02 complete; ready for plan 03-03 (ProgramPanel UI mount + AppHeader Generate button wiring)
 Resume file: None
 
 **Planned Phase:** 3 (Program Generation & Panel) — 3 plans — 2026-04-27T11:19:37.547Z

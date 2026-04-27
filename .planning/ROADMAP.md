@@ -64,7 +64,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. Vitest covers the program generator — 20 horses in → 6 rounds out, distances match the fixed sequence, no duplicates within a round
 **Plans**: 3 plans
 - [ ] 03-01-PLAN.md — Wave 1: Pure generateProgram(horses, rng?) function in src/features/program/lib/ + Vitest spec covering TEST-03 contract (TDD plan); PROG-01, PROG-02, TEST-03
-- [ ] 03-02-PLAN.md — Wave 2: Populate program Vuex module (setRounds + clear mutations, generate action) + extend useProgram composable + add results/clear mutation + integration spec; PROG-01, PROG-02, PROG-04 (regen-resets-state half)
+- [x] 03-02-PLAN.md — Wave 2: Populate program Vuex module (setRounds + clear mutations, generate action) + extend useProgram composable + add results/clear mutation + integration spec; PROG-01, PROG-02, PROG-04 (regen-resets-state half)
 - [ ] 03-03-PLAN.md — Wave 3: ProgramPanel + ProgramRoundTable feature components + wire SidePanelsPlaceholder + listen to @generate in App.vue + human-verify checkpoint; PROG-03, PROG-04 (click-pathway half)
 
 ### Phase 4: Race Engine & Track
@@ -117,7 +117,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 |-------|----------------|--------|-----------|
 | 1. Foundation & Store Architecture | 4/4 | Complete    | 2026-04-24 |
 | 2. Horse Roster & App Shell | 4/4 | Complete    | 2026-04-27 |
-| 3. Program Generation & Panel | 1/3 | In progress | - |
+| 3. Program Generation & Panel | 2/3 | In progress | - |
 | 4. Race Engine & Track | 0/TBD | Not started | - |
 | 5. Results Panel & Store Test Coverage | 0/TBD | Not started | - |
 | 6. E2E Validation & CI Scripts | 0/TBD | Not started | - |

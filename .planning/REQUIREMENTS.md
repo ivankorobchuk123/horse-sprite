@@ -36,7 +36,8 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **PROG-02
 **: Each round selects 10 distinct horses at random from the pool of 20 (no duplicates within a round; composition differs across rounds)
 - [ ] **PROG-03**: The Program panel displays each round as a labelled table ("1st Lap — 1200m", "2nd Lap — 1400m", …) showing Position (lane/start-number) and horse Name for the 10 selected runners
-- [ ] **PROG-04**: Generating a new Program while races are idle resets any prior Program and clears the Results panel; Generate is disabled while a race is in progress
+- [x] **PROG-04
+**: Generating a new Program while races are idle resets any prior Program and clears the Results panel; Generate is disabled while a race is in progress
 
 ### Race Execution
 
@@ -132,7 +133,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PROG-01 | Phase 3 | Complete (plan 03-01) |
 | PROG-02 | Phase 3 | Complete (plan 03-01) |
 | PROG-03 | Phase 3 | Pending |
-| PROG-04 | Phase 3 | Pending |
+| PROG-04 | Phase 3 | Partial — regen-resets-state half complete (plan 03-02); disabled-while-running half deferred to Phase 4 (race FSM) |
 | RACE-01 | Phase 4 | Pending |
 | RACE-02 | Phase 4 | Pending |
 | RACE-03 | Phase 4 | Pending |
