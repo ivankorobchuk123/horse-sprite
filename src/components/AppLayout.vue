@@ -1,13 +1,26 @@
 <script setup lang="ts">
 // src/components/AppLayout.vue
 // Three-column desktop body grid. Fixed left (280) + flex centre (min 640) +
-// fixed right (360). Consumed by App.vue; hosts HorseList + TrackPlaceholder +
-// SidePanelsPlaceholder in Phase 2. Phase 3/4/5 replace the placeholders; the
-// grid itself does not change.
+// fixed right (360). Consumed by App.vue; hosts HorseList + RaceTrack +
+// SidePanelsPlaceholder. Phase 4 swaps the Phase 2 centre-column placeholder
+// for the real RaceTrack and exposes trackRef so App.vue's onToggleRace
+// handler can call RaceTrack's defineExposed start/pause/resume API per the
+// FSM display contract.
 
+import { useTemplateRef } from 'vue'
 import HorseList from '@/features/horses/components/HorseList.vue'
-import TrackPlaceholder from '@/features/race/components/TrackPlaceholder.vue'
+import RaceTrack from '@/features/race/components/RaceTrack.vue'
 import SidePanelsPlaceholder from '@/components/SidePanelsPlaceholder.vue'
+
+interface RaceTrackApi {
+  start: () => void
+  pause: () => void
+  resume: () => void
+}
+
+const trackRef = useTemplateRef<RaceTrackApi>('trackRef')
+
+defineExpose({ trackRef })
 </script>
 
 <template>
@@ -16,7 +29,7 @@ import SidePanelsPlaceholder from '@/components/SidePanelsPlaceholder.vue'
       <HorseList />
     </div>
     <div class="app-layout__region region-track">
-      <TrackPlaceholder />
+      <RaceTrack ref="trackRef" />
     </div>
     <div class="app-layout__region region-side-panels">
       <SidePanelsPlaceholder />
@@ -26,6 +39,7 @@ import SidePanelsPlaceholder from '@/components/SidePanelsPlaceholder.vue'
 
 <style lang="scss" scoped>
 // Tokens auto-injected via _tokens.scss.
+// PHASE 4: no grid changes — only the centre-column component swap.
 
 .app-layout {
   display: grid;
