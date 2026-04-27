@@ -64,10 +64,7 @@ export const results: Module<ResultsState, RootState> = {
      * by the engine's per-round position buffer, so we capture a stable
      * snapshot here before committing the mutation.
      */
-    append(
-      { commit },
-      payload: { roundIndex: number; order: ReadonlyArray<string> },
-    ): void {
+    append({ commit }, payload: { roundIndex: number; order: ReadonlyArray<string> }): void {
       const result: RaceResult = {
         roundIndex: payload.roundIndex,
         order: Object.freeze([...payload.order]),
