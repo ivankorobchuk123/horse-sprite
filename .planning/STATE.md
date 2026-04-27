@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: ready_to_plan
-stopped_at: Plan 03-02 complete; ready for plan 03-03 (ProgramPanel UI mount + AppHeader Generate button wiring)
-last_updated: "2026-04-27T11:41:21.916Z"
+status: completed
+stopped_at: Plan 04-01 complete; ready for plan 04-02 (engine composable + rAF loop)
+last_updated: "2026-04-27T18:09:54.822Z"
 last_activity: 2026-04-27
 progress:
   total_phases: 6
   completed_phases: 3
-  total_plans: 11
-  completed_plans: 10
-  percent: 50
+  total_plans: 15
+  completed_plans: 12
+  percent: 80
 ---
 
 # Project State
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-04-24)
 ## Current Position
 
 Phase: 4
-Plan: Not started
-Status: Ready to plan
+Plan: 02
+Status: Plan 04-01 complete; ready for plan 04-02 (engine composable + rAF loop)
 Last activity: 2026-04-27
 
-Progress: [█████████░] 91%
+Progress: [████████░░] 80%
 
 ## Performance Metrics
 
@@ -64,6 +64,7 @@ Progress: [█████████░] 91%
 | Phase 02-horse-roster-app-shell PP03 | 4min | 2 tasks tasks | 6 files files |
 | Phase 03-program-generation-panel P01 | 2min | 2 tasks tasks | 2 files files |
 | Phase 03-program-generation-panel P02 | 4min | 2 tasks tasks | 4 files files |
+| Phase 04-race-engine-track P01 | 10min | 2 tasks tasks | 5 files files |
 
 ## Accumulated Context
 
@@ -106,6 +107,10 @@ Recent decisions affecting current work:
 - Plan 03-02: Used sync expect(() => store.dispatch(...)).toThrow(...) instead of plan's await...rejects.toThrow(...) for the <10-horses test — Vuex 4.1 wrappedActionHandler (cjs.js:324) calls action handlers synchronously and only Promise-wraps the return value; sync throws escape dispatch() before any Promise forms. Pure assertion-shape fix, production behavior unchanged.
 - Plan 03-02: Generate action stays synchronous — generateProgram is pure CPU and dispatch('results/clear', ...) resolves sync. async would only insert a useless microtask delay before the commit lands.
 - Plan 03-02: freshStore() rebuilds the store per beforeEach — Vuex 4 has no replaceState shortcut for module-state-factories; createStore-per-test is the canonical Vuex 4 unit pattern and matches what main.ts does in production.
+- Plan 04-01: chose option (b) per UI-SPEC §Race FSM Transition Table — program/generate explicitly dispatches race/markReady (cross-module dispatch in action body) rather than option (a) subscriber pattern in main.ts. Coupling visible/auditable in action body; matches pre-existing results/clear dispatch convention.
+- Plan 04-01: added results/append as no-op stub action in this plan (Phase 5 owns the real implementation) — same precedent as Plan 03-02 added results/clear ahead of Phase 5. Locks payload shape { roundIndex, order } so Plan 04-03's engine composable can dispatch with a stable contract.
+- Plan 04-01: spec helper driveTo() dispatches race/markReady directly rather than relying on program/generate to wake the FSM. Task 1's spec tests the race module in isolation; the program → race coupling gets its own dedicated assertion in the program spec (Task 2). Keeps FSM matrix tests independent of program-module wiring choices.
+- Plan 04-01: setStatus mutation has TWO early-return guards (self-loop AND illegal-transition) instead of one combined check. Self-loops are idiomatically distinct from invalid transitions; splitting them makes the guard read like the spec.
 
 ### Pending Todos
 
@@ -125,8 +130,8 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-04-27T11:41:21.913Z
-Stopped at: Plan 03-02 complete; ready for plan 03-03 (ProgramPanel UI mount + AppHeader Generate button wiring)
+Last session: 2026-04-27T18:09:31.842Z
+Stopped at: Plan 04-01 complete; ready for plan 04-02 (engine composable + rAF loop)
 Resume file: None
 
-**Planned Phase:** 3 (Program Generation & Panel) — 3 plans — 2026-04-27T11:19:37.547Z
+**Planned Phase:** 4 (Race Engine & Track) — 4 plans — 2026-04-27T15:33:55.129Z

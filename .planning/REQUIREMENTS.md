@@ -48,7 +48,8 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **RACE-05**: Horses are drawn in their assigned lane and move from the start line toward FINISH over the course of the round
 - [ ] **RACE-06**: Horse speed is a weighted random of condition score (higher condition → higher mean speed) plus per-frame noise, so overtakes can occur and outcomes are not deterministic
 - [ ] **RACE-07**: Animation uses `requestAnimationFrame` with delta-time based movement so speed is framerate-independent; Pause fully cancels the loop and Resume restarts it
-- [ ] **RACE-08**: When all 10 horses of a round cross FINISH, the round is marked complete, the final order is captured, and the next round begins (or the series ends after round 6)
+- [x] **RACE-08
+**: When all 10 horses of a round cross FINISH, the round is marked complete, the final order is captured, and the next round begins (or the series ends after round 6)
 
 ### Results
 
@@ -63,7 +64,8 @@ Requirements for initial release. Each maps to roadmap phases.
 **: The store is split into namespaced modules by feature (`horses`, `program`, `race`, `results`), each with typed state, getters, mutations, and actions
 - [x] **STATE-03
 **: Components never mutate state directly — only dispatch actions; no cross-module state reads without going through getters
-- [ ] **STATE-04**: Race status is a finite-state enum (`idle` | `ready` | `running` | `paused` | `finished`) with explicit transitions in the race module
+- [x] **STATE-04
+**: Race status is a finite-state enum (`idle` | `ready` | `running` | `paused` | `finished`) with explicit transitions in the race module
 
 ### UI Layout
 
