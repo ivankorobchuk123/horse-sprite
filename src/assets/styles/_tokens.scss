@@ -149,3 +149,25 @@ $z-modal: 100;
     transition: none;
   }
 }
+
+// ---------------------------------------------------------------------------
+// Race / Phase 4 — track surface, lanes, runner, finish line, distance label
+// Locked by 04-UI-SPEC.md §New tokens this phase adds. Plan 04-03 appends
+// these as a single additive block; Plan 04-04 references them in the
+// orchestrator component. Append-only and idempotent across plans.
+// ---------------------------------------------------------------------------
+$track-lane-height: 44px; // = $row-height — visual cohesion with HorseList rows
+$track-lane-gap: 4px; // = $space-1 — vertical breathing room between lanes
+$track-lane-number-width: 40px; // = $space-10 — left gutter cell for lane numbers
+$track-finish-line-width: 4px; // accent strip width on the right edge
+$track-finish-line-padding: 8px; // = $space-2 — inset between rightmost runner pos and finish
+$track-distance-label-height: 32px; // = $space-8 — bottom strip for "1st Lap — 1200m"
+$track-padding: 16px; // = $space-4 — outer panel padding
+$track-horse-size: 24px; // = $space-6 — runner swatch diameter (vs 20px list swatch)
+$track-horse-elevation: $shadow-sm; // subtle drop shadow lifts runner off the lane
+$z-track-runner: 6; // above $z-base + $z-sticky-row, below $z-header
+$color-track-surface: $color-surface; // outer panel — same white as Horse List
+$color-track-lane: $color-surface-alt; // lane stripe fill — barely-there grey
+$color-track-lane-divider: $color-border; // 1px line between lanes (no-gap variant)
+$color-track-lane-number: $color-text-dim; // muted lane number text
+$color-track-distance-label: $color-text; // primary chrome — round identifier
