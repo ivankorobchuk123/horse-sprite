@@ -101,4 +101,11 @@ describe('program Vuex module — PROG-01, PROG-02, PROG-04 (regen-resets-state)
       .sort()
     expect(programMutations).toEqual(['program/clear', 'program/setRounds'])
   })
+
+  it('Phase 4 STATE-04: after generate, race FSM transitions idle → ready', async () => {
+    expect(store.state.race.status).toBe('idle') // pre-condition: fresh store
+    await store.dispatch('horses/seed')
+    await store.dispatch('program/generate')
+    expect(store.state.race.status).toBe('ready') // post-condition: race woken
+  })
 })
