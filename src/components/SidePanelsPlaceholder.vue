@@ -28,8 +28,9 @@ import ProgramPanel from '@/features/program/components/ProgramPanel.vue'
   grid-template-rows: 1fr 1fr;
   gap: $space-4;
   width: $col-right-width;
-  height: 100%;
+  max-height: calc(100vh - #{$header-height} - 2 * #{$space-4});
   min-height: 320px;
+  min-block-size: 0; // grid-rows must collapse for overflow:auto children to scroll
 
   &__panel {
     display: flex;
