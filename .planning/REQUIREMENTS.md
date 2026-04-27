@@ -123,9 +123,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FOUND-03 | Phase 1 | Complete (plan 01-02) |
 | FOUND-04 | Phase 1 | Complete (plan 01-02) |
 | FOUND-05 | Phase 1 | Complete (plan 01-02) |
-| HORSE-01 | Phase 2 | Pending |
-| HORSE-02 | Phase 2 | Pending |
-| HORSE-03 | Phase 2 | Pending |
+| HORSE-01 | Phase 2 | Complete |
+| HORSE-02 | Phase 2 | Complete |
+| HORSE-03 | Phase 2 | Complete |
 | PROG-01 | Phase 3 | Pending |
 | PROG-02 | Phase 3 | Pending |
 | PROG-03 | Phase 3 | Pending |
@@ -144,8 +144,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | STATE-02 | Phase 1 | Complete (plan 01-03) |
 | STATE-03 | Phase 1 | Complete |
 | STATE-04 | Phase 4 | Pending |
-| UI-01 | Phase 2 | Pending |
-| UI-02 | Phase 2 | Pending |
+| UI-01 | Phase 2 | Complete |
+| UI-02 | Phase 2 | Complete |
 | UI-03 | Phase 2 | Complete (plan 02-01) |
 | UI-04 | Phase 2 | Complete (plan 02-01) |
 | TEST-01 | Phase 5 | Pending |

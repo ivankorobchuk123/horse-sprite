@@ -13,7 +13,7 @@ From an empty directory to a reviewer-ready Vue 3 submission: first lay down a s
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation & Store Architecture** - Vue 3 + Vite + TS + Vuex scaffolding with strict typing, feature folders, and the four namespaced store modules wired as empty-but-typed skeletons (completed 2026-04-24)
-- [ ] **Phase 2: Horse Roster & App Shell** - 20 uniquely-coloured horses rendered in the left-hand list, inside the three-column desktop layout with sticky top bar
+- [x] **Phase 2: Horse Roster & App Shell** - 20 uniquely-coloured horses rendered in the left-hand list, inside the three-column desktop layout with sticky top bar (completed 2026-04-27)
 - [ ] **Phase 3: Program Generation & Panel** - "Generate Program" produces a 6-round schedule (1200m→2200m, 10 unique horses per round) and the right-hand Program panel populates
 - [ ] **Phase 4: Race Engine & Track** - requestAnimationFrame race loop with weighted-random speed, Start/Pause/Resume state machine, and a 10-lane animated track that runs all six rounds sequentially
 - [ ] **Phase 5: Results Panel & Store Test Coverage** - Results panel appends one table per completed round, and every store module has full Vitest coverage
@@ -48,9 +48,9 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. Visual direction reads as modern-minimal — neutral surfaces, one accent colour for CTAs, horse swatches as the only heavy-colour UI elements — and nothing horizontally scrolls at ≥1280px viewport
 **Plans**: 4 plans
 - [x] 02-01-PLAN.md — Wave 1: Expand _tokens.scss with full Phase 2 design-token surface; HORSE_COLORS + HORSE_NAMES TS constants with Vitest palette guard; UI-03, UI-04
-- [ ] 02-02-PLAN.md — Wave 2: Shared AppButton + AppHeader (sticky top bar with title + two inert primary CTAs); UI-01
-- [ ] 02-03-PLAN.md — Wave 2: Horses store seeding (setList + seed action) + HorseSwatch + HorseListRow + HorseList components; HORSE-01, HORSE-02, HORSE-03
-- [ ] 02-04-PLAN.md — Wave 3: TrackPlaceholder + SidePanelsPlaceholder + AppLayout three-column grid; rewrite App.vue; dispatch horses/seed in main.ts; human-verify checkpoint; UI-02, UI-04
+- [x] 02-02-PLAN.md — Wave 2: Shared AppButton + AppHeader (sticky top bar with title + two inert primary CTAs); UI-01
+- [x] 02-03-PLAN.md — Wave 2: Horses store seeding (setList + seed action) + HorseSwatch + HorseListRow + HorseList components; HORSE-01, HORSE-02, HORSE-03
+- [x] 02-04-PLAN.md — Wave 3: TrackPlaceholder + SidePanelsPlaceholder + AppLayout three-column grid; rewrite App.vue; dispatch horses/seed in main.ts; human-verify checkpoint; UI-02, UI-04
 **UI hint**: yes
 
 ### Phase 3: Program Generation & Panel
@@ -118,7 +118,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Store Architecture | 4/4 | Complete    | 2026-04-24 |
-| 2. Horse Roster & App Shell | 1/4 | In progress | - |
+| 2. Horse Roster & App Shell | 4/4 | Complete    | 2026-04-27 |
 | 3. Program Generation & Panel | 0/TBD | Not started | - |
 | 4. Race Engine & Track | 0/TBD | Not started | - |
 | 5. Results Panel & Store Test Coverage | 0/TBD | Not started | - |
