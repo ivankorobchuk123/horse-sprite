@@ -92,11 +92,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   1. After each round finishes, a new "Nth Lap — Xm" table appears in the Results panel with Positions 1–10 and horse names in finishing order
   2. Results tables render strictly in the order rounds finish — round N's table only appears after round N finishes — and the panel scrolls when content overflows
   3. Every Vuex module (`horses`, `program`, `race`, `results`) has Vitest coverage over mutations, getters, and actions, including edge cases (pause while idle, generate while running, transitions between all FSM states)
-**Plans**: 4 plans
-- [x] 02-01-PLAN.md — Wave 1: Expand _tokens.scss with full Phase 2 design-token surface; HORSE_COLORS + HORSE_NAMES TS constants with Vitest palette guard; UI-03, UI-04
-- [ ] 02-02-PLAN.md — Wave 2: Shared AppButton + AppHeader (sticky top bar with title + two inert primary CTAs); UI-01
-- [ ] 02-03-PLAN.md — Wave 2: Horses store seeding (setList + seed action) + HorseSwatch + HorseListRow + HorseList components; HORSE-01, HORSE-02, HORSE-03
-- [ ] 02-04-PLAN.md — Wave 3: TrackPlaceholder + SidePanelsPlaceholder + AppLayout three-column grid; rewrite App.vue; dispatch horses/seed in main.ts; human-verify checkpoint; UI-02, UI-04
+**Plans**: 3 plans
+- [ ] 05-01-PLAN.md — Wave 1: Replace results/append no-op stub with real action + appendResult mutation; ship index.spec.ts; extend useResults composable to list/count/hasResults; RES-01 (store half), TEST-01 (results module)
+- [ ] 05-02-PLAN.md — Wave 2: ResultsPanel + ResultsRoundTable SFCs mirroring Program counterparts; mount in SidePanelsPlaceholder bottom half; human-verify checkpoint; RES-01 (UI half), RES-02
+- [ ] 05-03-PLAN.md — Wave 3: Add horses/store/index.spec.ts to close TEST-01 (every Vuex module has dedicated coverage of mutations, getters, actions); TEST-01
 **UI hint**: yes
 
 ### Phase 6: E2E Validation & CI Scripts
@@ -119,7 +118,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 2. Horse Roster & App Shell | 4/4 | Complete    | 2026-04-27 |
 | 3. Program Generation & Panel | 3/3 | Complete    | 2026-04-27 |
 | 4. Race Engine & Track | 4/4 | Complete    | 2026-04-27 |
-| 5. Results Panel & Store Test Coverage | 0/TBD | Not started | - |
+| 5. Results Panel & Store Test Coverage | 0/3 | Not started | - |
 | 6. E2E Validation & CI Scripts | 0/TBD | Not started | - |
 
 ---
