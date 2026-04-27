@@ -62,12 +62,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. Each round contains exactly 10 distinct horses drawn from the 20, and round composition differs across rounds (verified by test and visible in the panel)
   3. Re-generating while idle resets the prior Program and clears any Results; the Generate button is disabled while a race is running
   4. Vitest covers the program generator — 20 horses in → 6 rounds out, distances match the fixed sequence, no duplicates within a round
-**Plans**: 4 plans
-- [x] 02-01-PLAN.md — Wave 1: Expand _tokens.scss with full Phase 2 design-token surface; HORSE_COLORS + HORSE_NAMES TS constants with Vitest palette guard; UI-03, UI-04
-- [ ] 02-02-PLAN.md — Wave 2: Shared AppButton + AppHeader (sticky top bar with title + two inert primary CTAs); UI-01
-- [ ] 02-03-PLAN.md — Wave 2: Horses store seeding (setList + seed action) + HorseSwatch + HorseListRow + HorseList components; HORSE-01, HORSE-02, HORSE-03
-- [ ] 02-04-PLAN.md — Wave 3: TrackPlaceholder + SidePanelsPlaceholder + AppLayout three-column grid; rewrite App.vue; dispatch horses/seed in main.ts; human-verify checkpoint; UI-02, UI-04
-**UI hint**: yes
+**Plans**: 3 plans
+- [ ] 03-01-PLAN.md — Wave 1: Pure generateProgram(horses, rng?) function in src/features/program/lib/ + Vitest spec covering TEST-03 contract (TDD plan); PROG-01, PROG-02, TEST-03
+- [ ] 03-02-PLAN.md — Wave 2: Populate program Vuex module (setRounds + clear mutations, generate action) + extend useProgram composable + add results/clear mutation + integration spec; PROG-01, PROG-02, PROG-04 (regen-resets-state half)
+- [ ] 03-03-PLAN.md — Wave 3: ProgramPanel + ProgramRoundTable feature components + wire SidePanelsPlaceholder + listen to @generate in App.vue + human-verify checkpoint; PROG-03, PROG-04 (click-pathway half)
 
 ### Phase 4: Race Engine & Track
 **Goal**: Deliver the centrepiece of the submission — horses visibly moving and overtaking on a 10-lane track across all six rounds, driven by a clean requestAnimationFrame loop and a finite-state Start/Pause/Resume machine that never snaps position on resume.
