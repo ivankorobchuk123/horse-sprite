@@ -132,7 +132,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | HORSE-03 | Phase 2 | Complete |
 | PROG-01 | Phase 3 | Complete (plan 03-01) |
 | PROG-02 | Phase 3 | Complete (plan 03-01) |
-| PROG-03 | Phase 3 | Pending |
+| PROG-03 | Phase 3 | Complete |
 | PROG-04 | Phase 3 | Partial — regen-resets-state half complete (plan 03-02); disabled-while-running half deferred to Phase 4 (race FSM) |
 | RACE-01 | Phase 4 | Pending |
 | RACE-02 | Phase 4 | Pending |
