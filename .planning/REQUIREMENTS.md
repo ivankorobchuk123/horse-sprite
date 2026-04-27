@@ -43,9 +43,11 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [ ] **RACE-01**: Clicking "Start" begins the first round of the Program; subsequent rounds start automatically, one after the other, until the sixth round finishes
 - [ ] **RACE-02**: The same button toggles between labels/actions based on state — "Start" when idle with a Program ready, "Pause" while a round is running, "Resume" while paused — disabled when no Program exists
-- [ ] **RACE-03**: Pressing Pause freezes all horse animations mid-round within one animation frame; pressing Resume continues without horses snapping position
+- [x] **RACE-03
+**: Pressing Pause freezes all horse animations mid-round within one animation frame; pressing Resume continues without horses snapping position
 - [ ] **RACE-04**: Each round renders a 10-lane track with lane numbers on the left and a FINISH line on the right; the active round's distance label appears at the bottom of the track (e.g. "1st Lap 1200m")
-- [ ] **RACE-05**: Horses are drawn in their assigned lane and move from the start line toward FINISH over the course of the round
+- [x] **RACE-05
+**: Horses are drawn in their assigned lane and move from the start line toward FINISH over the course of the round
 - [x] **RACE-06
 **: Horse speed is a weighted random of condition score (higher condition → higher mean speed) plus per-frame noise, so overtakes can occur and outcomes are not deterministic
 - [x] **RACE-07

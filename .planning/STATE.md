@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: completed
-stopped_at: Plan 04-02 complete; ready for plan 04-03 (useRaceEngine composable + rAF loop)
-last_updated: "2026-04-27T18:15:57.520Z"
+stopped_at: Completed 04-03-PLAN.md
+last_updated: "2026-04-27T18:27:14.754Z"
 last_activity: 2026-04-27
 progress:
   total_phases: 6
   completed_phases: 3
   total_plans: 15
-  completed_plans: 13
-  percent: 87
+  completed_plans: 14
+  percent: 93
 ---
 
 # Project State
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-04-24)
 ## Current Position
 
 Phase: 4
-Plan: 03
-Status: Plan 04-02 complete; ready for plan 04-03 (useRaceEngine composable + rAF loop)
+Plan: 04
+Status: Plan 04-03 complete; ready for plan 04-04 (RaceTrack orchestrator + AppLayout swap + AppHeader FSM wiring)
 Last activity: 2026-04-27
 
-Progress: [█████████░] 87%
+Progress: [█████████░] 93%
 
 ## Performance Metrics
 
@@ -66,6 +66,7 @@ Progress: [█████████░] 87%
 | Phase 03-program-generation-panel P02 | 4min | 2 tasks tasks | 4 files files |
 | Phase 04-race-engine-track P01 | 10min | 2 tasks tasks | 5 files files |
 | Phase 04-race-engine-track P02 | 3min | 2 tasks tasks | 2 files files |
+| Phase 04-race-engine-track PP03 | 6min | 3 tasks tasks | 8 files files |
 
 ## Accumulated Context
 
@@ -115,6 +116,9 @@ Recent decisions affecting current work:
 - Plan 04-02: Strict TDD ordering — committed test-first (RED) then feat (GREEN) despite plan body listing Task 1 as engine and Task 2 as spec. Plan's Task 2 action block explicitly anticipates this strict-TDD alternative; chose it to satisfy executor TDD gate enforcement (test→feat sequence in git log) for type:tdd plans.
 - Plan 04-02: Promoted mulberry32 from spec-local (Plan 03-01) to production export from src/features/race/lib/engine.ts. Plan 04-03 useRaceEngine accepts optional rng injection point and Phase 6 E2E needs same PRNG for pause/resume position assertions. Phase 3 spec keeps its local copy — refactoring an already-shipped spec for ~10 LOC of saving is cross-feature coupling not worth it; flagged as candidate for future shared-lib cleanup pass.
 - Plan 04-02: Used toBeCloseTo(value, 6) instead of .toBe(value) for floating-point speed assertions — IEEE-754 multiplication of 60 * 0.505 * 1 is not bit-exact equal to 30.3 (evaluates to 30.300000000000004). 6-digit precision tolerates platform FP variance while still catching contract drift; matches the plan body's approximate-equality language.
+- Plan 04-03: race tokens land in _tokens.scss in this plan (not 04-04) so component SCSS compiles standalone — append-only and idempotent across plans
+- Plan 04-03: useRaceEngine has no dedicated unit spec — pure logic covered by 04-02 engine.spec.ts; RACE-03 pause-without-snap covered by 04-04 visual checkpoint + Phase 6 E2E
+- Plan 04-03: finishing order via firstCrossTimestamp Map populated in per-frame loop — Phase 5 Results panel consumes via race/finishRound payload
 
 ### Pending Todos
 
@@ -134,8 +138,8 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-04-27T18:15:41.625Z
-Stopped at: Plan 04-02 complete; ready for plan 04-03 (useRaceEngine composable + rAF loop)
+Last session: 2026-04-27T18:27:14.751Z
+Stopped at: Completed 04-03-PLAN.md
 Resume file: None
 
 **Planned Phase:** 4 (Race Engine & Track) — 4 plans — 2026-04-27T15:33:55.129Z
