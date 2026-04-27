@@ -117,7 +117,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 |-------|----------------|--------|-----------|
 | 1. Foundation & Store Architecture | 4/4 | Complete    | 2026-04-24 |
 | 2. Horse Roster & App Shell | 4/4 | Complete    | 2026-04-27 |
-| 3. Program Generation & Panel | 0/TBD | Not started | - |
+| 3. Program Generation & Panel | 1/3 | In progress | - |
 | 4. Race Engine & Track | 0/TBD | Not started | - |
 | 5. Results Panel & Store Test Coverage | 0/TBD | Not started | - |
 | 6. E2E Validation & CI Scripts | 0/TBD | Not started | - |

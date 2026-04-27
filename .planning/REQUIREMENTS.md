@@ -31,8 +31,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Program Generation
 
-- [ ] **PROG-01**: Clicking "Generate Program" creates a schedule of exactly 6 rounds with fixed distances 1200m → 1400m → 1600m → 1800m → 2000m → 2200m in that order
-- [ ] **PROG-02**: Each round selects 10 distinct horses at random from the pool of 20 (no duplicates within a round; composition differs across rounds)
+- [x] **PROG-01
+**: Clicking "Generate Program" creates a schedule of exactly 6 rounds with fixed distances 1200m → 1400m → 1600m → 1800m → 2000m → 2200m in that order
+- [x] **PROG-02
+**: Each round selects 10 distinct horses at random from the pool of 20 (no duplicates within a round; composition differs across rounds)
 - [ ] **PROG-03**: The Program panel displays each round as a labelled table ("1st Lap — 1200m", "2nd Lap — 1400m", …) showing Position (lane/start-number) and horse Name for the 10 selected runners
 - [ ] **PROG-04**: Generating a new Program while races are idle resets any prior Program and clears the Results panel; Generate is disabled while a race is in progress
 
@@ -76,7 +78,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [ ] **TEST-01**: Unit tests (Vitest) cover every store module — mutations, getters, and actions — including state transitions and edge cases (pause while idle, generate while running, etc.)
 - [ ] **TEST-02**: Unit tests cover the race simulation module (horse speed function, tick advancement, finish detection) with deterministic seeded randomness
-- [ ] **TEST-03**: Unit tests cover the program generator (20 horses in, 6 rounds out, each round has 10 unique horses, distances match spec)
+- [x] **TEST-03
+**: Unit tests cover the program generator (20 horses in, 6 rounds out, each round has 10 unique horses, distances match spec)
 - [ ] **TEST-04**: At least one E2E test (Playwright) covers the happy path: app loads → Generate Program → Start → all 6 rounds complete → Results shows 6 tables
 - [ ] **TEST-05**: At least one E2E test covers Pause/Resume mid-round and verifies horses do not snap position on resume
 - [ ] **TEST-06**: CI-ready scripts in package.json: `pnpm test:unit`, `pnpm test:e2e`
@@ -126,8 +129,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | HORSE-01 | Phase 2 | Complete |
 | HORSE-02 | Phase 2 | Complete |
 | HORSE-03 | Phase 2 | Complete |
-| PROG-01 | Phase 3 | Pending |
-| PROG-02 | Phase 3 | Pending |
+| PROG-01 | Phase 3 | Complete (plan 03-01) |
+| PROG-02 | Phase 3 | Complete (plan 03-01) |
 | PROG-03 | Phase 3 | Pending |
 | PROG-04 | Phase 3 | Pending |
 | RACE-01 | Phase 4 | Pending |
@@ -150,7 +153,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | UI-04 | Phase 2 | Complete (plan 02-01) |
 | TEST-01 | Phase 5 | Pending |
 | TEST-02 | Phase 4 | Pending |
-| TEST-03 | Phase 3 | Pending |
+| TEST-03 | Phase 3 | Complete (plan 03-01) |
 | TEST-04 | Phase 6 | Pending |
 | TEST-05 | Phase 6 | Pending |
 | TEST-06 | Phase 6 | Pending |

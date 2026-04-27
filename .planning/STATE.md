@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: ready_to_plan
-stopped_at: Plan 02-03 complete; ready for plan 02-04 (App.vue three-column shell rewrite + main.ts horses/seed dispatch)
-last_updated: "2026-04-26T19:41:45.130Z"
-last_activity: 2026-04-26
+status: planning
+stopped_at: Plan 03-01 complete; ready for plan 03-02 (Vuex program/generate action wiring + program/clear results integration)
+last_updated: "2026-04-27T11:32:29.814Z"
+last_activity: 2026-04-27
 progress:
   total_phases: 6
   completed_phases: 2
-  total_plans: 8
-  completed_plans: 7
-  percent: 33
+  total_plans: 11
+  completed_plans: 9
+  percent: 82
 ---
 
 # Project State
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-04-24)
 
 **Core value:** Reviewer clicks Generate Program → Start, watches six animated races run sequentially with overtakes on a 10-lane track, Program and Results panels populate round-by-round — all backed by a clearly-structured Vuex store and component tree that reads like production code.
-**Current focus:** Phase 2 — Horse Roster & App Shell
+**Current focus:** Phase 3 — Program Generation & Panel
 
 ## Current Position
 
 Phase: 3
-Plan: Not started
-Status: Ready to plan
+Plan: 1 of 3 complete; ready for plan 03-02
+Status: In progress
 Last activity: 2026-04-27
 
-Progress: [█████████░] 88%
+Progress: [████████░░] 82%
 
 ## Performance Metrics
 
@@ -61,6 +61,7 @@ Progress: [█████████░] 88%
 | Phase 02-horse-roster-app-shell P01 | 3min | 2 tasks | 5 files |
 | Phase 02-horse-roster-app-shell P02 | 4min | 2 tasks tasks | 5 files files |
 | Phase 02-horse-roster-app-shell PP03 | 4min | 2 tasks tasks | 6 files files |
+| Phase 03-program-generation-panel P01 | 2min | 2 tasks tasks | 2 files files |
 
 ## Accumulated Context
 
@@ -95,6 +96,10 @@ Recent decisions affecting current work:
 - Plan 02-03: Used scoped awk grep variant for the UseHorses property-count acceptance criterion (returns 3 from interface block) over the plan's literal broad grep (returns 6 = interface 3 + return-object 3) — pre-flagged in plan-known-quirks; both forms confirm the asserted truth that UseHorses exposes exactly three properties (list/count/seed). Pure tooling fix, no code change.
 - Plan 02-03: Did not author a new spec file in this plan despite both tasks being tdd=true. The plan's <files> list does not enumerate any *.spec.ts and the plan body explicitly defers store-action coverage to Phase 5 TEST-01. RED state confirmed out-of-band via test -f / grep returning placeholders; GREEN ships the implementation atomically. Vitest count therefore remains at 19 tests across 4 files (no regression, no growth). Matches plan 02-01/02-02 SFC-contract TDD convention.
 - Plan 02-03: Did not dispatch horses/seed from main.ts or App.vue in this plan — strictly per the plan's <objective> note. Plan 02-04 owns the app-shell rewrite and will wire the one-shot seed call before app.mount('#app'). This plan ships the action and composable surface; rendering remains invisible until 02-04.
+- Plan 03-01: Chose mulberry32 for seeded testing — tiny well-known PRNG (~10 LOC), zero external dep per CLAUDE.md 'No external runtime deps'; lives in spec only since production seeds with Math.random by default
+- Plan 03-01: Independent Fisher–Yates per round (not one global shuffle re-sliced) — directly satisfies PROG-02 'composition varies across rounds' at the algorithm level rather than via a heuristic
+- Plan 03-01: Triple Object.freeze (runners array, Round object, Program array) — Plan 02 will commit result directly into Vuex state; frozen-by-construction prevents accidental in-place mutations downstream and makes strict-mode store guard a no-op on this path
+- Plan 03-01: ROUND_DISTANCES typed as readonly [1200,1400,1600,1800,2000,2200] tuple via 'as const' — lets .map((distance, index) => ...) narrow distance to Round.distance literal-union with no cast
 
 ### Pending Todos
 
@@ -114,8 +119,8 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-04-26T19:41:45.128Z
-Stopped at: Plan 02-03 complete; ready for plan 02-04 (App.vue three-column shell rewrite + main.ts horses/seed dispatch)
+Last session: 2026-04-27T11:32:29.811Z
+Stopped at: Plan 03-01 complete; ready for plan 03-02 (Vuex program/generate action wiring + program/clear results integration)
 Resume file: None
 
-**Planned Phase:** 2 (Horse Roster & App Shell) — 4 plans — 2026-04-24T14:55:47.851Z
+**Planned Phase:** 3 (Program Generation & Panel) — 3 plans — 2026-04-27T11:19:37.547Z
