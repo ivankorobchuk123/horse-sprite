@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Foundation & Store Architecture** - Vue 3 + Vite + TS + Vuex scaffolding with strict typing, feature folders, and the four namespaced store modules wired as empty-but-typed skeletons (completed 2026-04-24)
 - [x] **Phase 2: Horse Roster & App Shell** - 20 uniquely-coloured horses rendered in the left-hand list, inside the three-column desktop layout with sticky top bar (completed 2026-04-27)
 - [x] **Phase 3: Program Generation & Panel** - "Generate Program" produces a 6-round schedule (1200m→2200m, 10 unique horses per round) and the right-hand Program panel populates (completed 2026-04-27)
-- [ ] **Phase 4: Race Engine & Track** - requestAnimationFrame race loop with weighted-random speed, Start/Pause/Resume state machine, and a 10-lane animated track that runs all six rounds sequentially
+- [x] **Phase 4: Race Engine & Track** - requestAnimationFrame race loop with weighted-random speed, Start/Pause/Resume state machine, and a 10-lane animated track that runs all six rounds sequentially (completed 2026-04-27)
 - [ ] **Phase 5: Results Panel & Store Test Coverage** - Results panel appends one table per completed round, and every store module has full Vitest coverage
 - [ ] **Phase 6: E2E Validation & CI Scripts** - Playwright happy-path and pause/resume tests, with `pnpm test:unit` and `pnpm test:e2e` scripts in place
 
@@ -118,7 +118,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 1. Foundation & Store Architecture | 4/4 | Complete    | 2026-04-24 |
 | 2. Horse Roster & App Shell | 4/4 | Complete    | 2026-04-27 |
 | 3. Program Generation & Panel | 3/3 | Complete    | 2026-04-27 |
-| 4. Race Engine & Track | 3/4 | In progress | - |
+| 4. Race Engine & Track | 4/4 | Complete    | 2026-04-27 |
 | 5. Results Panel & Store Test Coverage | 0/TBD | Not started | - |
 | 6. E2E Validation & CI Scripts | 0/TBD | Not started | - |
 

@@ -141,26 +141,26 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PROG-02 | Phase 3 | Complete (plan 03-01) |
 | PROG-03 | Phase 3 | Complete |
 | PROG-04 | Phase 3 | Partial — regen-resets-state half complete (plan 03-02); disabled-while-running half deferred to Phase 4 (race FSM) |
-| RACE-01 | Phase 4 | Pending |
-| RACE-02 | Phase 4 | Pending |
-| RACE-03 | Phase 4 | Pending |
-| RACE-04 | Phase 4 | Pending |
-| RACE-05 | Phase 4 | Pending |
-| RACE-06 | Phase 4 | Pending |
-| RACE-07 | Phase 4 | Pending |
-| RACE-08 | Phase 4 | Pending |
+| RACE-01 | Phase 4 | Complete |
+| RACE-02 | Phase 4 | Complete |
+| RACE-03 | Phase 4 | Complete |
+| RACE-04 | Phase 4 | Complete |
+| RACE-05 | Phase 4 | Complete |
+| RACE-06 | Phase 4 | Complete |
+| RACE-07 | Phase 4 | Complete |
+| RACE-08 | Phase 4 | Complete |
 | RES-01 | Phase 5 | Pending |
 | RES-02 | Phase 5 | Pending |
 | STATE-01 | Phase 1 | Complete (plan 01-02) |
 | STATE-02 | Phase 1 | Complete (plan 01-03) |
 | STATE-03 | Phase 1 | Complete |
-| STATE-04 | Phase 4 | Pending |
+| STATE-04 | Phase 4 | Complete |
 | UI-01 | Phase 2 | Complete |
 | UI-02 | Phase 2 | Complete |
 | UI-03 | Phase 2 | Complete (plan 02-01) |
 | UI-04 | Phase 2 | Complete (plan 02-01) |
 | TEST-01 | Phase 5 | Pending |
-| TEST-02 | Phase 4 | Pending |
+| TEST-02 | Phase 4 | Complete |
 | TEST-03 | Phase 3 | Complete (plan 03-01) |
 | TEST-04 | Phase 6 | Pending |
 | TEST-05 | Phase 6 | Pending |
