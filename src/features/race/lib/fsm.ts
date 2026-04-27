@@ -10,13 +10,14 @@ import type { RaceStatus } from '@/types'
  * `to` states. Self-loops are not in the set (a no-op transition is treated
  * as legal at the consumer level — the mutation guard early-returns).
  */
-export const RACE_TRANSITIONS: Readonly<Record<RaceStatus, ReadonlySet<RaceStatus>>> = Object.freeze({
-  idle: new Set<RaceStatus>(['ready']),
-  ready: new Set<RaceStatus>(['idle', 'running']),
-  running: new Set<RaceStatus>(['paused', 'finished']),
-  paused: new Set<RaceStatus>(['running']),
-  finished: new Set<RaceStatus>(['idle', 'ready']),
-})
+export const RACE_TRANSITIONS: Readonly<Record<RaceStatus, ReadonlySet<RaceStatus>>> =
+  Object.freeze({
+    idle: new Set<RaceStatus>(['ready']),
+    ready: new Set<RaceStatus>(['idle', 'running']),
+    running: new Set<RaceStatus>(['paused', 'finished']),
+    paused: new Set<RaceStatus>(['running']),
+    finished: new Set<RaceStatus>(['idle', 'ready']),
+  })
 
 /**
  * True iff `from` → `to` is in the transition table. Self-loops (from === to)

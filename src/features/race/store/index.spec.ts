@@ -13,13 +13,7 @@ import { race } from '@/features/race/store'
 import { results } from '@/features/results/store'
 import { isValidTransition, RACE_TRANSITIONS } from '@/features/race/lib/fsm'
 
-const ALL_STATES: ReadonlyArray<RaceStatus> = [
-  'idle',
-  'ready',
-  'running',
-  'paused',
-  'finished',
-]
+const ALL_STATES: ReadonlyArray<RaceStatus> = ['idle', 'ready', 'running', 'paused', 'finished']
 
 /**
  * The transition table from UI-SPEC §Race FSM Transition Table, expressed as
@@ -45,11 +39,19 @@ function freshStore(): Store<RootState> {
   })
 }
 
-/** Force the race FSM into a target state by issuing the legal sequence of dispatches. */
+/**
+ * Force the race FSM into a target state by issuing the legal sequence of dispatches.
+ *
+ * NOTE: dispatches `race/markReady` directly rather than relying on
+ * `program/generate` to wake the FSM. Plan 04-01 Task 1 tests the race module
+ * in isolation; the program → race coupling is asserted in the program spec
+ * (Plan 04-01 Task 2 extends that file).
+ */
 async function driveTo(store: Store<RootState>, target: RaceStatus): Promise<void> {
   if (target === 'idle') return
   await store.dispatch('horses/seed')
-  await store.dispatch('program/generate') // → ready (also idle→ready chain)
+  await store.dispatch('program/generate') // populates rounds[0..5] for race/start
+  await store.dispatch('race/markReady') // idle → ready
   if (target === 'ready') return
   await store.dispatch('race/start') // ready → running
   if (target === 'running') return
@@ -78,9 +80,7 @@ describe('race FSM lib (STATE-04) — isValidTransition 25-cell matrix', () => {
 
   it('exposes RACE_TRANSITIONS frozen with one entry per status', () => {
     expect(Object.isFrozen(RACE_TRANSITIONS)).toBe(true)
-    expect(Object.keys(RACE_TRANSITIONS).sort()).toEqual(
-      [...ALL_STATES].sort(),
-    )
+    expect(Object.keys(RACE_TRANSITIONS).sort()).toEqual([...ALL_STATES].sort())
   })
 })
 
@@ -127,9 +127,7 @@ describe('race Vuex module — STATE-04 + RACE-08', () => {
     }
     // horseIds match round 0 runners
     const round0 = store.state.program.rounds[0]
-    expect(store.state.race.positions.map((p) => p.horseId)).toEqual([
-      ...round0.runners,
-    ])
+    expect(store.state.race.positions.map((p) => p.horseId)).toEqual([...round0.runners])
   })
 
   // Test 6 — start from idle is a no-op
@@ -196,9 +194,7 @@ describe('race Vuex module — STATE-04 + RACE-08', () => {
     expect(store.state.race.currentRoundIndex).toBe(1)
     expect(store.state.race.positions.length).toBe(10)
     const round1 = store.state.program.rounds[1]
-    expect(store.state.race.positions.map((p) => p.horseId)).toEqual([
-      ...round1.runners,
-    ])
+    expect(store.state.race.positions.map((p) => p.horseId)).toEqual([...round1.runners])
     for (let i = 0; i < 10; i++) {
       expect(store.state.race.positions[i].lane).toBe(i + 1)
       expect(store.state.race.positions[i].distance).toBe(0)

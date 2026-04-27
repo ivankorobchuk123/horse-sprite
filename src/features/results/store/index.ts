@@ -30,6 +30,16 @@ export const results: Module<ResultsState, RootState> = {
     clear({ commit }): void {
       commit('clear')
     },
+    /**
+     * Phase 4 stub. The race module's `finishRound` action dispatches this
+     * when a round completes so the cross-module contract is wired now;
+     * Phase 5 replaces the body with the real append-to-finished mutation.
+     * No-op until then. Payload shape is locked: `{ roundIndex, order }`.
+     */
+    append(_ctx, _payload: { roundIndex: number; order: ReadonlyArray<string> }): void {
+      // Intentional no-op — Phase 5 implements (plan 04-01 stubs only)
+      void _payload
+    },
     // capture({ commit }, payload: { roundIndex: number; order: ReadonlyArray<string> }) { ... }      // Phase 5
   },
 }
