@@ -43,7 +43,10 @@ export default defineConfig({
     headless: !!process.env.CI,
   },
 
-  /* Configure projects for major browsers */
+  /* Configure projects for major browsers.
+   * CD-01: chromium-only active for case-study submission. Firefox/webkit
+   * commented (not deleted) so reviewer can re-enable with one block uncomment.
+   * See .planning/phases/06-e2e-validation-ci-scripts/06-CONTEXT.md CD-01. */
   projects: [
     {
       name: 'chromium',
@@ -51,18 +54,18 @@ export default defineConfig({
         ...devices['Desktop Chrome'],
       },
     },
-    {
-      name: 'firefox',
-      use: {
-        ...devices['Desktop Firefox'],
-      },
-    },
-    {
-      name: 'webkit',
-      use: {
-        ...devices['Desktop Safari'],
-      },
-    },
+    // {
+    //   name: 'firefox',
+    //   use: {
+    //     ...devices['Desktop Firefox'],
+    //   },
+    // },
+    // {
+    //   name: 'webkit',
+    //   use: {
+    //     ...devices['Desktop Safari'],
+    //   },
+    // },
 
     /* Test against mobile viewports. */
     // {
