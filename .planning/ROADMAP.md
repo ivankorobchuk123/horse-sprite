@@ -109,7 +109,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 3 plans
 - [x] 06-01-PLAN.md — Wave 1: Wire ?speed=N through main.ts → App → AppLayout → RaceTrack → useRaceEngine; add 6 data-testid attrs; create e2e/selectors.ts; comment firefox/webkit projects; delete e2e/vue.spec.ts; TEST-04 + TEST-05 (production-side wiring)
 - [x] 06-02-PLAN.md — Wave 2: e2e/happy-path.spec.ts — Generate → Start → toHaveCount(6) for results-round-*; TEST-04
-- [ ] 06-03-PLAN.md — Wave 2: e2e/pause-resume.spec.ts (MAX_DELTA_X_PX = 60, predicate-poll, paused stillness, no-snap on resume) + README.md clean-checkout instructions; TEST-05, TEST-06
+- [x] 06-03-PLAN.md — Wave 2: e2e/pause-resume.spec.ts (MAX_DELTA_X_PX = 60, predicate-poll, paused stillness, no-snap on resume) + README.md clean-checkout instructions; TEST-05, TEST-06
 
 ## Progress
 
@@ -123,7 +123,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 3. Program Generation & Panel | 3/3 | Complete    | 2026-04-27 |
 | 4. Race Engine & Track | 4/4 | Complete    | 2026-04-27 |
 | 5. Results Panel & Store Test Coverage | 3/3 | Complete    | 2026-04-27 |
-| 6. E2E Validation & CI Scripts | 2/3   | In progress | - |
+| 6. E2E Validation & CI Scripts | 3/3 | Complete    | 2026-04-28 |
 
 ---
 *Roadmap created: 2026-04-24*

@@ -94,7 +94,8 @@ Requirements for initial release. Each maps to roadmap phases.
 **: At least one E2E test (Playwright) covers the happy path: app loads → Generate Program → Start → all 6 rounds complete → Results shows 6 tables
 - [x] **TEST-05
 **: At least one E2E test covers Pause/Resume mid-round and verifies horses do not snap position on resume
-- [ ] **TEST-06**: CI-ready scripts in package.json: `pnpm test:unit`, `pnpm test:e2e`
+- [x] **TEST-06
+**: CI-ready scripts in package.json: `pnpm test:unit`, `pnpm test:e2e`
 
 ## v2 Requirements
 

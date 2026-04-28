@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: executing
-stopped_at: Completed 06-02-PLAN.md (happy-path E2E — TEST-04)
-last_updated: "2026-04-28T10:09:50.816Z"
+status: verifying
+stopped_at: Completed 06-03-PLAN.md (pause-resume E2E + clean-checkout README — TEST-05, TEST-06)
+last_updated: "2026-04-28T10:19:46.951Z"
 last_activity: 2026-04-28
 progress:
   total_phases: 6
-  completed_phases: 5
+  completed_phases: 6
   total_plans: 21
-  completed_plans: 20
-  percent: 95
+  completed_plans: 21
+  percent: 100
 ---
 
 # Project State
@@ -27,10 +27,10 @@ See: .planning/PROJECT.md (updated 2026-04-24)
 
 Phase: 6 (E2E Validation & CI Scripts) — EXECUTING
 Plan: 3 of 3
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-04-28
 
-Progress: [██████████] 95%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
@@ -74,6 +74,7 @@ Progress: [██████████] 95%
 | Phase 05-results-panel-store-test-coverage P03 | ~2min | 1 task | 1 file |
 | Phase 06-e2e-validation-ci-scripts P01 | 3min | 3 tasks tasks | 11 files files |
 | Phase 06-e2e-validation-ci-scripts P06-02 | 4min | 1 tasks | 1 files |
+| Phase 06-e2e-validation-ci-scripts P06-03 | 5min | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -140,6 +141,10 @@ Recent decisions affecting current work:
 - Plan 06-02: Used sel.programRoundAll constant instead of RESEARCH-recipe inline '[data-testid^=program-round-]' literal — recipe pre-dated the plan's own grep gate that forbids inline data-testid= literals. Substitution is semantically identical, keeps D-03 enforced uniformly via grep without special-case exceptions.
 - Plan 06-02: Chromium binary install delegated to plan-time auto-fix (Rule 3 blocking) — pnpm install does not pull Playwright browser binaries, expected per RESEARCH §Clean-checkout contributor flow. One-shot pnpm exec playwright install chromium absorbed by 06-02; Plan 06-03 inherits warm cache. README contributor instructions stay in Plan 06-03 (TEST-06).
 - Plan 06-02: Per-test test.setTimeout(60_000) kept despite observed wall-clock under 30s — Pitfall 2 explicitly recommends the override as CI-jitter cushion. Local runs landed at 41.3s cold / 37.2s warm; 60s ceiling has 2.7x effective margin, no flakes observed across two consecutive runs.
+- Plan 06-03: Bundled eslint-plugin-playwright registration into Task 1 spec commit (e36f942) — splitting them would have left an intermediate state where pnpm lint exits 1 because the inline eslint-disable-next-line directives reference an unknown rule. Plugin scoped to e2e/**/*.{ts,mts,tsx} via flat-config files filter so production lint behaviour is byte-identical to pre-plan state.
+- Plan 06-03: MAX_DELTA_X_PX = 60 declared verbatim in e2e/pause-resume.spec.ts per CD-04 + RESEARCH §Threshold Derivation — locked, not tuned. 4 consecutive runs all reported 1 passed without diagnostic — every runner's Δx in [0, 60] across all 10 lanes; expected typical [0, ~30] on Playwright Desktop Chrome 1280×720.
+- Plan 06-03: Did NOT run manual rm -rf node_modules clean-checkout simulation mid-plan — would force a 30+ second pnpm install rebuild, blow away the warm Vite/Playwright cache reuseExistingServer benefits from. Reviewer-rehearsal of TEST-06 deferred to Phase 6 close per plan's <verification> Manual Verification block.
+- Plan 06-03: Plan-level acceptance criteria included pnpm test:e2e on the full suite — both happy-path and pause-resume passed in 34.4s and 37.5s on consecutive runs (2-worker parallel). No flakes observed. Single-spec pause-resume runs in 1.7-2.2s warm.
 
 ### Pending Todos
 
@@ -159,8 +164,8 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-04-28T10:09:50.813Z
-Stopped at: Completed 06-02-PLAN.md (happy-path E2E — TEST-04)
+Last session: 2026-04-28T10:19:46.946Z
+Stopped at: Completed 06-03-PLAN.md (pause-resume E2E + clean-checkout README — TEST-05, TEST-06)
 Resume file: None
 
 **Planned Phase:** 6 (E2E Validation & CI Scripts) — 3 plans — 2026-04-28T09:50:31.963Z
