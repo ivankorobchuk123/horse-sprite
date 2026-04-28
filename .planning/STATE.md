@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: planning
-stopped_at: Phase 6 context gathered
-last_updated: "2026-04-28T09:50:31.968Z"
-last_activity: 2026-04-27
+status: executing
+stopped_at: Completed 06-01-PLAN.md (E2E test scaffolding)
+last_updated: "2026-04-28T10:03:08.187Z"
+last_activity: 2026-04-28
 progress:
   total_phases: 6
   completed_phases: 5
   total_plans: 21
-  completed_plans: 18
-  percent: 86
+  completed_plans: 19
+  percent: 90
 ---
 
 # Project State
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-04-24)
 
 **Core value:** Reviewer clicks Generate Program → Start, watches six animated races run sequentially with overtakes on a 10-lane track, Program and Results panels populate round-by-round — all backed by a clearly-structured Vuex store and component tree that reads like production code.
-**Current focus:** Phase 3 — Program Generation & Panel
+**Current focus:** Phase 6 — E2E Validation & CI Scripts
 
 ## Current Position
 
-Phase: 6
-Plan: Not started
-Status: Ready to plan
-Last activity: 2026-04-27
+Phase: 6 (E2E Validation & CI Scripts) — EXECUTING
+Plan: 2 of 3
+Status: Ready to execute
+Last activity: 2026-04-28
 
-Progress: [█████████▌] 94%
+Progress: [█████████░] 90%
 
 ## Performance Metrics
 
@@ -72,6 +72,7 @@ Progress: [█████████▌] 94%
 | Phase 05-results-panel-store-test-coverage P01 | 5min | 2 tasks tasks | 3 files files |
 | Phase 05-results-panel-store-test-coverage P02 | ~10min | 2 tasks | 3 files |
 | Phase 05-results-panel-store-test-coverage P03 | ~2min | 1 task | 1 file |
+| Phase 06-e2e-validation-ci-scripts P01 | 3min | 3 tasks tasks | 11 files files |
 
 ## Accumulated Context
 
@@ -131,6 +132,10 @@ Recent decisions affecting current work:
 - Plan 05-03: shipped tdd-flagged plan as a single atomic test() commit (no RED→GREEN cycle) because horses module SUT already shipped in Plan 02-03 — same precedent as Plan 02-03 itself which deferred horses-store spec to TEST-01 / Plan 05-03. Vitest count grew 119→133 (+14 tests in 1 new file).
 - Plan 05-03: kept four-module freshStore() helper (not horses-only minimal store) — module-isolation test (Test 14) requires program/race/results modules to verify cross-module non-bleed; cost trivial (worker boot dominates), parity with sibling specs improves reviewer experience.
 - Plan 05-03: prettier auto-fixed two array-literal line wraps post-Write (Rule 3 blocking) — pure formatting, zero test logic changed; folded into the single atomic test(05-03) commit.
+- Plan 06-01: AppButton attr-fallthrough assumption (RESEARCH §Q1) verified — single <button> root, no inheritAttrs:false → data-testid lands on inner <button> automatically. No AppButton edit required.
+- Plan 06-01: Scaled dt (not speed) at single tick() consumption point — mathematically equivalent but preserves computeSpeed noise distribution; single grep target * speedMultiplier confirms one consumption point.
+- Plan 06-01: Closure-captured speedMultiplier once in useRaceEngine setup (anti-pattern #16); never re-read options.speedMultiplier inside tick().
+- Plan 06-01: Three-commit atomic split — (1) speed wiring, (2) testid additions, (3) e2e scaffolding — for reviewer auditability per CLAUDE.md atomic-commits-per-artefact rule.
 
 ### Pending Todos
 
@@ -150,8 +155,8 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: --stopped-at
-Stopped at: Phase 6 context gathered
-Resume file: --resume-file
+Last session: 2026-04-28T10:03:08.184Z
+Stopped at: Completed 06-01-PLAN.md (E2E test scaffolding)
+Resume file: None
 
 **Planned Phase:** 6 (E2E Validation & CI Scripts) — 3 plans — 2026-04-28T09:50:31.963Z
