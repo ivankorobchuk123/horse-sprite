@@ -31,11 +31,17 @@ import FinishLine from '@/features/race/components/FinishLine.vue'
 import RaceDistanceLabel from '@/features/race/components/RaceDistanceLabel.vue'
 import type { Horse } from '@/types'
 
+interface Props {
+  /** Forwarded down from AppLayout. E2E fast-path multiplier on dt. */
+  speedMultiplier?: number
+}
+const props = withDefaults(defineProps<Props>(), { speedMultiplier: 1 })
+
 const { status, currentRoundIndex } = useRace()
 const { rounds, hasProgram } = useProgram()
 const { list: horseList } = useHorses()
 
-const engine = useRaceEngine()
+const engine = useRaceEngine({ speedMultiplier: props.speedMultiplier })
 
 // Lookup map for O(1) horse-by-id during round renders.
 const horsesById = computed<ReadonlyMap<string, Horse>>(

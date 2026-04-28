@@ -33,6 +33,10 @@ const INTER_ROUND_DELAY_MS = 800 // UI-SPEC §Round Completion Flow
 export interface UseRaceEngineOptions {
   /** Optional seeded RNG for deterministic E2E. Defaults to Math.random. */
   rng?: () => number
+  /** E2E fast-path multiplier on dt; default 1. Clamp owner = main.ts.
+   *  Read once in setup, closure-captured. NEVER read per-frame
+   *  (per Plan 04-03 anti-pattern #16). */
+  speedMultiplier?: number
 }
 
 export interface UseRaceEngine {
@@ -61,6 +65,7 @@ export interface UseRaceEngine {
 export function useRaceEngine(options: UseRaceEngineOptions = {}): UseRaceEngine {
   const store = useStore()
   const rng: () => number = options.rng ?? Math.random
+  const speedMultiplier: number = options.speedMultiplier ?? 1
 
   // DOM refs the parent component binds.
   const surfaceRef = ref<HTMLElement | null>(null)
@@ -117,7 +122,7 @@ export function useRaceEngine(options: UseRaceEngineOptions = {}): UseRaceEngine
       return
     }
     if (!currentRound) return
-    const dtSec = (timestamp - lastTimestamp) / 1000
+    const dtSec = ((timestamp - lastTimestamp) / 1000) * speedMultiplier
     lastTimestamp = timestamp
 
     // Per-runner advance — pure JS, no reactive reads (anti-pattern #16).

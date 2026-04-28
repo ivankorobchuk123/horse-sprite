@@ -35,6 +35,13 @@ interface AppLayoutApi {
   trackRef: Ref<RaceTrackApi | null>
 }
 
+interface Props {
+  /** E2E fast-path multiplier on dt; default 1. Parsed from ?speed=N in main.ts.
+   *  See .planning/phases/06-e2e-validation-ci-scripts/06-CONTEXT.md D-09/D-10. */
+  speedMultiplier?: number
+}
+const props = withDefaults(defineProps<Props>(), { speedMultiplier: 1 })
+
 const { generate } = useProgram()
 const { status: raceStatus } = useRace()
 
@@ -102,7 +109,7 @@ function onToggleRace(): void {
       @generate="generate"
       @toggle-race="onToggleRace"
     />
-    <AppLayout :ref="bindAppLayout" />
+    <AppLayout :ref="bindAppLayout" :speed-multiplier="props.speedMultiplier" />
   </div>
 </template>
 

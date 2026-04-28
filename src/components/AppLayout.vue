@@ -18,6 +18,12 @@ interface RaceTrackApi {
   resume: () => void
 }
 
+interface Props {
+  /** Forwarded down from App.vue. See D-09/D-10. Default 1. */
+  speedMultiplier?: number
+}
+const props = withDefaults(defineProps<Props>(), { speedMultiplier: 1 })
+
 const trackRef = useTemplateRef<RaceTrackApi>('trackRef')
 
 defineExpose({ trackRef })
@@ -29,7 +35,7 @@ defineExpose({ trackRef })
       <HorseList />
     </div>
     <div class="app-layout__region region-track">
-      <RaceTrack ref="trackRef" />
+      <RaceTrack ref="trackRef" :speed-multiplier="props.speedMultiplier" />
     </div>
     <div class="app-layout__region region-side-panels">
       <SidePanelsPlaceholder />
