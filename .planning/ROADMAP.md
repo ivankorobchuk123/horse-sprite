@@ -17,7 +17,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 3: Program Generation & Panel** - "Generate Program" produces a 6-round schedule (1200m→2200m, 10 unique horses per round) and the right-hand Program panel populates (completed 2026-04-27)
 - [x] **Phase 4: Race Engine & Track** - requestAnimationFrame race loop with weighted-random speed, Start/Pause/Resume state machine, and a 10-lane animated track that runs all six rounds sequentially (completed 2026-04-27)
 - [x] **Phase 5: Results Panel & Store Test Coverage** - Results panel appends one table per completed round, and every store module has full Vitest coverage (completed 2026-04-27)
-- [ ] **Phase 6: E2E Validation & CI Scripts** - Playwright happy-path and pause/resume tests, with `pnpm test:unit` and `pnpm test:e2e` scripts in place
+- [x] **Phase 6: E2E Validation & CI Scripts** - Playwright happy-path and pause/resume tests, with `pnpm test:unit` and `pnpm test:e2e` scripts in place (completed 2026-04-28)
 
 ## Phase Details
 

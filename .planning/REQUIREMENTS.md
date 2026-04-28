@@ -167,9 +167,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TEST-01 | Phase 5 | Complete (plan 05-03 closes gap — all 4 modules covered) |
 | TEST-02 | Phase 4 | Complete |
 | TEST-03 | Phase 3 | Complete (plan 03-01) |
-| TEST-04 | Phase 6 | Pending |
-| TEST-05 | Phase 6 | Pending |
-| TEST-06 | Phase 6 | Pending |
+| TEST-04 | Phase 6 | Complete |
+| TEST-05 | Phase 6 | Complete |
+| TEST-06 | Phase 6 | Complete |
 
 **Coverage:**
 - v1 requirements: 36 total
