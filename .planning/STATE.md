@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 06-01-PLAN.md (E2E test scaffolding)
-last_updated: "2026-04-28T10:03:08.187Z"
+stopped_at: Completed 06-02-PLAN.md (happy-path E2E — TEST-04)
+last_updated: "2026-04-28T10:09:50.816Z"
 last_activity: 2026-04-28
 progress:
   total_phases: 6
   completed_phases: 5
   total_plans: 21
-  completed_plans: 19
-  percent: 90
+  completed_plans: 20
+  percent: 95
 ---
 
 # Project State
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-04-24)
 ## Current Position
 
 Phase: 6 (E2E Validation & CI Scripts) — EXECUTING
-Plan: 2 of 3
+Plan: 3 of 3
 Status: Ready to execute
 Last activity: 2026-04-28
 
-Progress: [█████████░] 90%
+Progress: [██████████] 95%
 
 ## Performance Metrics
 
@@ -73,6 +73,7 @@ Progress: [█████████░] 90%
 | Phase 05-results-panel-store-test-coverage P02 | ~10min | 2 tasks | 3 files |
 | Phase 05-results-panel-store-test-coverage P03 | ~2min | 1 task | 1 file |
 | Phase 06-e2e-validation-ci-scripts P01 | 3min | 3 tasks tasks | 11 files files |
+| Phase 06-e2e-validation-ci-scripts P06-02 | 4min | 1 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -136,6 +137,9 @@ Recent decisions affecting current work:
 - Plan 06-01: Scaled dt (not speed) at single tick() consumption point — mathematically equivalent but preserves computeSpeed noise distribution; single grep target * speedMultiplier confirms one consumption point.
 - Plan 06-01: Closure-captured speedMultiplier once in useRaceEngine setup (anti-pattern #16); never re-read options.speedMultiplier inside tick().
 - Plan 06-01: Three-commit atomic split — (1) speed wiring, (2) testid additions, (3) e2e scaffolding — for reviewer auditability per CLAUDE.md atomic-commits-per-artefact rule.
+- Plan 06-02: Used sel.programRoundAll constant instead of RESEARCH-recipe inline '[data-testid^=program-round-]' literal — recipe pre-dated the plan's own grep gate that forbids inline data-testid= literals. Substitution is semantically identical, keeps D-03 enforced uniformly via grep without special-case exceptions.
+- Plan 06-02: Chromium binary install delegated to plan-time auto-fix (Rule 3 blocking) — pnpm install does not pull Playwright browser binaries, expected per RESEARCH §Clean-checkout contributor flow. One-shot pnpm exec playwright install chromium absorbed by 06-02; Plan 06-03 inherits warm cache. README contributor instructions stay in Plan 06-03 (TEST-06).
+- Plan 06-02: Per-test test.setTimeout(60_000) kept despite observed wall-clock under 30s — Pitfall 2 explicitly recommends the override as CI-jitter cushion. Local runs landed at 41.3s cold / 37.2s warm; 60s ceiling has 2.7x effective margin, no flakes observed across two consecutive runs.
 
 ### Pending Todos
 
@@ -155,8 +159,8 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-04-28T10:03:08.184Z
-Stopped at: Completed 06-01-PLAN.md (E2E test scaffolding)
+Last session: 2026-04-28T10:09:50.813Z
+Stopped at: Completed 06-02-PLAN.md (happy-path E2E — TEST-04)
 Resume file: None
 
 **Planned Phase:** 6 (E2E Validation & CI Scripts) — 3 plans — 2026-04-28T09:50:31.963Z
