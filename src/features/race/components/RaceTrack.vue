@@ -128,7 +128,7 @@ defineExpose({
 </script>
 
 <template>
-  <div class="race-track" role="region" :aria-label="trackAriaLabel">
+  <div class="race-track" role="region" :aria-label="trackAriaLabel" data-testid="race-track">
     <div ref="surfaceRef" class="race-track__surface">
       <RaceLane
         v-for="(lane, i) in lanes"

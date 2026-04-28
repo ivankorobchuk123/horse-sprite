@@ -28,7 +28,12 @@ defineExpose({ runnerEl })
   <div class="race-lane" role="row" :aria-label="`Lane ${props.laneIndex}`">
     <div class="race-lane__number">{{ props.laneIndex }}</div>
     <div class="race-lane__track">
-      <div ref="runnerEl" class="race-lane__runner" style="--runner-x: 0px">
+      <div
+        ref="runnerEl"
+        class="race-lane__runner"
+        style="--runner-x: 0px"
+        :data-testid="`race-runner-${props.horse.id}`"
+      >
         <HorseSwatch
           :color="props.horse.color"
           :size="24"

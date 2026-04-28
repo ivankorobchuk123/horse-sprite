@@ -50,7 +50,11 @@ const runners = computed<DisplayRunner[]>(() =>
 </script>
 
 <template>
-  <section class="program-round-table" :aria-label="heading">
+  <section
+    class="program-round-table"
+    :aria-label="heading"
+    :data-testid="`program-round-${props.round.index}`"
+  >
     <header class="program-round-table__heading">{{ heading }}</header>
     <div class="program-round-table__table" role="table">
       <div class="program-round-table__header-row" role="row">

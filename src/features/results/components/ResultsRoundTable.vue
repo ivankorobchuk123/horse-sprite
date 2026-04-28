@@ -51,7 +51,11 @@ const finishers = computed<DisplayFinisher[]>(() =>
 </script>
 
 <template>
-  <section class="results-round-table" :aria-label="heading">
+  <section
+    class="results-round-table"
+    :aria-label="heading"
+    :data-testid="`results-round-${props.result.roundIndex}`"
+  >
     <header class="results-round-table__heading">{{ heading }}</header>
     <div class="results-round-table__table" role="table">
       <div class="results-round-table__header-row" role="row">

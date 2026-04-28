@@ -36,11 +36,16 @@ defineEmits<{
   <header class="app-header">
     <h1 class="app-header__title">Horse Racing</h1>
     <div class="app-header__actions">
-      <AppButton variant="primary" :disabled="generateDisabled" @click="$emit('generate')">
+      <AppButton
+        variant="primary"
+        data-testid="header-generate-button"
+        :disabled="generateDisabled"
+        @click="$emit('generate')"
+      >
         Generate Program
       </AppButton>
       <!-- prettier-ignore -->
-      <AppButton variant="primary" :disabled="raceDisabled" @click="$emit('toggle-race')">{{ raceLabel }}</AppButton>
+      <AppButton variant="primary" data-testid="header-race-button" :disabled="raceDisabled" @click="$emit('toggle-race')">{{ raceLabel }}</AppButton>
     </div>
   </header>
 </template>
