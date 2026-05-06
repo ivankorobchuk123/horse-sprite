@@ -6,22 +6,22 @@
 // they were appended, which equals finishing order). Sticky-chain pattern
 // mirrors ProgramPanel for visual cohesion (UI-SPEC Downstream Contracts).
 
-import { computed } from 'vue'
-import type { Horse, Round } from '@/types'
-import { useResults } from '@/features/results/composables/useResults'
-import { useProgram } from '@/features/program/composables/useProgram'
-import { useHorses } from '@/features/horses/composables/useHorses'
-import ResultsRoundTable from '@/features/results/components/ResultsRoundTable.vue'
+import { computed } from 'vue';
+import type { Horse, Round } from '@/types';
+import { useResults } from '@/features/results/composables/useResults';
+import { useProgram } from '@/features/program/composables/useProgram';
+import { useHorses } from '@/features/horses/composables/useHorses';
+import ResultsRoundTable from '@/features/results/components/ResultsRoundTable.vue';
 
-const { list: results, hasResults } = useResults()
-const { rounds } = useProgram()
-const { list: horseList } = useHorses()
+const { list: results, hasResults } = useResults();
+const { rounds } = useProgram();
+const { list: horseList } = useHorses();
 
 // O(1) horse lookup map (mirrors ProgramPanel pattern). Rebuilds only when
 // horse list changes; ResultsRoundTable consumes the map for name lookup.
 const horsesById = computed<ReadonlyMap<Horse['id'], Horse>>(
   () => new Map(horseList.value.map((h) => [h.id, h])),
-)
+);
 
 // O(1) round lookup by index — Results carries roundIndex but not distance,
 // so the round table needs the matching Round from the program. Defensive:
@@ -29,7 +29,7 @@ const horsesById = computed<ReadonlyMap<Horse['id'], Horse>>(
 // skip the row rather than crash.
 const roundsByIndex = computed<ReadonlyMap<number, Round>>(
   () => new Map(rounds.value.map((r) => [r.index, r])),
-)
+);
 </script>
 
 <template>

@@ -4,15 +4,15 @@
 // @/features/program/lib/generateProgram and clears Results on regen
 // (PROG-04 regen-resets-state half).
 
-import type { Module } from 'vuex'
-import type { RootState } from '@/store/types'
-import type { Program } from '@/types'
-import type { ProgramState } from './types'
-import { generateProgram } from '@/features/program/lib/generateProgram'
+import type { Module } from 'vuex';
+import type { RootState } from '@/store/types';
+import type { Program } from '@/types';
+import type { ProgramState } from './types';
+import { generateProgram } from '@/features/program/lib/generateProgram';
 
 const state = (): ProgramState => ({
   rounds: [],
-})
+});
 
 export const program: Module<ProgramState, RootState> = {
   namespaced: true,
@@ -23,10 +23,10 @@ export const program: Module<ProgramState, RootState> = {
   },
   mutations: {
     setRounds(state, rounds: Program) {
-      state.rounds = rounds
+      state.rounds = rounds;
     },
     clear(state) {
-      state.rounds = []
+      state.rounds = [];
     },
   },
   actions: {
@@ -49,16 +49,16 @@ export const program: Module<ProgramState, RootState> = {
      * so this throw is a defensive guard, not an expected control-flow path.
      */
     generate({ commit, dispatch, rootState }): void {
-      const program: Program = generateProgram(rootState.horses.list)
-      commit('setRounds', program)
-      dispatch('results/clear', null, { root: true })
+      const program: Program = generateProgram(rootState.horses.list);
+      commit('setRounds', program);
+      dispatch('results/clear', null, { root: true });
       // Phase 4 STATE-04: wake the race FSM. Transitions idle→ready or finished→ready.
       // No-op via race/setStatus guard if race is currently running/paused.
-      dispatch('race/markReady', null, { root: true })
+      dispatch('race/markReady', null, { root: true });
     },
     /** Manual reset — dispatched by useProgram().clear(). Wipes the program back to []. */
     clear({ commit }): void {
-      commit('clear')
+      commit('clear');
     },
   },
-}
+};

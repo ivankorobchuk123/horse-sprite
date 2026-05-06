@@ -4,14 +4,14 @@
 // a single 44px-tall grid row. The colour cascades into HorseSprite via the
 // inline `color` style (which feeds `currentColor` inside the SVG path).
 
-import type { Horse } from '@/types'
-import HorseSprite from '@/features/race/components/HorseSprite.vue'
+import type { Horse } from '@/types';
+import HorseSprite from '@/features/race/components/HorseSprite.vue';
 
 interface Props {
-  horse: Horse
+  horse: Horse;
 }
 
-defineProps<Props>()
+defineProps<Props>();
 </script>
 
 <template>

@@ -23,6 +23,6 @@ export const HORSE_NAMES = [
   'Mercury',
   'Forge',
   'Cascade',
-] as const
+] as const;
 
-export type HorseName = (typeof HORSE_NAMES)[number]
+export type HorseName = (typeof HORSE_NAMES)[number];

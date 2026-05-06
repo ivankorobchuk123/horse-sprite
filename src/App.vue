@@ -18,21 +18,21 @@
 // uni-directional (user click → engine → store dispatch + render loop) and
 // the engine's internal FSM guards absorb double-clicks.
 
-import { computed, ref } from 'vue'
-import type { Ref } from 'vue'
-import AppHeader from '@/components/AppHeader.vue'
-import AppLayout from '@/components/AppLayout.vue'
-import { useProgram } from '@/features/program/composables/useProgram'
-import { useRace } from '@/features/race/composables/useRace'
+import { computed, ref } from 'vue';
+import type { Ref } from 'vue';
+import AppHeader from '@/components/AppHeader.vue';
+import AppLayout from '@/components/AppLayout.vue';
+import { useProgram } from '@/features/program/composables/useProgram';
+import { useRace } from '@/features/race/composables/useRace';
 
 interface RaceTrackApi {
-  start: () => void
-  pause: () => void
-  resume: () => void
+  start: () => void;
+  pause: () => void;
+  resume: () => void;
 }
 
 interface AppLayoutApi {
-  trackRef: Ref<RaceTrackApi | null>
+  trackRef: Ref<RaceTrackApi | null>;
 }
 
 interface Props {
@@ -40,73 +40,73 @@ interface Props {
    *  for E2E + power users). The header speed slider takes over from here:
    *  liveSpeed seeds from this prop and the slider mutates it live.
    *  See .planning/phases/06-e2e-validation-ci-scripts/06-CONTEXT.md D-09/D-10. */
-  speedMultiplier?: number
+  speedMultiplier?: number;
 }
-const props = withDefaults(defineProps<Props>(), { speedMultiplier: 1 })
+const props = withDefaults(defineProps<Props>(), { speedMultiplier: 1 });
 
 // Live speed — seeded from the URL fast-path, then driven by the AppHeader
 // slider. Same clamp range as main.ts ([0.1, 100]) so URL and UI agree on
 // boundaries. Reactive: useRaceEngine reads .value per tick via toRef chain.
-const liveSpeed = ref<number>(props.speedMultiplier)
+const liveSpeed = ref<number>(props.speedMultiplier);
 function onSpeedChange(value: number): void {
-  liveSpeed.value = Math.min(100, Math.max(0.1, value))
+  liveSpeed.value = Math.min(100, Math.max(0.1, value));
 }
 
-const { generate } = useProgram()
-const { status: raceStatus } = useRace()
+const { generate } = useProgram();
+const { status: raceStatus } = useRace();
 
 // Function-style template ref bypasses Vue 3.5's `useTemplateRef('layoutRef')`
 // + `ref="layoutRef"` quirk that landed the ref on instance.refs but left the
 // returned Ref undefined. This pattern is also stable on older Vue 3 minors.
-const appLayoutApi = ref<AppLayoutApi | null>(null)
+const appLayoutApi = ref<AppLayoutApi | null>(null);
 function bindAppLayout(el: unknown): void {
-  appLayoutApi.value = (el as AppLayoutApi | null) ?? null
+  appLayoutApi.value = (el as AppLayoutApi | null) ?? null;
 }
 
 // UI-SPEC §Race FSM Display Contract — verbatim computeds.
 const raceLabel = computed<'Start' | 'Pause' | 'Resume'>(() => {
   switch (raceStatus.value) {
     case 'running':
-      return 'Pause'
+      return 'Pause';
     case 'paused':
-      return 'Resume'
+      return 'Resume';
     default:
-      return 'Start' // idle, ready, finished
+      return 'Start'; // idle, ready, finished
   }
-})
+});
 
 const raceDisabled = computed<boolean>(
   () => raceStatus.value === 'idle' || raceStatus.value === 'finished',
-)
+);
 
 // PROG-04 second half — disable Generate while race is running OR paused.
 const generateDisabled = computed<boolean>(
   () => raceStatus.value === 'running' || raceStatus.value === 'paused',
-)
+);
 
 function onToggleRace(): void {
-  const layout = appLayoutApi.value
+  const layout = appLayoutApi.value;
   // The exposed `trackRef` is a Ref<RaceTrackApi | null>; the parent's template-ref
   // proxy auto-unwraps refs in Vue 3, so `.trackRef` here yields the unwrapped API
   // when one was wired, or undefined when AppLayout's child <RaceTrack> is unmounted.
-  const trackField = layout?.trackRef as unknown
+  const trackField = layout?.trackRef as unknown;
   const track =
     trackField && typeof (trackField as RaceTrackApi).start === 'function'
       ? (trackField as RaceTrackApi)
-      : ((trackField as { value?: RaceTrackApi | null } | undefined)?.value ?? null)
+      : ((trackField as { value?: RaceTrackApi | null } | undefined)?.value ?? null);
   if (!track) {
-    return
+    return;
   }
   switch (raceStatus.value) {
     case 'ready':
-      track.start()
-      break
+      track.start();
+      break;
     case 'running':
-      track.pause()
-      break
+      track.pause();
+      break;
     case 'paused':
-      track.resume()
-      break
+      track.resume();
+      break;
     // idle, finished — no-op (button disabled per FSM display contract)
   }
 }

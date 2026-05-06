@@ -26,6 +26,6 @@ export const HORSE_COLORS = [
   '#4a5561', // 18 slate
   '#2a2f36', // 19 charcoal
   '#5d2e5f', // 20 plum
-] as const
+] as const;
 
-export type HorseColor = (typeof HORSE_COLORS)[number]
+export type HorseColor = (typeof HORSE_COLORS)[number];

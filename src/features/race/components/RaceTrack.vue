@@ -21,35 +21,35 @@
 // dispatches store actions; a status watcher here would re-fire engine.start
 // after the dispatch flips status, restarting the rAF loop and snapping runners).
 
-import { computed, toRef } from 'vue'
-import { useRace } from '@/features/race/composables/useRace'
-import { useRaceEngine } from '@/features/race/composables/useRaceEngine'
-import { useProgram } from '@/features/program/composables/useProgram'
-import { useHorses } from '@/features/horses/composables/useHorses'
-import RaceLane from '@/features/race/components/RaceLane.vue'
-import FinishLine from '@/features/race/components/FinishLine.vue'
-import RaceDistanceLabel from '@/features/race/components/RaceDistanceLabel.vue'
-import type { Horse } from '@/types'
+import { computed, toRef } from 'vue';
+import { useRace } from '@/features/race/composables/useRace';
+import { useRaceEngine } from '@/features/race/composables/useRaceEngine';
+import { useProgram } from '@/features/program/composables/useProgram';
+import { useHorses } from '@/features/horses/composables/useHorses';
+import RaceLane from '@/features/race/components/RaceLane.vue';
+import FinishLine from '@/features/race/components/FinishLine.vue';
+import RaceDistanceLabel from '@/features/race/components/RaceDistanceLabel.vue';
+import type { Horse } from '@/types';
 
 interface Props {
   /** Forwarded down from AppLayout. E2E fast-path multiplier on dt. */
-  speedMultiplier?: number
+  speedMultiplier?: number;
 }
-const props = withDefaults(defineProps<Props>(), { speedMultiplier: 1 })
+const props = withDefaults(defineProps<Props>(), { speedMultiplier: 1 });
 
-const { status, currentRoundIndex } = useRace()
-const { rounds, hasProgram } = useProgram()
-const { list: horseList } = useHorses()
+const { status, currentRoundIndex } = useRace();
+const { rounds, hasProgram } = useProgram();
+const { list: horseList } = useHorses();
 
 // toRef keeps the engine's speed in sync with the prop — when AppHeader's
 // slider emits a new value, App.vue updates its ref, the prop re-evaluates,
 // and toRef.value tracks the change so the next tick uses the new dt scale.
-const engine = useRaceEngine({ speedMultiplier: toRef(props, 'speedMultiplier') })
+const engine = useRaceEngine({ speedMultiplier: toRef(props, 'speedMultiplier') });
 
 // Lookup map for O(1) horse-by-id during round renders.
 const horsesById = computed<ReadonlyMap<string, Horse>>(
   () => new Map(horseList.value.map((h) => [h.id, h])),
-)
+);
 
 // The current round to render: idle → null (empty state); ready/running/paused → currentRound.
 // In ready, currentRoundIndex is -1 — we render round 0 as the "parked at start" preview.
@@ -57,78 +57,78 @@ const horsesById = computed<ReadonlyMap<string, Horse>>(
 // so the user sees the final state, but the distance label flips to "Series complete...".
 const renderRound = computed(() => {
   if (!hasProgram.value) {
-    return null
+    return null;
   }
-  const idx = currentRoundIndex.value < 0 ? 0 : currentRoundIndex.value
-  return rounds.value[idx] ?? null
-})
+  const idx = currentRoundIndex.value < 0 ? 0 : currentRoundIndex.value;
+  return rounds.value[idx] ?? null;
+});
 
 const lanes = computed(() => {
-  const round = renderRound.value
+  const round = renderRound.value;
   if (!round) {
-    return [] as Array<{ laneIndex: number; horse: Horse }>
+    return [] as Array<{ laneIndex: number; horse: Horse }>;
   }
   return round.runners
     .map((horseId, i) => {
-      const horse = horsesById.value.get(horseId)
+      const horse = horsesById.value.get(horseId);
       if (!horse) {
-        return null
+        return null;
       }
-      return { laneIndex: i + 1, horse }
+      return { laneIndex: i + 1, horse };
     })
-    .filter((entry): entry is { laneIndex: number; horse: Horse } => entry !== null)
-})
+    .filter((entry): entry is { laneIndex: number; horse: Horse } => entry !== null);
+});
 
 // Distance label per FSM state — verbatim from UI-SPEC §Copywriting Contract.
-const ORDINAL = ['1st', '2nd', '3rd', '4th', '5th', '6th'] as const
+const ORDINAL = ['1st', '2nd', '3rd', '4th', '5th', '6th'] as const;
 const distanceLabelText = computed<string>(() => {
   switch (status.value) {
     case 'idle':
-      return 'Generate a program to ready the track.'
+      return 'Generate a program to ready the track.';
     case 'finished':
-      return 'Series complete — Generate Program to run again'
+      return 'Series complete — Generate Program to run again';
     case 'ready':
     case 'running':
     case 'paused': {
-      const round = renderRound.value
+      const round = renderRound.value;
       if (!round) {
-        return ''
+        return '';
       }
-      const ord = ORDINAL[round.index] ?? `${round.index + 1}th`
-      const base = `${ord} Lap — ${round.distance}m`
-      return status.value === 'paused' ? `${base} · Paused` : base
+      const ord = ORDINAL[round.index] ?? `${round.index + 1}th`;
+      const base = `${ord} Lap — ${round.distance}m`;
+      return status.value === 'paused' ? `${base} · Paused` : base;
     }
     default:
-      return ''
+      return '';
   }
-})
+});
 
 // Aria-label for the track region — UI-SPEC §Copywriting Contract.
 const trackAriaLabel = computed<string>(() => {
-  const round = renderRound.value
+  const round = renderRound.value;
   if (!round) {
-    return 'Race track — empty'
+    return 'Race track — empty';
   }
-  return `Race track — round ${round.index + 1} of 6, ${round.distance}m`
-})
+  return `Race track — round ${round.index + 1} of 6, ${round.distance}m`;
+});
 
 // Collect lane runner refs into useRaceEngine().laneRunnerRefs so the engine can
 // write --runner-x per frame via el.style.setProperty. Each <RaceLane> exposes
 // its `runnerEl` via defineExpose; we capture via :ref="(el) => collectLaneRef(i, el)".
 function collectLaneRef(index: number, exposed: unknown): void {
   if (!exposed) {
-    engine.laneRunnerRefs.value[index] = null
-    return
+    engine.laneRunnerRefs.value[index] = null;
+    return;
   }
-  const exposedAsRecord = exposed as { runnerEl?: HTMLElement | null }
-  engine.laneRunnerRefs.value[index] = exposedAsRecord.runnerEl ?? null
+  const exposedAsRecord = exposed as { runnerEl?: HTMLElement | null };
+  engine.laneRunnerRefs.value[index] = exposedAsRecord.runnerEl ?? null;
 }
 
 // Re-export engine.surfaceRef as a top-level const so Vue's <script setup>
 // template-ref machinery binds <div ref="surfaceRef"> to it. Without this
 // re-export, the template ref name has nothing to bind to and the engine's
 // surfaceRef stays null → pxPerMeter = 0 → runners never move.
-const surfaceRef = engine.surfaceRef
+const surfaceRef = engine.surfaceRef;
 
 // Expose the engine's start/pause/resume to App.vue via defineExpose.
 // App.vue's onToggleRace calls these directly per the locked-decision pattern
@@ -137,7 +137,7 @@ defineExpose({
   start: engine.start,
   pause: engine.pause,
   resume: engine.resume,
-})
+});
 </script>
 
 <template>

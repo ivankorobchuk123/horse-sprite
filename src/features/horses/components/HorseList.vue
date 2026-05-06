@@ -5,10 +5,10 @@
 // outer panel clips the rounded corners around the scrollable region; the
 // inner scroll container hosts the sticky header row + the row list.
 
-import { useHorses } from '@/features/horses/composables/useHorses'
-import HorseListRow from '@/features/horses/components/HorseListRow.vue'
+import { useHorses } from '@/features/horses/composables/useHorses';
+import HorseListRow from '@/features/horses/components/HorseListRow.vue';
 
-const { list } = useHorses()
+const { list } = useHorses();
 </script>
 
 <template>

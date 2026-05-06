@@ -7,8 +7,8 @@
 // App.vue/AppLayout.vue imports — this is purely a final-state stable
 // container; renaming is deferred to a future cleanup pass.
 
-import ProgramPanel from '@/features/program/components/ProgramPanel.vue'
-import ResultsPanel from '@/features/results/components/ResultsPanel.vue'
+import ProgramPanel from '@/features/program/components/ProgramPanel.vue';
+import ResultsPanel from '@/features/results/components/ResultsPanel.vue';
 </script>
 
 <template>

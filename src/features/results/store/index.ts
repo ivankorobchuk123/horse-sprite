@@ -12,14 +12,14 @@
 //   the FSM re-runs a round (e.g. after a hypothetical reset path). It is
 //   covered by the spec — see Test 4.
 
-import type { Module } from 'vuex'
-import type { RootState } from '@/store/types'
-import type { RaceResult } from '@/types'
-import type { ResultsState } from './types'
+import type { Module } from 'vuex';
+import type { RootState } from '@/store/types';
+import type { RaceResult } from '@/types';
+import type { ResultsState } from './types';
 
 const state = (): ResultsState => ({
   finished: [],
-})
+});
 
 export const results: Module<ResultsState, RootState> = {
   namespaced: true,
@@ -30,7 +30,7 @@ export const results: Module<ResultsState, RootState> = {
   mutations: {
     /** Wipe all captured results. Called when a fresh program is generated (PROG-04). */
     clear(state) {
-      state.finished = []
+      state.finished = [];
     },
     /**
      * Append a RaceResult to state.finished, or replace the existing entry
@@ -41,20 +41,20 @@ export const results: Module<ResultsState, RootState> = {
      * out-of-band mutation by consumers holding the slice.
      */
     appendResult(state, result: RaceResult) {
-      const existingIdx = state.finished.findIndex((r) => r.roundIndex === result.roundIndex)
-      const next = [...state.finished]
+      const existingIdx = state.finished.findIndex((r) => r.roundIndex === result.roundIndex);
+      const next = [...state.finished];
       if (existingIdx >= 0) {
-        next[existingIdx] = result
+        next[existingIdx] = result;
       } else {
-        next.push(result)
+        next.push(result);
       }
-      state.finished = Object.freeze(next)
+      state.finished = Object.freeze(next);
     },
   },
   actions: {
     /** Manual reset hook used by program/generate via root dispatch. */
     clear({ commit }): void {
-      commit('clear')
+      commit('clear');
     },
     /**
      * Real append (Plan 05-01 — replaces the Phase 4 no-op stub). The race
@@ -68,8 +68,8 @@ export const results: Module<ResultsState, RootState> = {
       const result: RaceResult = {
         roundIndex: payload.roundIndex,
         order: Object.freeze([...payload.order]),
-      }
-      commit('appendResult', result)
+      };
+      commit('appendResult', result);
     },
   },
-}
+};

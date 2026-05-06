@@ -23,4 +23,4 @@ export const sel = {
   // Results panel
   resultsRound: (index: number): string => `[data-testid=results-round-${index}]`,
   resultsRoundAll: '[data-testid^=results-round-]',
-} as const
+} as const;

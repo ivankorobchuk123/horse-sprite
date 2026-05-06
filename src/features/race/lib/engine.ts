@@ -6,23 +6,23 @@
 // Locked numerics per 04-UI-SPEC.md §Animation Contract. Plan 04-04 may tune
 // BASE_SPEED_MPS ±20% during the human-verify checkpoint.
 
-import type { Horse, RunnerPosition } from '@/types'
+import type { Horse, RunnerPosition } from '@/types';
 
 // ---------------------------------------------------------------------------
 // Locked constants (UI-SPEC §Animation Contract — Speed function)
 // ---------------------------------------------------------------------------
 
 /** Base speed in metres per second. Locked baseline; tuneable ±20% at human-verify. */
-export const BASE_SPEED_MPS = 60
+export const BASE_SPEED_MPS = 60;
 
 /** Condition=1 → 0.505x multiplier. */
-export const CONDITION_FLOOR = 0.5
+export const CONDITION_FLOOR = 0.5;
 
 /** Condition=100 → 1.0x multiplier. */
-export const CONDITION_CEIL = 1.0
+export const CONDITION_CEIL = 1.0;
 
 /** Per-frame jitter range: ±25% — produces visible overtakes. */
-export const NOISE_RANGE = 0.25
+export const NOISE_RANGE = 0.25;
 
 // ---------------------------------------------------------------------------
 // Pure functions
@@ -42,9 +42,9 @@ export const NOISE_RANGE = 0.25
  */
 export function computeSpeed(horse: Horse, rng: () => number): number {
   const conditionMultiplier =
-    CONDITION_FLOOR + (horse.condition / 100) * (CONDITION_CEIL - CONDITION_FLOOR)
-  const noise = (rng() - 0.5) * 2 * NOISE_RANGE
-  return BASE_SPEED_MPS * conditionMultiplier * (1 + noise)
+    CONDITION_FLOOR + (horse.condition / 100) * (CONDITION_CEIL - CONDITION_FLOOR);
+  const noise = (rng() - 0.5) * 2 * NOISE_RANGE;
+  return BASE_SPEED_MPS * conditionMultiplier * (1 + noise);
 }
 
 /**
@@ -64,8 +64,8 @@ export function advancePosition(
   dtSec: number,
   roundDistance: number,
 ): number {
-  const next = currentDistance + speedMps * dtSec
-  return Math.min(roundDistance, next)
+  const next = currentDistance + speedMps * dtSec;
+  return Math.min(roundDistance, next);
 }
 
 /**
@@ -79,9 +79,9 @@ export function detectFinish(
   roundDistance: number,
 ): boolean {
   if (positions.length === 0) {
-    return false
+    return false;
   }
-  return positions.every((p) => p.distance >= roundDistance)
+  return positions.every((p) => p.distance >= roundDistance);
 }
 
 // ---------------------------------------------------------------------------
@@ -99,12 +99,12 @@ export function detectFinish(
  * @returns A function that yields numbers in [0, 1).
  */
 export function mulberry32(seed: number): () => number {
-  let t = seed >>> 0
+  let t = seed >>> 0;
   return function (): number {
-    t = (t + 0x6d2b79f5) >>> 0
-    let r = t
-    r = Math.imul(r ^ (r >>> 15), r | 1)
-    r ^= r + Math.imul(r ^ (r >>> 7), r | 61)
-    return ((r ^ (r >>> 14)) >>> 0) / 4294967296
-  }
+    t = (t + 0x6d2b79f5) >>> 0;
+    let r = t;
+    r = Math.imul(r ^ (r >>> 15), r | 1);
+    r ^= r + Math.imul(r ^ (r >>> 7), r | 61);
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
 }

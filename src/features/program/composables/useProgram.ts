@@ -6,28 +6,28 @@
 // Plan 03 mounts <ProgramPanel> which calls useProgram().generate via App.vue's
 // @generate handler on <AppHeader>.
 
-import { computed } from 'vue'
-import type { ComputedRef } from 'vue'
-import { useStore } from '@/composables/useTypedStore'
-import type { Program } from '@/types'
+import { computed } from 'vue';
+import type { ComputedRef } from 'vue';
+import { useStore } from '@/composables/useTypedStore';
+import type { Program } from '@/types';
 
 export interface UseProgram {
-  rounds: ComputedRef<Program>
-  hasProgram: ComputedRef<boolean>
-  generate: () => void
-  clear: () => void
+  rounds: ComputedRef<Program>;
+  hasProgram: ComputedRef<boolean>;
+  generate: () => void;
+  clear: () => void;
 }
 
 export function useProgram(): UseProgram {
-  const store = useStore()
+  const store = useStore();
   return {
     rounds: computed<Program>(() => store.state.program.rounds),
     hasProgram: computed<boolean>(() => store.getters['program/hasProgram'] as boolean),
     generate: (): void => {
-      store.dispatch('program/generate')
+      store.dispatch('program/generate');
     },
     clear: (): void => {
-      store.dispatch('program/clear')
+      store.dispatch('program/clear');
     },
-  }
+  };
 }

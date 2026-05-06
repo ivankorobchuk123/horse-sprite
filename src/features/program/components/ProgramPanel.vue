@@ -5,21 +5,21 @@
 // instances. Inherits HorseList's sticky-chain pattern (UI-SPEC Downstream
 // Contract for Phase 5 cohesion).
 
-import { computed } from 'vue'
-import type { Horse } from '@/types'
-import { useProgram } from '@/features/program/composables/useProgram'
-import { useHorses } from '@/features/horses/composables/useHorses'
-import ProgramRoundTable from '@/features/program/components/ProgramRoundTable.vue'
+import { computed } from 'vue';
+import type { Horse } from '@/types';
+import { useProgram } from '@/features/program/composables/useProgram';
+import { useHorses } from '@/features/horses/composables/useHorses';
+import ProgramRoundTable from '@/features/program/components/ProgramRoundTable.vue';
 
-const { rounds, hasProgram } = useProgram()
-const { list: horseList } = useHorses()
+const { rounds, hasProgram } = useProgram();
+const { list: horseList } = useHorses();
 
 // Build a Map<id, Horse> once per horse-list change. Each ProgramRoundTable
 // uses it for O(1) name lookup per row — avoids the O(n) find() per cell that
 // would happen on every reactivity tick.
 const horsesById = computed<ReadonlyMap<Horse['id'], Horse>>(
   () => new Map(horseList.value.map((h) => [h.id, h])),
-)
+);
 </script>
 
 <template>

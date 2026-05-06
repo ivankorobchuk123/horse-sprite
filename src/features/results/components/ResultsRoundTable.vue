@@ -7,18 +7,18 @@
 // row, sticky chain inherited from ResultsPanel's scroll container — only
 // the currently-visible round table's header is pinned at any time.
 
-import { computed } from 'vue'
-import type { Horse, RaceResult, Round } from '@/types'
+import { computed } from 'vue';
+import type { Horse, RaceResult, Round } from '@/types';
 
 interface Props {
-  result: RaceResult
+  result: RaceResult;
   /** Round at the same index — provides distance for the heading. */
-  round: Round
+  round: Round;
   /** Map runner id → Horse for O(1) name lookup. Built once by ResultsPanel. */
-  horsesById: ReadonlyMap<Horse['id'], Horse>
+  horsesById: ReadonlyMap<Horse['id'], Horse>;
 }
 
-const props = defineProps<Props>()
+const props = defineProps<Props>();
 
 // Locked "Nth Lap — Xm" copy per UI-SPEC §Copywriting. Em-dash U+2014, lowercase suffix.
 const ORDINAL_SUFFIXES: readonly ['1st', '2nd', '3rd', '4th', '5th', '6th'] = [
@@ -28,16 +28,16 @@ const ORDINAL_SUFFIXES: readonly ['1st', '2nd', '3rd', '4th', '5th', '6th'] = [
   '4th',
   '5th',
   '6th',
-]
+];
 
 const heading = computed<string>(() => {
-  const ord = ORDINAL_SUFFIXES[props.result.roundIndex]
-  return `${ord} Lap — ${props.round.distance}m`
-})
+  const ord = ORDINAL_SUFFIXES[props.result.roundIndex];
+  return `${ord} Lap — ${props.round.distance}m`;
+});
 
 interface DisplayFinisher {
-  position: number
-  name: string
+  position: number;
+  name: string;
 }
 
 // Position is 1-indexed; Name comes from horsesById via the order array
@@ -47,7 +47,7 @@ const finishers = computed<DisplayFinisher[]>(() =>
     position: i + 1,
     name: props.horsesById.get(id)?.name ?? '—',
   })),
-)
+);
 </script>
 
 <template>

@@ -1,16 +1,16 @@
 // src/features/horses/store/index.ts
 // Namespaced Vuex module for the horse roster. Phase 2 populates the bodies.
 
-import type { Module } from 'vuex'
-import type { RootState } from '@/store/types'
-import type { Horse } from '@/types'
-import type { HorsesState } from './types'
-import { HORSE_COLORS } from '@/features/horses/constants/palette'
-import { HORSE_NAMES } from '@/features/horses/constants/names'
+import type { Module } from 'vuex';
+import type { RootState } from '@/store/types';
+import type { Horse } from '@/types';
+import type { HorsesState } from './types';
+import { HORSE_COLORS } from '@/features/horses/constants/palette';
+import { HORSE_NAMES } from '@/features/horses/constants/names';
 
 const state = (): HorsesState => ({
   list: [],
-})
+});
 
 export const horses: Module<HorsesState, RootState> = {
   namespaced: true,
@@ -20,7 +20,7 @@ export const horses: Module<HorsesState, RootState> = {
   },
   mutations: {
     setList(state, horses: ReadonlyArray<Horse>) {
-      state.list = horses
+      state.list = horses;
     },
   },
   actions: {
@@ -36,8 +36,8 @@ export const horses: Module<HorsesState, RootState> = {
           color,
           condition: Math.floor(Math.random() * 100) + 1,
         }),
-      )
-      commit('setList', list)
+      );
+      commit('setList', list);
     },
   },
-}
+};

@@ -7,26 +7,26 @@
 // handler can call RaceTrack's defineExposed start/pause/resume API per the
 // FSM display contract.
 
-import { useTemplateRef } from 'vue'
-import HorseList from '@/features/horses/components/HorseList.vue'
-import RaceTrack from '@/features/race/components/RaceTrack.vue'
-import SidePanelsPlaceholder from '@/components/SidePanelsPlaceholder.vue'
+import { useTemplateRef } from 'vue';
+import HorseList from '@/features/horses/components/HorseList.vue';
+import RaceTrack from '@/features/race/components/RaceTrack.vue';
+import SidePanelsPlaceholder from '@/components/SidePanelsPlaceholder.vue';
 
 interface RaceTrackApi {
-  start: () => void
-  pause: () => void
-  resume: () => void
+  start: () => void;
+  pause: () => void;
+  resume: () => void;
 }
 
 interface Props {
   /** Forwarded down from App.vue. See D-09/D-10. Default 1. */
-  speedMultiplier?: number
+  speedMultiplier?: number;
 }
-const props = withDefaults(defineProps<Props>(), { speedMultiplier: 1 })
+const props = withDefaults(defineProps<Props>(), { speedMultiplier: 1 });
 
-const trackRef = useTemplateRef<RaceTrackApi>('trackRef')
+const trackRef = useTemplateRef<RaceTrackApi>('trackRef');
 
-defineExpose({ trackRef })
+defineExpose({ trackRef });
 </script>
 
 <template>

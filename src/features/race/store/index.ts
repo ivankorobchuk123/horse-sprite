@@ -4,17 +4,17 @@
 // silently no-op, never throw). The engine composable (Plan 04-03) dispatches
 // these actions; it does NOT touch state directly.
 
-import type { Module } from 'vuex'
-import type { RootState } from '@/store/types'
-import type { RaceStatus, RunnerPosition } from '@/types'
-import type { RaceState } from './types'
-import { isValidTransition } from '@/features/race/lib/fsm'
+import type { Module } from 'vuex';
+import type { RootState } from '@/store/types';
+import type { RaceStatus, RunnerPosition } from '@/types';
+import type { RaceState } from './types';
+import { isValidTransition } from '@/features/race/lib/fsm';
 
 const state = (): RaceState => ({
   status: 'idle',
   currentRoundIndex: -1,
   positions: [],
-})
+});
 
 /** Build initial RunnerPosition[] for a round — lane 1..10, distance 0. */
 function buildPositions(runners: ReadonlyArray<string>): ReadonlyArray<RunnerPosition> {
@@ -26,7 +26,7 @@ function buildPositions(runners: ReadonlyArray<string>): ReadonlyArray<RunnerPos
         distance: 0,
       }),
     ),
-  )
+  );
 }
 
 export const race: Module<RaceState, RootState> = {
@@ -45,24 +45,24 @@ export const race: Module<RaceState, RootState> = {
      */
     setStatus(state, status: RaceStatus): void {
       if (state.status === status) {
-        return
+        return;
       } // self-loop: skip silently
       if (!isValidTransition(state.status, status)) {
-        return
+        return;
       } // illegal: skip silently
-      state.status = status
+      state.status = status;
     },
     setCurrentRoundIndex(state, index: number): void {
-      state.currentRoundIndex = index
+      state.currentRoundIndex = index;
     },
     setPositions(state, positions: ReadonlyArray<RunnerPosition>): void {
-      state.positions = positions
+      state.positions = positions;
     },
     /** Hard reset to ready/-1/[]. Called when a fresh program lands while finished. */
     reset(state): void {
-      state.status = 'ready'
-      state.currentRoundIndex = -1
-      state.positions = []
+      state.status = 'ready';
+      state.currentRoundIndex = -1;
+      state.positions = [];
     },
   },
   actions: {
@@ -72,7 +72,7 @@ export const race: Module<RaceState, RootState> = {
      * no-op via the setStatus guard.
      */
     markReady({ commit }): void {
-      commit('setStatus', 'ready')
+      commit('setStatus', 'ready');
     },
     /**
      * Begin round 0. Only fires from ready. Builds initial positions from
@@ -83,29 +83,29 @@ export const race: Module<RaceState, RootState> = {
      */
     start({ commit, state, rootState }): void {
       if (state.status !== 'ready') {
-        return
+        return;
       }
-      const round = rootState.program.rounds[0]
+      const round = rootState.program.rounds[0];
       if (!round || round.runners.length !== 10) {
-        return
+        return;
       } // defensive — program/hasProgram guards UI
-      commit('setCurrentRoundIndex', 0)
-      commit('setPositions', buildPositions(round.runners))
-      commit('setStatus', 'running')
+      commit('setCurrentRoundIndex', 0);
+      commit('setPositions', buildPositions(round.runners));
+      commit('setStatus', 'running');
     },
     /** Pause an in-flight round. Engine composable (Plan 04-03) calls cancelAnimationFrame. */
     pause({ commit, state }): void {
       if (state.status !== 'running') {
-        return
+        return;
       }
-      commit('setStatus', 'paused')
+      commit('setStatus', 'paused');
     },
     /** Resume a paused round. Engine composable re-enters requestAnimationFrame. */
     resume({ commit, state }): void {
       if (state.status !== 'paused') {
-        return
+        return;
       }
-      commit('setStatus', 'running')
+      commit('setStatus', 'running');
     },
     /**
      * Round complete. Engine dispatches this with the finishing positions
@@ -120,28 +120,28 @@ export const race: Module<RaceState, RootState> = {
       payload: { order: ReadonlyArray<string> },
     ): void {
       if (state.status !== 'running') {
-        return
+        return;
       }
       // Stub dispatch — results module currently no-ops; Phase 5 implements append
       dispatch(
         'results/append',
         { roundIndex: state.currentRoundIndex, order: payload.order },
         { root: true },
-      )
+      );
 
-      const nextIndex = state.currentRoundIndex + 1
+      const nextIndex = state.currentRoundIndex + 1;
       if (nextIndex >= 6) {
-        commit('setStatus', 'finished')
-        return
+        commit('setStatus', 'finished');
+        return;
       }
-      const nextRound = rootState.program.rounds[nextIndex]
+      const nextRound = rootState.program.rounds[nextIndex];
       if (!nextRound) {
-        commit('setStatus', 'finished') // defensive — should not happen with a 6-round program
-        return
+        commit('setStatus', 'finished'); // defensive — should not happen with a 6-round program
+        return;
       }
-      commit('setCurrentRoundIndex', nextIndex)
-      commit('setPositions', buildPositions(nextRound.runners))
+      commit('setCurrentRoundIndex', nextIndex);
+      commit('setPositions', buildPositions(nextRound.runners));
       // status stays 'running' — engine composable schedules the next-round tick after the 800ms breath
     },
   },
-}
+};

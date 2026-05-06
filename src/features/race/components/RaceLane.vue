@@ -8,29 +8,29 @@
 // the lane root via `--horse-color` and the sprite consumes it through
 // `currentColor`, so per-frame updates touch only `--runner-x`.
 
-import { computed, useTemplateRef } from 'vue'
-import HorseSprite from '@/features/race/components/HorseSprite.vue'
-import { useRace } from '@/features/race/composables/useRace'
-import type { Horse } from '@/types'
+import { computed, useTemplateRef } from 'vue';
+import HorseSprite from '@/features/race/components/HorseSprite.vue';
+import { useRace } from '@/features/race/composables/useRace';
+import type { Horse } from '@/types';
 
 interface Props {
-  laneIndex: number // 1..10 — visible lane number
-  horse: Horse // runner assigned to this lane this round
+  laneIndex: number; // 1..10 — visible lane number
+  horse: Horse; // runner assigned to this lane this round
 }
 
-const props = defineProps<Props>()
+const props = defineProps<Props>();
 
 // Drive the gallop bob from the FSM: only the running state plays the
 // keyframe; idle/ready/paused/finished freeze the sprite so RACE-03
 // ("Pause freezes all horse animations") is honoured visually too.
-const { status } = useRace()
-const isRunning = computed<boolean>(() => status.value === 'running')
+const { status } = useRace();
+const isRunning = computed<boolean>(() => status.value === 'running');
 
 // Expose the runner element via defineExpose so the parent (RaceTrack, Plan
 // 04-04) can collect 10 refs into useRaceEngine().laneRunnerRefs and write
 // --runner-x per frame.
-const runnerEl = useTemplateRef<HTMLElement>('runnerEl')
-defineExpose({ runnerEl })
+const runnerEl = useTemplateRef<HTMLElement>('runnerEl');
+defineExpose({ runnerEl });
 </script>
 
 <template>

@@ -7,16 +7,16 @@
 // the currently-visible one's column header is pinned thanks to the sticky
 // chain inside ProgramPanel's single scroll viewport.
 
-import { computed } from 'vue'
-import type { Round, Horse } from '@/types'
+import { computed } from 'vue';
+import type { Round, Horse } from '@/types';
 
 interface Props {
-  round: Round
+  round: Round;
   /** Map runner id → Horse for O(1) name lookup. Built once by ProgramPanel. */
-  horsesById: ReadonlyMap<Horse['id'], Horse>
+  horsesById: ReadonlyMap<Horse['id'], Horse>;
 }
 
-const props = defineProps<Props>()
+const props = defineProps<Props>();
 
 // Locked "Nth Lap — Xm" copy per UI-SPEC. Em-dash (U+2014), lowercase suffix.
 const ORDINAL_SUFFIXES: readonly ['1st', '2nd', '3rd', '4th', '5th', '6th'] = [
@@ -26,19 +26,19 @@ const ORDINAL_SUFFIXES: readonly ['1st', '2nd', '3rd', '4th', '5th', '6th'] = [
   '4th',
   '5th',
   '6th',
-]
+];
 
 const heading = computed<string>(() => {
-  const ord = ORDINAL_SUFFIXES[props.round.index]
-  return `${ord} Lap — ${props.round.distance}m`
-})
+  const ord = ORDINAL_SUFFIXES[props.round.index];
+  return `${ord} Lap — ${props.round.distance}m`;
+});
 
 // Resolve runner ids to display rows. Position is 1-indexed; Name comes from
 // the horsesById map. Unknown ids fall back to a marker — should never happen
 // in normal operation (the generator pulls ids out of the same horses list).
 interface DisplayRunner {
-  position: number
-  name: string
+  position: number;
+  name: string;
 }
 
 const runners = computed<DisplayRunner[]>(() =>
@@ -46,7 +46,7 @@ const runners = computed<DisplayRunner[]>(() =>
     position: i + 1,
     name: props.horsesById.get(id)?.name ?? '—',
   })),
-)
+);
 </script>
 
 <template>

@@ -7,7 +7,7 @@
 // PROG-02: 10 distinct horses per round, composition varies across rounds
 // TEST-03: covered by ./generateProgram.spec.ts (single source of truth for the contract)
 
-import type { Horse, Round, Program } from '@/types'
+import type { Horse, Round, Program } from '@/types';
 
 /**
  * Locked distance sequence per UI-SPEC + REQUIREMENTS PROG-01.
@@ -15,7 +15,7 @@ import type { Horse, Round, Program } from '@/types'
  */
 export const ROUND_DISTANCES: readonly [1200, 1400, 1600, 1800, 2000, 2200] = Object.freeze([
   1200, 1400, 1600, 1800, 2000, 2200,
-] as const)
+] as const);
 
 /**
  * Fisher–Yates partial shuffle: returns the first `take` elements of a
@@ -23,16 +23,16 @@ export const ROUND_DISTANCES: readonly [1200, 1400, 1600, 1800, 2000, 2200] = Ob
  * Mutates a local copy; does not touch the input array.
  */
 function sample<T>(source: ReadonlyArray<T>, take: number, rng: () => number): T[] {
-  const pool = source.slice()
-  const out: T[] = []
+  const pool = source.slice();
+  const out: T[] = [];
   for (let i = 0; i < take; i++) {
-    const j = i + Math.floor(rng() * (pool.length - i))
-    const tmp = pool[i]
-    pool[i] = pool[j]
-    pool[j] = tmp
-    out.push(pool[i])
+    const j = i + Math.floor(rng() * (pool.length - i));
+    const tmp = pool[i];
+    pool[i] = pool[j];
+    pool[j] = tmp;
+    out.push(pool[i]);
   }
-  return out
+  return out;
 }
 
 /**
@@ -48,19 +48,19 @@ export function generateProgram(
   rng: () => number = Math.random,
 ): Program {
   if (horses.length < 10) {
-    throw new Error(`generateProgram requires at least 10 horses (got ${horses.length})`)
+    throw new Error(`generateProgram requires at least 10 horses (got ${horses.length})`);
   }
 
-  const ids: ReadonlyArray<Horse['id']> = horses.map((h) => h.id)
+  const ids: ReadonlyArray<Horse['id']> = horses.map((h) => h.id);
 
   const rounds: Round[] = ROUND_DISTANCES.map((distance, index): Round => {
-    const runners: ReadonlyArray<Horse['id']> = Object.freeze(sample(ids, 10, rng))
+    const runners: ReadonlyArray<Horse['id']> = Object.freeze(sample(ids, 10, rng));
     return Object.freeze({
       index,
       distance,
       runners,
-    })
-  })
+    });
+  });
 
-  return Object.freeze(rounds)
+  return Object.freeze(rounds);
 }

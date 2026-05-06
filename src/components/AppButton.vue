@@ -5,20 +5,20 @@
 // via Vite additionalData — do NOT @use tokens here (Pitfall 9).
 
 interface Props {
-  variant?: 'primary' | 'secondary'
-  disabled?: boolean
-  type?: 'button' | 'submit'
+  variant?: 'primary' | 'secondary';
+  disabled?: boolean;
+  type?: 'button' | 'submit';
 }
 
 const props = withDefaults(defineProps<Props>(), {
   variant: 'primary',
   disabled: false,
   type: 'button',
-})
+});
 
 defineEmits<{
-  (e: 'click', event: MouseEvent): void
-}>()
+  (e: 'click', event: MouseEvent): void;
+}>();
 </script>
 
 <template>

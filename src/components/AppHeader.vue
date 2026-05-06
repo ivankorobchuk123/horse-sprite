@@ -9,17 +9,17 @@
 // buttons enabled) — backwards-compatible: any caller passing no props sees
 // the Phase 2 inert-but-enabled top bar unchanged.
 
-import AppButton from '@/components/AppButton.vue'
+import AppButton from '@/components/AppButton.vue';
 
 interface Props {
   /** Default-slot label for the second button. UI-SPEC FSM Display: 'Start' | 'Pause' | 'Resume'. */
-  raceLabel?: string
+  raceLabel?: string;
   /** Disabled binding for the second button. UI-SPEC FSM Display: true when status === idle | finished. */
-  raceDisabled?: boolean
+  raceDisabled?: boolean;
   /** Disabled binding for the first (Generate Program) button. PROG-04: true when status === running | paused. */
-  generateDisabled?: boolean
+  generateDisabled?: boolean;
   /** Live race-speed multiplier driven by the in-header range slider. */
-  speedMultiplier?: number
+  speedMultiplier?: number;
 }
 
 withDefaults(defineProps<Props>(), {
@@ -27,19 +27,19 @@ withDefaults(defineProps<Props>(), {
   raceDisabled: false,
   generateDisabled: false,
   speedMultiplier: 1,
-})
+});
 
 const emit = defineEmits<{
-  (e: 'generate'): void
-  (e: 'toggle-race'): void
-  (e: 'update:speed-multiplier', value: number): void
-}>()
+  (e: 'generate'): void;
+  (e: 'toggle-race'): void;
+  (e: 'update:speed-multiplier', value: number): void;
+}>();
 
 function onSpeedInput(event: Event): void {
-  const target = event.target as HTMLInputElement
-  const next = Number(target.value)
+  const target = event.target as HTMLInputElement;
+  const next = Number(target.value);
   if (Number.isFinite(next)) {
-    emit('update:speed-multiplier', next)
+    emit('update:speed-multiplier', next);
   }
 }
 </script>

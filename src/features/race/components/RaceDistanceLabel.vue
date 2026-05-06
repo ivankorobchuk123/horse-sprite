@@ -11,10 +11,10 @@
 //   finished: "Series complete — Generate Program to run again"
 
 interface Props {
-  text: string
+  text: string;
 }
 
-defineProps<Props>()
+defineProps<Props>();
 </script>
 
 <template>

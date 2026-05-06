@@ -10,12 +10,12 @@
 // Viewbox preserved as-is; consumers control size via height/width.
 
 interface Props {
-  label?: string
+  label?: string;
 }
 
 withDefaults(defineProps<Props>(), {
   label: '',
-})
+});
 </script>
 
 <template>
