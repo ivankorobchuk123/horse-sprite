@@ -1,11 +1,11 @@
 <script setup lang="ts">
 // src/features/horses/components/HorseListRow.vue
-// One row in the Horse List. Renders name / condition / colour swatch in a
-// single 44px-tall grid row. Phase 3+ may extend to add highlight states
-// (e.g. "current round runner"); for now it is a thin renderer.
+// One row in the Horse List. Renders name / condition / colour silhouette in
+// a single 44px-tall grid row. The colour cascades into HorseSprite via the
+// inline `color` style (which feeds `currentColor` inside the SVG path).
 
 import type { Horse } from '@/types'
-import HorseSwatch from '@/features/horses/components/HorseSwatch.vue'
+import HorseSprite from '@/features/race/components/HorseSprite.vue'
 
 interface Props {
   horse: Horse
@@ -18,8 +18,12 @@ defineProps<Props>()
   <div class="horse-list-row" role="row">
     <span class="horse-list-row__name" role="cell">{{ horse.name }}</span>
     <span class="horse-list-row__condition" role="cell">{{ horse.condition }}</span>
-    <span class="horse-list-row__swatch" role="cell">
-      <HorseSwatch :color="horse.color" :label="horse.name" :size="20" />
+    <span
+      class="horse-list-row__swatch"
+      role="cell"
+      :style="{ color: horse.color }"
+    >
+      <HorseSprite :label="horse.name" />
     </span>
   </div>
 </template>
@@ -65,7 +69,14 @@ defineProps<Props>()
 
   &__swatch {
     display: flex;
+    align-items: center;
     justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin-left: auto; // keep the 40px column right-aligned visual rhythm
+    // `color` is set via inline style above; HorseSprite's path uses
+    // currentColor and inherits it.
+    filter: drop-shadow(0 1px 1px rgba(15, 23, 42, 0.15));
   }
 }
 </style>
