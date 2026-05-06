@@ -36,11 +36,21 @@ interface AppLayoutApi {
 }
 
 interface Props {
-  /** E2E fast-path multiplier on dt; default 1. Parsed from ?speed=N in main.ts.
+  /** Initial multiplier on dt. Parsed from ?speed=N in main.ts (URL fast-path
+   *  for E2E + power users). The header speed slider takes over from here:
+   *  liveSpeed seeds from this prop and the slider mutates it live.
    *  See .planning/phases/06-e2e-validation-ci-scripts/06-CONTEXT.md D-09/D-10. */
   speedMultiplier?: number
 }
 const props = withDefaults(defineProps<Props>(), { speedMultiplier: 1 })
+
+// Live speed — seeded from the URL fast-path, then driven by the AppHeader
+// slider. Same clamp range as main.ts ([0.1, 100]) so URL and UI agree on
+// boundaries. Reactive: useRaceEngine reads .value per tick via toRef chain.
+const liveSpeed = ref<number>(props.speedMultiplier)
+function onSpeedChange(value: number): void {
+  liveSpeed.value = Math.min(100, Math.max(0.1, value))
+}
 
 const { generate } = useProgram()
 const { status: raceStatus } = useRace()
@@ -106,10 +116,12 @@ function onToggleRace(): void {
       :race-label="raceLabel"
       :race-disabled="raceDisabled"
       :generate-disabled="generateDisabled"
+      :speed-multiplier="liveSpeed"
       @generate="generate"
       @toggle-race="onToggleRace"
+      @update:speed-multiplier="onSpeedChange"
     />
-    <AppLayout :ref="bindAppLayout" :speed-multiplier="props.speedMultiplier" />
+    <AppLayout :ref="bindAppLayout" :speed-multiplier="liveSpeed" />
   </div>
 </template>
 

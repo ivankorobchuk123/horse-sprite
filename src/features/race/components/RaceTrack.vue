@@ -21,7 +21,7 @@
 // dispatches store actions; a status watcher here would re-fire engine.start
 // after the dispatch flips status, restarting the rAF loop and snapping runners).
 
-import { computed } from 'vue'
+import { computed, toRef } from 'vue'
 import { useRace } from '@/features/race/composables/useRace'
 import { useRaceEngine } from '@/features/race/composables/useRaceEngine'
 import { useProgram } from '@/features/program/composables/useProgram'
@@ -41,7 +41,10 @@ const { status, currentRoundIndex } = useRace()
 const { rounds, hasProgram } = useProgram()
 const { list: horseList } = useHorses()
 
-const engine = useRaceEngine({ speedMultiplier: props.speedMultiplier })
+// toRef keeps the engine's speed in sync with the prop — when AppHeader's
+// slider emits a new value, App.vue updates its ref, the prop re-evaluates,
+// and toRef.value tracks the change so the next tick uses the new dt scale.
+const engine = useRaceEngine({ speedMultiplier: toRef(props, 'speedMultiplier') })
 
 // Lookup map for O(1) horse-by-id during round renders.
 const horsesById = computed<ReadonlyMap<string, Horse>>(
