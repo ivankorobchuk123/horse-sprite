@@ -22,4 +22,17 @@ export default defineConfigWithVueTs(
     files: ['e2e/**/*.{ts,mts,tsx}'],
   },
   skipFormatting,
+  // Readability: every control statement gets braces + a real block, so
+  // single-line forms like `if (!horse) continue` always expand to a
+  // multi-line { continue } that scans clearly in code review and diff
+  // navigation. Placed AFTER skipFormatting because @vue/eslint-config-prettier
+  // disables `curly` as a "formatting" rule by default — we re-enable it
+  // here on purpose since Prettier does NOT add braces, only reflows
+  // existing whitespace.
+  {
+    name: 'app/control-flow-readability',
+    rules: {
+      curly: ['error', 'all'],
+    },
+  },
 )

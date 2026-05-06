@@ -81,7 +81,9 @@ describe('advancePosition — RACE-07 framerate-independent delta time', () => {
 
   it('60 frames at 16ms each ≈ 1 frame at 1.0s (framerate independence within 0.01)', () => {
     let pos60fps = 0
-    for (let i = 0; i < 60; i++) pos60fps = advancePosition(pos60fps, 60, 1 / 60, 10000)
+    for (let i = 0; i < 60; i++) {
+      pos60fps = advancePosition(pos60fps, 60, 1 / 60, 10000)
+    }
     const pos1Hz = advancePosition(0, 60, 1.0, 10000)
     expect(pos60fps).toBeCloseTo(pos1Hz, 2)
   })

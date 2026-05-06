@@ -33,7 +33,9 @@ describe('program Vuex module — PROG-01, PROG-02, PROG-04 (regen-resets-state)
     expect(store.state.program.rounds.map((r) => r.distance)).toEqual([
       1200, 1400, 1600, 1800, 2000, 2200,
     ])
-    for (const r of store.state.program.rounds) expect(r.runners.length).toBe(10)
+    for (const r of store.state.program.rounds) {
+      expect(r.runners.length).toBe(10)
+    }
   })
 
   it('after generate, hasProgram is true', async () => {

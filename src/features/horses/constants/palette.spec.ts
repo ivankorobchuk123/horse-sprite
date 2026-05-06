@@ -9,7 +9,9 @@ describe('horse palette contract', () => {
 
   it('every colour is a lowercase 6-digit hex string', () => {
     const hex = /^#[0-9a-f]{6}$/
-    for (const c of HORSE_COLORS) expect(c).toMatch(hex)
+    for (const c of HORSE_COLORS) {
+      expect(c).toMatch(hex)
+    }
   })
 
   it('every colour is unique', () => {

@@ -18,11 +18,7 @@ defineProps<Props>()
   <div class="horse-list-row" role="row">
     <span class="horse-list-row__name" role="cell">{{ horse.name }}</span>
     <span class="horse-list-row__condition" role="cell">{{ horse.condition }}</span>
-    <span
-      class="horse-list-row__swatch"
-      role="cell"
-      :style="{ color: horse.color }"
-    >
+    <span class="horse-list-row__swatch" role="cell" :style="{ color: horse.color }">
       <HorseSprite :label="horse.name" />
     </span>
   </div>

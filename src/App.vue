@@ -94,7 +94,9 @@ function onToggleRace(): void {
     trackField && typeof (trackField as RaceTrackApi).start === 'function'
       ? (trackField as RaceTrackApi)
       : ((trackField as { value?: RaceTrackApi | null } | undefined)?.value ?? null)
-  if (!track) return
+  if (!track) {
+    return
+  }
   switch (raceStatus.value) {
     case 'ready':
       track.start()

@@ -132,7 +132,9 @@ export function useRaceEngine(options: UseRaceEngineOptions = {}): UseRaceEngine
       rafId = requestAnimationFrame(tick)
       return
     }
-    if (!currentRound) return
+    if (!currentRound) {
+      return
+    }
     // speedRef.value: bounded read of a Ref's value — see anti-pattern #16
     // exception in UseRaceEngineOptions.speedMultiplier doc.
     const dtSec = ((timestamp - lastTimestamp) / 1000) * speedRef.value
@@ -141,9 +143,13 @@ export function useRaceEngine(options: UseRaceEngineOptions = {}): UseRaceEngine
     // Per-runner advance — pure JS, no reactive reads (anti-pattern #16).
     for (let i = 0; i < positionsLocal.length; i++) {
       const p = positionsLocal[i]
-      if (p.distance >= currentRound.distance) continue
+      if (p.distance >= currentRound.distance) {
+        continue
+      }
       const horse = horsesById.get(p.horseId)
-      if (!horse) continue
+      if (!horse) {
+        continue
+      }
       const speed = computeSpeed(horse, rng)
       const next = advancePosition(p.distance, speed, dtSec, currentRound.distance)
       p.distance = next
@@ -159,7 +165,9 @@ export function useRaceEngine(options: UseRaceEngineOptions = {}): UseRaceEngine
     for (let i = 0; i < positionsLocal.length; i++) {
       const x = positionsLocal[i].distance * pxPerMeter
       const el = laneRunnerRefs.value[i]
-      if (el) el.style.setProperty('--runner-x', `${x}px`)
+      if (el) {
+        el.style.setProperty('--runner-x', `${x}px`)
+      }
     }
 
     if (detectFinish(positionsLocal, currentRound.distance)) {
@@ -186,7 +194,9 @@ export function useRaceEngine(options: UseRaceEngineOptions = {}): UseRaceEngine
       .sort((a, b) => {
         const ta = firstCrossTimestamp.get(a.horseId) ?? Number.POSITIVE_INFINITY
         const tb = firstCrossTimestamp.get(b.horseId) ?? Number.POSITIVE_INFINITY
-        if (ta !== tb) return ta - tb
+        if (ta !== tb) {
+          return ta - tb
+        }
         return a.lane - b.lane
       })
       .map((p) => p.horseId)
@@ -212,7 +222,9 @@ export function useRaceEngine(options: UseRaceEngineOptions = {}): UseRaceEngine
       // Defensive: if user paused or generated a new program during the
       // breath, skip the schedule. The store's FSM-guarded actions will
       // ignore stale tick() calls anyway, but bailing here saves a frame.
-      if (store.state.race.status !== 'running') return
+      if (store.state.race.status !== 'running') {
+        return
+      }
       syncLocalFromStore()
       recomputePxPerMeter()
       lastTimestamp = 0
@@ -224,7 +236,9 @@ export function useRaceEngine(options: UseRaceEngineOptions = {}): UseRaceEngine
     store.dispatch('race/start')
     // FSM guard: race/start no-ops from non-ready states. If status didn't
     // transition to running, our local snapshot would be stale — bail.
-    if (store.state.race.status !== 'running') return
+    if (store.state.race.status !== 'running') {
+      return
+    }
     syncLocalFromStore()
     recomputePxPerMeter()
     lastTimestamp = 0
@@ -232,7 +246,9 @@ export function useRaceEngine(options: UseRaceEngineOptions = {}): UseRaceEngine
   }
 
   function pause(): void {
-    if (rafId !== 0) cancelAnimationFrame(rafId)
+    if (rafId !== 0) {
+      cancelAnimationFrame(rafId)
+    }
     rafId = 0
     // Critical RACE-03 guard — first frame after resume re-seeds dt=0.
     lastTimestamp = 0
@@ -242,14 +258,18 @@ export function useRaceEngine(options: UseRaceEngineOptions = {}): UseRaceEngine
   function resume(): void {
     store.dispatch('race/resume')
     // FSM guard: race/resume no-ops from non-paused states.
-    if (store.state.race.status !== 'running') return
+    if (store.state.race.status !== 'running') {
+      return
+    }
     rafId = requestAnimationFrame(tick)
   }
 
   // Cleanup on unmount — tear down the loop. Critical for HMR + future route
   // changes so a stale rAF doesn't keep dispatching into a destroyed store.
   onBeforeUnmount(() => {
-    if (rafId !== 0) cancelAnimationFrame(rafId)
+    if (rafId !== 0) {
+      cancelAnimationFrame(rafId)
+    }
     rafId = 0
     lastTimestamp = 0
   })

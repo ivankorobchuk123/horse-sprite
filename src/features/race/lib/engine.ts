@@ -78,7 +78,9 @@ export function detectFinish(
   positions: ReadonlyArray<RunnerPosition>,
   roundDistance: number,
 ): boolean {
-  if (positions.length === 0) return false
+  if (positions.length === 0) {
+    return false
+  }
   return positions.every((p) => p.distance >= roundDistance)
 }
 

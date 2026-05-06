@@ -38,7 +38,9 @@ const emit = defineEmits<{
 function onSpeedInput(event: Event): void {
   const target = event.target as HTMLInputElement
   const next = Number(target.value)
-  if (Number.isFinite(next)) emit('update:speed-multiplier', next)
+  if (Number.isFinite(next)) {
+    emit('update:speed-multiplier', next)
+  }
 }
 </script>
 
@@ -59,10 +61,7 @@ function onSpeedInput(event: Event): void {
           data-testid="header-speed-slider"
           @input="onSpeedInput"
         />
-        <span
-          class="app-header__speed-value"
-          aria-live="polite"
-          data-testid="header-speed-value"
+        <span class="app-header__speed-value" aria-live="polite" data-testid="header-speed-value"
           >{{ speedMultiplier.toFixed(1) }}×</span
         >
       </label>

@@ -29,8 +29,14 @@ function makeHorses(n: number): Horse[] {
 }
 
 function setsEqual<T>(a: Set<T>, b: Set<T>): boolean {
-  if (a.size !== b.size) return false
-  for (const v of a) if (!b.has(v)) return false
+  if (a.size !== b.size) {
+    return false
+  }
+  for (const v of a) {
+    if (!b.has(v)) {
+      return false
+    }
+  }
   return true
 }
 
@@ -48,19 +54,27 @@ describe('generateProgram contract — PROG-01 + PROG-02 (TEST-03)', () => {
 
   it('every round has exactly 10 runners', () => {
     const program = generateProgram(makeHorses(20), mulberry32(42))
-    for (const r of program) expect(r.runners.length).toBe(10)
+    for (const r of program) {
+      expect(r.runners.length).toBe(10)
+    }
   })
 
   it('every round has 10 unique horses (no within-round duplicates)', () => {
     const program = generateProgram(makeHorses(20), mulberry32(42))
-    for (const r of program) expect(new Set(r.runners).size).toBe(10)
+    for (const r of program) {
+      expect(new Set(r.runners).size).toBe(10)
+    }
   })
 
   it('every runner id originates from the input horse pool', () => {
     const horses = makeHorses(20)
     const program = generateProgram(horses, mulberry32(42))
     const pool = new Set(horses.map((h) => h.id))
-    for (const r of program) for (const id of r.runners) expect(pool.has(id)).toBe(true)
+    for (const r of program) {
+      for (const id of r.runners) {
+        expect(pool.has(id)).toBe(true)
+      }
+    }
   })
 
   it('round composition varies — not all 6 rounds share the same 10 horses', () => {

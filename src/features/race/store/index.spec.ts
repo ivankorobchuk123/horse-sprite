@@ -48,13 +48,19 @@ function freshStore(): Store<RootState> {
  * (Plan 04-01 Task 2 extends that file).
  */
 async function driveTo(store: Store<RootState>, target: RaceStatus): Promise<void> {
-  if (target === 'idle') return
+  if (target === 'idle') {
+    return
+  }
   await store.dispatch('horses/seed')
   await store.dispatch('program/generate') // populates rounds[0..5] for race/start
   await store.dispatch('race/markReady') // idle → ready
-  if (target === 'ready') return
+  if (target === 'ready') {
+    return
+  }
   await store.dispatch('race/start') // ready → running
-  if (target === 'running') return
+  if (target === 'running') {
+    return
+  }
   if (target === 'paused') {
     await store.dispatch('race/pause')
     return

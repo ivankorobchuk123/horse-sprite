@@ -15,9 +15,13 @@ import '@/assets/styles/main.scss'
  */
 function readSpeedMultiplier(): number {
   const raw = new URLSearchParams(window.location.search).get('speed')
-  if (raw === null) return 1
+  if (raw === null) {
+    return 1
+  }
   const parsed = Number(raw)
-  if (!Number.isFinite(parsed)) return 1
+  if (!Number.isFinite(parsed)) {
+    return 1
+  }
   return Math.min(100, Math.max(0.1, parsed))
 }
 
@@ -25,6 +29,4 @@ function readSpeedMultiplier(): number {
 // roster is populated before the first paint.
 store.dispatch('horses/seed')
 
-createApp(App, { speedMultiplier: readSpeedMultiplier() })
-  .use(store, key)
-  .mount('#app')
+createApp(App, { speedMultiplier: readSpeedMultiplier() }).use(store, key).mount('#app')

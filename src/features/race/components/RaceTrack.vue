@@ -56,18 +56,24 @@ const horsesById = computed<ReadonlyMap<string, Horse>>(
 // In finished, currentRoundIndex is 5 (the last completed round); we keep its lanes drawn
 // so the user sees the final state, but the distance label flips to "Series complete...".
 const renderRound = computed(() => {
-  if (!hasProgram.value) return null
+  if (!hasProgram.value) {
+    return null
+  }
   const idx = currentRoundIndex.value < 0 ? 0 : currentRoundIndex.value
   return rounds.value[idx] ?? null
 })
 
 const lanes = computed(() => {
   const round = renderRound.value
-  if (!round) return [] as Array<{ laneIndex: number; horse: Horse }>
+  if (!round) {
+    return [] as Array<{ laneIndex: number; horse: Horse }>
+  }
   return round.runners
     .map((horseId, i) => {
       const horse = horsesById.value.get(horseId)
-      if (!horse) return null
+      if (!horse) {
+        return null
+      }
       return { laneIndex: i + 1, horse }
     })
     .filter((entry): entry is { laneIndex: number; horse: Horse } => entry !== null)
@@ -85,7 +91,9 @@ const distanceLabelText = computed<string>(() => {
     case 'running':
     case 'paused': {
       const round = renderRound.value
-      if (!round) return ''
+      if (!round) {
+        return ''
+      }
       const ord = ORDINAL[round.index] ?? `${round.index + 1}th`
       const base = `${ord} Lap — ${round.distance}m`
       return status.value === 'paused' ? `${base} · Paused` : base
@@ -98,7 +106,9 @@ const distanceLabelText = computed<string>(() => {
 // Aria-label for the track region — UI-SPEC §Copywriting Contract.
 const trackAriaLabel = computed<string>(() => {
   const round = renderRound.value
-  if (!round) return 'Race track — empty'
+  if (!round) {
+    return 'Race track — empty'
+  }
   return `Race track — round ${round.index + 1} of 6, ${round.distance}m`
 })
 

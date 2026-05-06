@@ -44,8 +44,12 @@ export const race: Module<RaceState, RootState> = {
      * is the single source of truth.
      */
     setStatus(state, status: RaceStatus): void {
-      if (state.status === status) return // self-loop: skip silently
-      if (!isValidTransition(state.status, status)) return // illegal: skip silently
+      if (state.status === status) {
+        return
+      } // self-loop: skip silently
+      if (!isValidTransition(state.status, status)) {
+        return
+      } // illegal: skip silently
       state.status = status
     },
     setCurrentRoundIndex(state, index: number): void {
@@ -78,21 +82,29 @@ export const race: Module<RaceState, RootState> = {
      * RACE-08 first-half: subsequent rounds start via finishRound's auto-advance.
      */
     start({ commit, state, rootState }): void {
-      if (state.status !== 'ready') return
+      if (state.status !== 'ready') {
+        return
+      }
       const round = rootState.program.rounds[0]
-      if (!round || round.runners.length !== 10) return // defensive — program/hasProgram guards UI
+      if (!round || round.runners.length !== 10) {
+        return
+      } // defensive — program/hasProgram guards UI
       commit('setCurrentRoundIndex', 0)
       commit('setPositions', buildPositions(round.runners))
       commit('setStatus', 'running')
     },
     /** Pause an in-flight round. Engine composable (Plan 04-03) calls cancelAnimationFrame. */
     pause({ commit, state }): void {
-      if (state.status !== 'running') return
+      if (state.status !== 'running') {
+        return
+      }
       commit('setStatus', 'paused')
     },
     /** Resume a paused round. Engine composable re-enters requestAnimationFrame. */
     resume({ commit, state }): void {
-      if (state.status !== 'paused') return
+      if (state.status !== 'paused') {
+        return
+      }
       commit('setStatus', 'running')
     },
     /**
@@ -107,7 +119,9 @@ export const race: Module<RaceState, RootState> = {
       { commit, dispatch, state, rootState },
       payload: { order: ReadonlyArray<string> },
     ): void {
-      if (state.status !== 'running') return
+      if (state.status !== 'running') {
+        return
+      }
       // Stub dispatch — results module currently no-ops; Phase 5 implements append
       dispatch(
         'results/append',
