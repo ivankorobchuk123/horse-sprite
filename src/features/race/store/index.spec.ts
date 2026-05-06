@@ -77,7 +77,9 @@ describe('race FSM lib (STATE-04) — isValidTransition 25-cell matrix', () => {
   // Programmatic loop: every legal pair returns true; every illegal pair returns false.
   for (const from of ALL_STATES) {
     for (const to of ALL_STATES) {
-      const isLegal = LEGAL_TRANSITIONS.some(([f, t]) => f === from && t === to);
+      const isLegal = LEGAL_TRANSITIONS.some(
+        ([legalFrom, legalTo]) => legalFrom === from && legalTo === to,
+      );
       it(`${from} → ${to} ${isLegal ? 'is valid' : 'is INVALID'}`, () => {
         expect(isValidTransition(from, to)).toBe(isLegal);
       });
@@ -127,13 +129,15 @@ describe('race Vuex module — STATE-04 + RACE-08', () => {
     expect(store.state.race.positions.length).toBe(10);
     // Lanes 1..10 in order, distance 0 each
     for (let i = 0; i < 10; i++) {
-      const p: RunnerPosition = store.state.race.positions[i];
-      expect(p.lane).toBe(i + 1);
-      expect(p.distance).toBe(0);
+      const position: RunnerPosition = store.state.race.positions[i];
+      expect(position.lane).toBe(i + 1);
+      expect(position.distance).toBe(0);
     }
     // horseIds match round 0 runners
     const round0 = store.state.program.rounds[0];
-    expect(store.state.race.positions.map((p) => p.horseId)).toEqual([...round0.runners]);
+    expect(store.state.race.positions.map((position) => position.horseId)).toEqual([
+      ...round0.runners,
+    ]);
   });
 
   // Test 6 — start from idle is a no-op
@@ -200,7 +204,9 @@ describe('race Vuex module — STATE-04 + RACE-08', () => {
     expect(store.state.race.currentRoundIndex).toBe(1);
     expect(store.state.race.positions.length).toBe(10);
     const round1 = store.state.program.rounds[1];
-    expect(store.state.race.positions.map((p) => p.horseId)).toEqual([...round1.runners]);
+    expect(store.state.race.positions.map((position) => position.horseId)).toEqual([
+      ...round1.runners,
+    ]);
     for (let i = 0; i < 10; i++) {
       expect(store.state.race.positions[i].lane).toBe(i + 1);
       expect(store.state.race.positions[i].distance).toBe(0);

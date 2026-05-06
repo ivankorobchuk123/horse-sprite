@@ -51,7 +51,7 @@ export function generateProgram(
     throw new Error(`generateProgram requires at least 10 horses (got ${horses.length})`);
   }
 
-  const ids: ReadonlyArray<Horse['id']> = horses.map((h) => h.id);
+  const ids: ReadonlyArray<Horse['id']> = horses.map((horse) => horse.id);
 
   const rounds: Round[] = ROUND_DISTANCES.map((distance, index): Round => {
     const runners: ReadonlyArray<Horse['id']> = Object.freeze(sample(ids, 10, rng));

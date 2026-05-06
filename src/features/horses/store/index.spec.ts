@@ -113,38 +113,38 @@ describe('horses Vuex module — seed action', () => {
 
   it('all 20 ids are unique (HORSE-01: stable id)', async () => {
     await store.dispatch('horses/seed');
-    const ids = store.state.horses.list.map((h) => h.id);
+    const ids = store.state.horses.list.map((horse) => horse.id);
     expect(new Set(ids).size).toBe(20);
   });
 
   it('colours match HORSE_COLORS in order', async () => {
     await store.dispatch('horses/seed');
-    const colors = store.state.horses.list.map((h) => h.color);
+    const colors = store.state.horses.list.map((horse) => horse.color);
     expect(colors).toEqual([...HORSE_COLORS]);
   });
 
   it('names match HORSE_NAMES in order', async () => {
     await store.dispatch('horses/seed');
-    const names = store.state.horses.list.map((h) => h.name);
+    const names = store.state.horses.list.map((horse) => horse.name);
     expect(names).toEqual([...HORSE_NAMES]);
   });
 
   it('conditions are integers in [1, 100] inclusive (HORSE-01)', async () => {
     await store.dispatch('horses/seed');
-    for (const h of store.state.horses.list) {
-      expect(Number.isInteger(h.condition)).toBe(true);
-      expect(h.condition).toBeGreaterThanOrEqual(1);
-      expect(h.condition).toBeLessThanOrEqual(100);
+    for (const horse of store.state.horses.list) {
+      expect(Number.isInteger(horse.condition)).toBe(true);
+      expect(horse.condition).toBeGreaterThanOrEqual(1);
+      expect(horse.condition).toBeLessThanOrEqual(100);
     }
   });
 
   it('re-dispatching horses/seed replaces the list (not appends) and produces fresh ids', async () => {
     await store.dispatch('horses/seed');
-    const firstIds = new Set(store.state.horses.list.map((h) => h.id));
+    const firstIds = new Set(store.state.horses.list.map((horse) => horse.id));
     expect(firstIds.size).toBe(20);
     await store.dispatch('horses/seed');
     expect(store.state.horses.list.length).toBe(20); // still 20, not 40
-    const secondIds = store.state.horses.list.map((h) => h.id);
+    const secondIds = store.state.horses.list.map((horse) => horse.id);
     // None of the second-dispatch ids should appear in the first dispatch's id set
     for (const id of secondIds) {
       expect(firstIds.has(id)).toBe(false);

@@ -20,7 +20,7 @@ const { list: horseList } = useHorses();
 // O(1) horse lookup map (mirrors ProgramPanel pattern). Rebuilds only when
 // horse list changes; ResultsRoundTable consumes the map for name lookup.
 const horsesById = computed<ReadonlyMap<Horse['id'], Horse>>(
-  () => new Map(horseList.value.map((h) => [h.id, h])),
+  () => new Map(horseList.value.map((horse) => [horse.id, horse])),
 );
 
 // O(1) round lookup by index — Results carries roundIndex but not distance,
@@ -28,7 +28,7 @@ const horsesById = computed<ReadonlyMap<Horse['id'], Horse>>(
 // if a result references a round that doesn't exist (shouldn't happen),
 // skip the row rather than crash.
 const roundsByIndex = computed<ReadonlyMap<number, Round>>(
-  () => new Map(rounds.value.map((r) => [r.index, r])),
+  () => new Map(rounds.value.map((round) => [round.index, round])),
 );
 </script>
 

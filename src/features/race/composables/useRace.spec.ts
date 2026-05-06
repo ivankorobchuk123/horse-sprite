@@ -58,7 +58,7 @@ describe('useRace().toggle — FSM-routed dispatch', () => {
     expect(store.state.race.status).toBe('idle');
     dispatchSpy.mockClear();
     toggle();
-    const raceCalls = dispatchSpy.mock.calls.filter((c) => String(c[0]).startsWith('race/'));
+    const raceCalls = dispatchSpy.mock.calls.filter((call) => String(call[0]).startsWith('race/'));
     expect(raceCalls).toHaveLength(0);
   });
 
@@ -117,7 +117,7 @@ describe('useRace().toggle — FSM-routed dispatch', () => {
     expect(finishedStore.state.race.status).toBe('finished');
     finishedSpy.mockClear();
     toggle();
-    const raceCalls = finishedSpy.mock.calls.filter((c) => String(c[0]).startsWith('race/'));
+    const raceCalls = finishedSpy.mock.calls.filter((call) => String(call[0]).startsWith('race/'));
     expect(raceCalls).toHaveLength(0);
   });
 });

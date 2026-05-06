@@ -48,7 +48,7 @@ const engine = useRaceEngine({ speedMultiplier: toRef(props, 'speedMultiplier') 
 
 // Lookup map for O(1) horse-by-id during round renders.
 const horsesById = computed<ReadonlyMap<string, Horse>>(
-  () => new Map(horseList.value.map((h) => [h.id, h])),
+  () => new Map(horseList.value.map((horse) => [horse.id, horse])),
 );
 
 // The current round to render: idle → null (empty state); ready/running/paused → currentRound.

@@ -9,8 +9,8 @@ describe('horse palette contract', () => {
 
   it('every colour is a lowercase 6-digit hex string', () => {
     const hex = /^#[0-9a-f]{6}$/;
-    for (const c of HORSE_COLORS) {
-      expect(c).toMatch(hex);
+    for (const color of HORSE_COLORS) {
+      expect(color).toMatch(hex);
     }
   });
 
@@ -25,10 +25,10 @@ describe('horse names contract', () => {
   });
 
   it('every name is a non-empty trimmed string', () => {
-    for (const n of HORSE_NAMES) {
-      expect(typeof n).toBe('string');
-      expect(n.length).toBeGreaterThan(0);
-      expect(n.trim()).toBe(n);
+    for (const name of HORSE_NAMES) {
+      expect(typeof name).toBe('string');
+      expect(name.length).toBeGreaterThan(0);
+      expect(name.trim()).toBe(name);
     }
   });
 

@@ -30,11 +30,11 @@ describe('program Vuex module — PROG-01, PROG-02, PROG-04 (regen-resets-state)
     await store.dispatch('horses/seed');
     await store.dispatch('program/generate');
     expect(store.state.program.rounds.length).toBe(6);
-    expect(store.state.program.rounds.map((r) => r.distance)).toEqual([
+    expect(store.state.program.rounds.map((round) => round.distance)).toEqual([
       1200, 1400, 1600, 1800, 2000, 2200,
     ]);
-    for (const r of store.state.program.rounds) {
-      expect(r.runners.length).toBe(10);
+    for (const round of store.state.program.rounds) {
+      expect(round.runners.length).toBe(10);
     }
   });
 

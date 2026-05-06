@@ -33,6 +33,15 @@ export default defineConfigWithVueTs(
     name: 'app/control-flow-readability',
     rules: {
       curly: ['error', 'all'],
+      'id-length': [
+        'error',
+        {
+          min: 2,
+          exceptions: ['i', 'j', 'k', '_', 'a', 'b', 'x', 'y'],
+          // i,j,k = loop indices; _ = unused; a,b = sort comparators;
+          // x,y = coordinate semantics (engine uses x for pixel position).
+        },
+      ],
     },
   },
 );

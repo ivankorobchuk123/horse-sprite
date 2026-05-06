@@ -41,7 +41,9 @@ export const results: Module<ResultsState, RootState> = {
      * out-of-band mutation by consumers holding the slice.
      */
     appendResult(state, result: RaceResult) {
-      const existingIdx = state.finished.findIndex((r) => r.roundIndex === result.roundIndex);
+      const existingIdx = state.finished.findIndex(
+        (entry) => entry.roundIndex === result.roundIndex,
+      );
       const next = [...state.finished];
       if (existingIdx >= 0) {
         next[existingIdx] = result;

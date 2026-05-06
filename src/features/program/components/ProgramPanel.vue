@@ -18,7 +18,7 @@ const { list: horseList } = useHorses();
 // uses it for O(1) name lookup per row — avoids the O(n) find() per cell that
 // would happen on every reactivity tick.
 const horsesById = computed<ReadonlyMap<Horse['id'], Horse>>(
-  () => new Map(horseList.value.map((h) => [h.id, h])),
+  () => new Map(horseList.value.map((horse) => [horse.id, horse])),
 );
 </script>
 

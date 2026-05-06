@@ -116,10 +116,14 @@ export function useRaceEngine(options: UseRaceEngineOptions = {}): UseRaceEngine
     const rs = store.state.race;
     const rounds = store.state.program.rounds;
     currentRound = rounds[rs.currentRoundIndex] ?? null;
-    horsesById = new Map(store.state.horses.list.map((h: Horse) => [h.id, h]));
+    horsesById = new Map(store.state.horses.list.map((horse: Horse) => [horse.id, horse]));
     positionsLocal.length = 0;
-    for (const p of rs.positions) {
-      positionsLocal.push({ horseId: p.horseId, lane: p.lane, distance: p.distance });
+    for (const position of rs.positions) {
+      positionsLocal.push({
+        horseId: position.horseId,
+        lane: position.lane,
+        distance: position.distance,
+      });
     }
     firstCrossTimestamp = new Map();
   }
@@ -142,21 +146,21 @@ export function useRaceEngine(options: UseRaceEngineOptions = {}): UseRaceEngine
 
     // Per-runner advance — pure JS, no reactive reads (anti-pattern #16).
     for (let i = 0; i < positionsLocal.length; i++) {
-      const p = positionsLocal[i];
-      if (p.distance >= currentRound.distance) {
+      const position = positionsLocal[i];
+      if (position.distance >= currentRound.distance) {
         continue;
       }
-      const horse = horsesById.get(p.horseId);
+      const horse = horsesById.get(position.horseId);
       if (!horse) {
         continue;
       }
       const speed = computeSpeed(horse, rng);
-      const next = advancePosition(p.distance, speed, dtSec, currentRound.distance);
-      p.distance = next;
+      const next = advancePosition(position.distance, speed, dtSec, currentRound.distance);
+      position.distance = next;
       // RACE-08: record the first frame this runner crosses FINISH so the
       // round's finishing order reflects who actually got there first.
-      if (next >= currentRound.distance && !firstCrossTimestamp.has(p.horseId)) {
-        firstCrossTimestamp.set(p.horseId, timestamp);
+      if (next >= currentRound.distance && !firstCrossTimestamp.has(position.horseId)) {
+        firstCrossTimestamp.set(position.horseId, timestamp);
       }
     }
 
@@ -180,7 +184,7 @@ export function useRaceEngine(options: UseRaceEngineOptions = {}): UseRaceEngine
     // Frozen snapshot — GC-friendly; previous frame's snapshot becomes garbage.
     store.commit(
       'race/setPositions',
-      Object.freeze(positionsLocal.map((p) => Object.freeze({ ...p }))),
+      Object.freeze(positionsLocal.map((position) => Object.freeze({ ...position }))),
     );
 
     rafId = requestAnimationFrame(tick);
@@ -199,7 +203,7 @@ export function useRaceEngine(options: UseRaceEngineOptions = {}): UseRaceEngine
         }
         return a.lane - b.lane;
       })
-      .map((p) => p.horseId);
+      .map((position) => position.horseId);
 
     store.dispatch('race/finishRound', { order });
 

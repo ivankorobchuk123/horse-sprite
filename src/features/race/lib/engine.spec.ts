@@ -138,9 +138,9 @@ describe('mulberry32 — deterministic seedable PRNG', () => {
   it('output is in [0, 1) — 100-sample bounds check', () => {
     const rng = mulberry32(99);
     for (let i = 0; i < 100; i++) {
-      const v = rng();
-      expect(v).toBeGreaterThanOrEqual(0);
-      expect(v).toBeLessThan(1);
+      const value = rng();
+      expect(value).toBeGreaterThanOrEqual(0);
+      expect(value).toBeLessThan(1);
     }
   });
 });
